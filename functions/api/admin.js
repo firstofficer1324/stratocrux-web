@@ -181,7 +181,7 @@ async function recursiveDelete(path, token) {
   await deleteDocument(path, token);
 }
 async function authQuery(token, offset = 0, limit = 100) {
-  return googleFetch(`${AUTH_ROOT}/accounts:query`, token, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ returnUserInfo: true, limit: String(Math.min(500, Math.max(1, limit))), offset: String(Math.max(0, offset)), sortBy: "CREATED_AT", order: "ORDER_DESC" }) });
+  return googleFetch(`${AUTH_ROOT}/accounts:query`, token, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ returnUserInfo: true, limit: String(Math.min(500, Math.max(1, limit))), offset: String(Math.max(0, offset)), sortBy: "CREATED_AT", order: "DESC" }) });
 }
 async function authUpdate(token, uid, fields) {
   return googleFetch(`${AUTH_ROOT}/accounts:update`, token, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ localId: uid, ...fields }) });
