@@ -311,9 +311,26 @@ export async function onRequest(context) {
     const match = authorization.match(/^Bearer\s+(.+)$/i);
     if (!match) return json({ error: "Sign in to continue." }, 401, headers);
     const claims = await verifyFirebaseIdToken(match[1]);
-    if (claims.email_verified !== true) return json({ error: "Verify your email before using the admin console." }, 403, headers);
     const allowed = String(env.ADMIN_UIDS || "").split(",").map(value => value.trim()).filter(Boolean);
     if (!allowed.includes(claims.sub)) return json({ error: "ADMIN_NOT_ALLOWED", uid: claims.sub, message: "This account is not on the administrator allowlist." }, 403, headers);
+
+    // A tightly scoped fallback for this explicitly allowlisted administrator:
+    // Firebase signs the ID token and exposes linked provider identities in
+    // the reserved firebase.identities claim. Google is an authoritative,
+    // trusted provider for @gmail.com addresses. This permits an existing
+    // allowlisted Firebase user whose stored email_verified flag is stale or
+    // false to authenticate through its already-linked Google identity (or a
+    // password credential on that same UID), without changing the account's
+    // emailVerified status. Ordinary users and non-allowlisted UIDs do not get
+    // this exception.
+    const email = String(claims.email || "").trim().toLowerCase();
+    const googleIdentities = claims.firebase?.identities?.["google.com"];
+    const hasLinkedGoogleGmail = email.endsWith("@gmail.com")
+      && Array.isArray(googleIdentities)
+      && googleIdentities.some(identity => typeof identity === "string" && identity.length > 0);
+    if (claims.email_verified !== true && !hasLinkedGoogleGmail) {
+      return json({ error: "This administrator account needs a verified email address or a linked Google Gmail identity." }, 403, headers);
+    }
     const body = await request.json();
     const dangerous = ["members.remove", "members.status", "conversations.delete", "submissions.delete"];
     if (dangerous.includes(body.action)) {
