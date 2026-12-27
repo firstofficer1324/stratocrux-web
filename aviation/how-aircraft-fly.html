@@ -2,37 +2,293 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script src="ui/stratocrux-theme.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Discover how aircraft wings generate lift and how the four forces of flight interact.">
-  <title>How Does an Aircraft Fly? | StratoCrux Aviation</title>
-  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+  <script src="ui/stratocrux-theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A beginner-friendly visual explanation of how an aeroplane flies, including lift, weight, thrust, drag and the forces behind climb and cruise.">
+  <meta name="theme-color" content="#F6F9FC">
+  <title>How Does an Aeroplane Actually Fly? | StratoCrux Aviation</title>
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="ui/stratocrux-theme.css">
-<link rel="stylesheet" href="/legal/legal.css">
+  <link rel="stylesheet" href="lesson-one.css">
+  <link rel="stylesheet" href="/legal/legal.css">
 </head>
-<body class="article-page">
-  <header class="topbar av-topbar">
-    <a class="av-brand-lockup" href="index.html" aria-label="StratoCrux Aviation home"><img class="av-brand-symbol" src="assets/brand/stratocrux-symbol.svg" alt=""><span class="av-brand-name">StratoCrux<small>AVIATION</small></span></a>
-    <nav aria-label="Main navigation"><a href="index.html#explore">Explore</a><a href="index.html#flight-path">Flight path</a><a href="how-aircraft-fly.html" aria-current="page">Explainer</a><a class="nav-cta" href="community/">The Hangar <span aria-hidden="true">↗</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span class="theme-toggle-label">Dark mode</span></button></nav>
+<body class="sc-lesson-page">
+  <header class="topbar av-topbar lesson-topbar">
+    <a class="lesson-brand-lockup" href="index.html" aria-label="StratoCrux Aviation home">
+      <img class="lesson-brand-symbol" src="assets/brand/stratocrux-symbol.svg" alt="">
+      <span class="lesson-brand-name">StratoCrux<small>AVIATION</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#explore">Aircraft basics</a>
+      <a href="index.html#flight-path">Flight path</a>
+      <a class="nav-cta" href="community/">The Hangar <span aria-hidden="true">↗</span></a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span class="theme-toggle-label">Dark mode</span></button>
+    </nav>
   </header>
+
   <main>
-    <section class="article-hero section-wrap"><p class="eyebrow">FLIGHT SCIENCE / EXPLAINER 001</p><h1>HOW DOES AN<br>AIRCRAFT <em>FLY?</em></h1><p class="article-deck">A closer look at the forces, airflow and engineering that keep an aircraft in the sky.</p><div class="article-meta"><span>6 MIN READ</span><span>FOUNDATIONS / AIRCRAFT BASICS</span><span>01 — 06</span></div>
-      <div class="article-art"><div class="article-art-grid"></div><svg viewBox="0 0 900 360" role="img" aria-label="Wing profile with airflow and lift"><g fill="none" stroke="#59cddd" stroke-width="2" opacity=".8"><path d="M0 75 C200 30 500 45 880 5"/><path d="M0 125 C200 80 500 95 880 55"/><path d="M0 175 C200 130 500 145 880 105"/><path d="M0 225 C200 200 500 180 880 155"/><path d="M0 275 C200 260 500 220 880 205"/></g><path d="M120 190 C300 110 560 105 790 130 C820 135 820 148 790 160 C560 250 300 265 120 190Z" fill="#b9cfdd" stroke="#f2f7fa" stroke-width="3"/><path d="M450 105 L450 35 M450 35 l-10 18 m10 -18 l10 18" stroke="#e6ad62" stroke-width="3" fill="none"/><text x="470" y="45" fill="#e6ad62" font-size="15" font-family="monospace">LIFT</text></svg><span>FIG. 001 / WING & AIRFLOW</span></div>
+    <section class="lesson-hero">
+      <div class="lesson-hero-grid" aria-hidden="true"></div>
+      <div class="lesson-shell lesson-hero-inner">
+        <div class="lesson-hero-copy">
+          <div class="lesson-breadcrumb"><a href="index.html">AVIATION</a><span>/</span><span>AIRCRAFT BASICS</span><span>/</span><span>LESSON 01</span></div>
+          <p class="lesson-kicker"><span class="lesson-kicker-dot"></span> THE FUNDAMENTALS OF FLIGHT</p>
+          <h1>How does an aeroplane <em>actually fly?</em></h1>
+          <p class="lesson-deck">A wing moving through air. Four forces working together. A machine that turns motion into flight. Let's make the invisible easier to see.</p>
+          <div class="lesson-meta"><span>BEGINNER</span><span>6–8 MIN READ</span><span>VISUAL EXPLAINER 001</span></div>
+          <a class="lesson-scroll-link" href="#start-learning">START EXPLORING <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="lesson-hero-art" role="img" aria-label="Original technical line illustration of an aeroplane in flight with moving airflow lines and a dotted flight path">
+          <div class="lesson-art-meta"><span>SC / FLIGHT STUDY 001</span><span>RELATIVE AIRFLOW</span></div>
+          <svg class="hero-flight-svg" viewBox="0 0 760 430" aria-hidden="true">
+            <defs>
+              <linearGradient id="heroPlaneFill" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="var(--lesson-plane-hi)"/><stop offset="1" stop-color="var(--lesson-plane-lo)"/></linearGradient>
+              <marker id="heroArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="var(--lesson-blue)"/></marker>
+            </defs>
+            <g class="hero-grid-lines" fill="none" stroke="currentColor"><path d="M30 70H730M30 150H730M30 230H730M30 310H730M30 390H730"/><path d="M110 30V405M230 30V405M350 30V405M470 30V405M590 30V405M710 30V405"/></g>
+            <path class="hero-flight-path" d="M38 340C162 335 202 260 300 250S470 260 540 170S646 102 720 78"/>
+            <g class="hero-airflow" fill="none" stroke="var(--lesson-blue)" stroke-width="1.7" stroke-linecap="round">
+              <path d="M25 135C135 115 218 117 318 138"/><path d="M12 178C128 160 214 162 306 180"/><path d="M20 220C130 205 208 208 300 221"/>
+              <path d="M18 265C124 253 208 254 301 263"/><path d="M60 307C144 296 224 295 306 301"/>
+            </g>
+            <g class="hero-airflow hero-airflow-dash" fill="none" stroke="var(--lesson-accent)" stroke-width="1.4" stroke-dasharray="3 9"><path d="M25 135C135 115 218 117 318 138"/><path d="M12 178C128 160 214 162 306 180"/><path d="M20 220C130 205 208 208 300 221"/></g>
+            <g class="hero-aircraft" transform="translate(445 215)">
+              <path d="M-166 -2L-37 -7L-7 -22L20 -22L11 -6L151 -1L185 6L151 13L11 10L20 26L-7 26L-37 9L-166 6L-190 2Z" fill="url(#heroPlaneFill)" stroke="var(--lesson-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M-30 -5L2 -88L22 -92L12 -4M-30 7L2 88L22 92L12 6" fill="var(--lesson-plane-wing)" stroke="var(--lesson-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M-139 -2L-171 -45L-152 -48L-101 -5M-139 6L-171 45L-152 48L-101 5" fill="var(--lesson-plane-wing)" stroke="var(--lesson-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M-2 -3H130" stroke="var(--lesson-plane-line)" stroke-width="1.2" opacity=".7"/>
+              <circle cx="-102" cy="2" r="2.5" fill="var(--lesson-accent)"/>
+            </g>
+            <g class="hero-annotation" fill="currentColor"><text x="40" y="112">AIRFLOW</text><text x="555" y="335">FLIGHT PATH</text><text x="555" y="353" class="hero-annotation-muted">CONCEPTUAL VIEW</text></g>
+            <circle class="hero-route-point" cx="38" cy="340" r="4"/><circle class="hero-route-point hero-route-point-b" cx="720" cy="78" r="4"/>
+          </svg>
+          <div class="lesson-art-caption"><span>01 / MOTION THROUGH AIR</span><span>ORIGINAL STRATOCRUX ILLUSTRATION</span></div>
+        </div>
+      </div>
+      <div class="lesson-hero-bottom lesson-shell"><span>START WITH A QUESTION</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
-    <article class="article-body">
-      <p class="eyebrow">01 / THE SHORT ANSWER</p><h2>FLIGHT IS A BALANCE<br>OF <em>FOUR FORCES.</em></h2>
-      <p class="large-copy">An aircraft flies when its wings generate enough lift to support its weight. Its engines provide thrust to move it through the air, while drag resists that motion.</p>
-      <div class="forces"><div><b class="force-up">↑</b><strong>LIFT</strong><span>Acts upward</span></div><div><b class="force-down">↓</b><strong>WEIGHT</strong><span>Acts downward</span></div><div><b class="force-right">→</b><strong>THRUST</strong><span>Forward</span></div><div><b class="force-left">←</b><strong>DRAG</strong><span>Opposes motion</span></div></div>
-      <p>In steady, level flight, lift balances weight and thrust balances drag. During climbs, turns, acceleration and deceleration, these forces no longer need to be in balance.</p>
-      <hr><p class="eyebrow">02 / THE WING</p><h2>WHAT MAKES <em>LIFT?</em></h2><p>A wing produces lift by interacting with the air around it. Its shape, angle of attack and movement through the air establish a pressure distribution and change the airflow's momentum. Together, these effects produce an aerodynamic force.</p>
-      <div class="callout"><span class="eyebrow">THE IMPORTANT DISTINCTION</span><p>Air travelling over the top of a wing does <strong>not</strong> have to meet air travelling underneath it at the trailing edge. That popular “equal transit time” explanation is a myth.</p></div>
-      <h3>Two connected ways to understand it</h3><p><strong>Pressure:</strong> During normal lift-producing conditions, pressure is generally lower over much of the upper surface than below it. The resulting pressure distribution contributes to lift.</p><p><strong>Momentum:</strong> A wing turns the airflow, giving it a downward component. The air exerts an opposing force on the wing, contributing to the upward aerodynamic force.</p>
-      <hr><p class="eyebrow">03 / THE LIFT EQUATION</p><h2>THE VARIABLES<br>BEHIND <em>THE FORCE.</em></h2><div class="equation">L = ½ ρ V² S C<sub>L</sub></div><div class="variable-grid"><div><b>ρ</b><span>Air density</span></div><div><b>V</b><span>True airspeed</span></div><div><b>S</b><span>Wing reference area</span></div><div><b>C<sub>L</sub></b><span>Lift coefficient</span></div></div><p>Notice the squared airspeed term. If air density, wing area and lift coefficient remain constant, doubling airspeed produces four times the lift.</p>
-      <div class="callout"><span class="eyebrow">A QUICK REALITY CHECK</span><p>Lift coefficient is not fixed. It changes with angle of attack and other flow conditions. So the “double speed, four times lift” relationship only applies when the other terms are held constant.</p></div>
-      <hr><p class="eyebrow">04 / TAKE IT WITH YOU</p><h2>FLIGHT IS<br><em>PHYSICS IN MOTION.</em></h2><p class="large-copy">A wing doesn't simply “catch” air. It shapes and redirects a moving flow, creating forces that allow an aircraft to fly.</p><a class="back-link" href="index.html">← BACK TO THE KNOWLEDGE MAP</a>
-      <div class="sources"><span class="eyebrow">FURTHER READING / SOURCES</span><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/what-is-lift/" target="_blank" rel="noopener">NASA Glenn Research Center — What Is Lift? ↗</a><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/" target="_blank" rel="noopener">NASA Glenn Research Center — Lift Equation ↗</a><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/factors-that-affect-lift/" target="_blank" rel="noopener">NASA Glenn Research Center — Factors That Affect Lift ↗</a></div>
-    </article>
+
+    <section class="lesson-intro lesson-section" id="start-learning">
+      <div class="lesson-shell lesson-intro-grid">
+        <div>
+          <p class="lesson-index">01 / THE BIG IDEA</p>
+          <h2>So, what keeps an aeroplane <em>in the air?</em></h2>
+        </div>
+        <div class="lesson-intro-copy">
+          <p class="lesson-lead">An aeroplane flies because its wings generate lift as air moves around them. Its propulsion system provides thrust, while weight acts towards Earth's centre and drag resists motion through the air.</p>
+          <p>Those forces are always interacting. Their combined size and direction determine whether the aircraft maintains its motion, accelerates, climbs or descends. <a class="inline-cite" href="#ref-1">[1]</a><a class="inline-cite" href="#ref-2">[2]</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-explain lesson-section">
+      <div class="lesson-shell">
+        <div class="lesson-section-heading">
+          <p class="lesson-index">02 / THREE IDEAS, ONE FLIGHT</p>
+          <h2>Flight is a team effort.</h2>
+          <p>Three things work together to make powered flight possible. Each has a different job.</p>
+        </div>
+        <div class="lesson-concept-grid">
+          <article class="lesson-concept-card">
+            <div class="concept-number">01</div>
+            <svg viewBox="0 0 180 120" role="img" aria-label="Original side-on wing illustration with airflow lines"><path class="concept-air" d="M8 37C48 26 108 29 169 24M8 62C48 53 108 56 169 51M8 88C48 80 108 81 169 77"/><path class="concept-wing" d="M31 74C65 40 120 37 153 53C161 57 157 62 148 66C107 82 63 87 31 74Z"/><path class="concept-arrow" d="M96 52V12M88 21L96 12L104 21"/></svg>
+            <h3>The wing</h3>
+            <p>As the aircraft moves through air, its wings produce an aerodynamic force. Most of the aircraft's lift comes from its wings. <a class="inline-cite" href="#ref-2">[2]</a></p>
+          </article>
+          <article class="lesson-concept-card">
+            <div class="concept-number">02</div>
+            <svg viewBox="0 0 180 120" role="img" aria-label="Original propulsion illustration showing air moving backward and thrust forward"><path class="concept-engine" d="M50 42H130Q146 42 146 60Q146 78 130 78H50Z"/><path class="concept-engine-line" d="M64 47V73M75 47V73M86 47V73M97 47V73"/><path class="concept-air" d="M142 48L170 35M142 60H174M142 72L170 85"/><path class="concept-thrust" d="M48 60H12M21 51L12 60L21 69"/></svg>
+            <h3>Propulsion</h3>
+            <p>An engine or propeller produces thrust, helping the aircraft move through the air and overcome drag. <a class="inline-cite" href="#ref-2">[2]</a></p>
+          </article>
+          <article class="lesson-concept-card">
+            <div class="concept-number">03</div>
+            <svg viewBox="0 0 180 120" role="img" aria-label="Original illustration of the aircraft with opposing upward lift and downward weight arrows"><path class="concept-mini-plane" d="M29 59H145L164 65L145 71H29L13 65Z"/><path class="concept-arrow" d="M87 50V12M79 21L87 12L95 21"/><path class="concept-weight" d="M87 80V110M79 101L87 110L95 101"/></svg>
+            <h3>The forces</h3>
+            <p>Lift, weight, thrust and drag act together. Their relationship shapes how the aircraft moves. <a class="inline-cite" href="#ref-1">[1]</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-forces lesson-section" id="four-forces">
+      <div class="lesson-shell">
+        <div class="lesson-section-heading lesson-section-heading-wide">
+          <div><p class="lesson-index">03 / THE FOUR FORCES</p><h2>Meet the forces behind <em>flight.</em></h2></div>
+          <p>Every force has a direction as well as a size. Select one below to see what it does.</p>
+        </div>
+        <div class="force-explorer">
+          <div class="force-visual-wrap">
+            <div class="force-visual-topline"><span>SIMPLIFIED / STRAIGHT-AND-LEVEL FLIGHT</span><span>NOT TO SCALE</span></div>
+            <svg class="force-plane-svg" viewBox="0 0 760 390" role="img" aria-labelledby="force-svg-title force-svg-desc">
+              <title id="force-svg-title">Four forces acting on an aeroplane</title>
+              <desc id="force-svg-desc">A side-on aeroplane with lift pointing upward, weight downward, thrust forward and drag backward in a simplified straight-and-level flight view.</desc>
+              <defs>
+                <marker id="forceArrowLift" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2787BE"/></marker>
+                <marker id="forceArrowWeight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#C18B4E"/></marker>
+                <marker id="forceArrowThrust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#329477"/></marker>
+                <marker id="forceArrowDrag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#B66C67"/></marker>
+              </defs>
+              <g class="force-grid" stroke="currentColor" fill="none"><path d="M45 195H715M380 35V350"/><circle cx="380" cy="195" r="132"/><circle cx="380" cy="195" r="88" stroke-dasharray="2 8"/></g>
+              <g class="force-aircraft" transform="translate(380 196)">
+                <path d="M-210 -5L-30 -8L12 -20L43 -20L29 -6L189 -2L219 5L189 12L29 8L43 25L12 25L-30 9L-210 5L-227 0Z" class="force-fuselage"/>
+                <path d="M-54 -6L2 -118L31 -124L16 -5M-54 6L2 118L31 124L16 5" class="force-wing"/>
+                <path d="M-185 -6L-220 -59L-195 -62L-139 -8M-185 6L-220 59L-195 62L-139 8" class="force-wing force-tail"/>
+                <path d="M-8 -2H160" class="force-detail-line"/>
+                <circle cx="-105" cy="0" r="3" class="force-center-dot"/>
+              </g>
+              <g class="force-vector force-vector-lift" data-force-vector="lift"><path d="M380 133V48" marker-end="url(#forceArrowLift)"/><text x="398" y="55">LIFT</text></g>
+              <g class="force-vector force-vector-weight" data-force-vector="weight"><path d="M380 257V340" marker-end="url(#forceArrowWeight)"/><text x="398" y="336">WEIGHT</text></g>
+              <g class="force-vector force-vector-thrust" data-force-vector="thrust"><path d="M522 196H690" marker-end="url(#forceArrowThrust)"/><text x="606" y="178">THRUST</text></g>
+              <g class="force-vector force-vector-drag" data-force-vector="drag"><path d="M238 196H70" marker-end="url(#forceArrowDrag)"/><text x="150" y="178">DRAG</text></g>
+            </svg>
+            <div class="force-visual-caption"><span>FORCE DIRECTIONS IN A SIMPLIFIED LEVEL-FLIGHT VIEW</span><span>SC / FIG 01</span></div>
+            <button class="lesson-replay-button" type="button" data-replay-forces><span aria-hidden="true">↻</span> Replay force animation</button>
+          </div>
+          <div class="force-controls" role="group" aria-label="Explore the four forces">
+            <button class="force-choice is-active" type="button" data-force="lift" aria-pressed="true"><span class="force-choice-symbol force-lift-symbol">↑</span><span><strong>Lift</strong><small>THE AERODYNAMIC FORCE</small></span><span class="force-choice-arrow">↗</span></button>
+            <button class="force-choice" type="button" data-force="weight" aria-pressed="false"><span class="force-choice-symbol force-weight-symbol">↓</span><span><strong>Weight</strong><small>THE FORCE OF GRAVITY</small></span><span class="force-choice-arrow">↗</span></button>
+            <button class="force-choice" type="button" data-force="thrust" aria-pressed="false"><span class="force-choice-symbol force-thrust-symbol">→</span><span><strong>Thrust</strong><small>THE PROPULSIVE FORCE</small></span><span class="force-choice-arrow">↗</span></button>
+            <button class="force-choice" type="button" data-force="drag" aria-pressed="false"><span class="force-choice-symbol force-drag-symbol">←</span><span><strong>Drag</strong><small>THE AERODYNAMIC RESISTANCE</small></span><span class="force-choice-arrow">↗</span></button>
+            <div class="force-description" aria-live="polite" data-force-description>
+              <span class="lesson-index">LIFT / 01</span>
+              <h3>The wing's aerodynamic force.</h3>
+              <p>Lift is generated as the aircraft moves through air. It acts perpendicular to the flight path, and most of an aeroplane's lift is generated by its wings. <a class="inline-cite" href="#ref-2">[2]</a></p>
+            </div>
+          </div>
+        </div>
+        <p class="lesson-diagram-note">The arrows show direction, not relative magnitude. In this simplified level-flight view, the flight path is horizontal, so lift is drawn upward. In a climb, turn or other manoeuvre, force directions must be considered relative to the actual flight path. <a class="inline-cite" href="#ref-2">[2]</a><a class="inline-cite" href="#ref-3">[3]</a></p>
+      </div>
+    </section>
+
+    <section class="lesson-cruise lesson-section">
+      <div class="lesson-shell lesson-cruise-grid">
+        <div class="lesson-cruise-copy">
+          <p class="lesson-index">04 / WHEN FORCES BALANCE</p>
+          <h2>What does steady flight <em>look like?</em></h2>
+          <p>In an idealised, steady, straight-and-level flight condition with no acceleration, the opposing forces balance:</p>
+          <div class="balance-equations"><div><span>VERTICAL</span><strong>Lift = Weight</strong></div><div><span>HORIZONTAL</span><strong>Thrust = Drag</strong></div></div>
+          <p>With no net force, the aircraft continues at a constant velocity and altitude. This is the simple balance behind steady cruise. <a class="inline-cite" href="#ref-4">[4]</a></p>
+        </div>
+        <div class="balance-visual" role="img" aria-label="Original balanced force diagram showing equal opposing forces during steady straight-and-level flight">
+          <div class="balance-label balance-label-top">LIFT</div><div class="balance-label balance-label-bottom">WEIGHT</div>
+          <div class="balance-label balance-label-left">DRAG</div><div class="balance-label balance-label-right">THRUST</div>
+          <svg viewBox="0 0 500 330" aria-hidden="true">
+            <defs><marker id="balanceBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2787BE"/></marker><marker id="balanceGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#C18B4E"/></marker></defs>
+            <circle cx="250" cy="165" r="120" class="balance-circle"/><path d="M250 44V288M90 165H410" class="balance-axis"/>
+            <g transform="translate(250 165)"><path d="M-112 -5L-18 -8L9 -17L29 -17L20 -5L99 -2L120 4L99 10L20 7L29 19L9 19L-18 8L-112 5L-127 0Z" class="balance-plane"/><path d="M-22 -5L8 -62L24 -65L13 -4M-22 5L8 62L24 65L13 4" class="balance-plane"/></g>
+            <path d="M250 105V48" class="balance-lift-arrow" marker-end="url(#balanceBlue)"/><path d="M250 225V282" class="balance-weight-arrow" marker-end="url(#balanceGold)"/><path d="M175 165H100" class="balance-drag-arrow" marker-end="url(#balanceGold)"/><path d="M325 165H400" class="balance-thrust-arrow" marker-end="url(#balanceBlue)"/>
+          </svg>
+          <div class="balance-caption">A BALANCED, IDEALISED CRUISE CONDITION</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-journey lesson-section" id="flight-journey">
+      <div class="lesson-shell">
+        <div class="lesson-section-heading lesson-section-heading-wide">
+          <div><p class="lesson-index">05 / ONE FLIGHT, DIFFERENT CONDITIONS</p><h2>From runway to <em>open sky.</em></h2></div>
+          <p>The aircraft's flight path changes throughout a journey. Select a phase and see how to think about the forces acting on it.</p>
+        </div>
+        <div class="journey-explorer" data-phase="takeoff">
+          <div class="journey-scene" role="img" aria-label="Original animated side view of an aircraft moving through takeoff, climb, cruise and descent">
+            <div class="journey-sky-grid" aria-hidden="true"></div>
+            <div class="journey-ground"></div>
+            <svg viewBox="0 0 760 300" aria-hidden="true">
+              <path class="journey-route journey-route-base" d="M38 226C128 226 166 226 217 178S340 85 438 85S594 94 710 202"/>
+              <path class="journey-route journey-route-progress" d="M38 226C128 226 166 226 217 178S340 85 438 85S594 94 710 202"/>
+              <g class="journey-plane" transform="translate(90 221) rotate(0)"><path d="M-49 -2L-10 -3L1 -10L8 -10L5 -2L42 -1L50 2L42 5L5 4L8 11L1 11L-10 4L-49 3L-55 0Z"/><path d="M-12 -2L1 -25L8 -26L4 -2M-12 2L1 25L8 26L4 2" class="journey-wing"/></g>
+              <g class="journey-points"><circle cx="38" cy="226" r="4"/><circle cx="217" cy="178" r="4"/><circle cx="438" cy="85" r="4"/><circle cx="710" cy="202" r="4"/></g>
+              <g class="journey-labels"><text x="35" y="265">RUNWAY</text><text x="185" y="153">CLIMB</text><text x="410" y="57">CRUISE</text><text x="650" y="238">DESCENT</text></g>
+            </svg>
+            <div class="journey-scene-footer"><span>CONCEPTUAL FLIGHT PATH</span><span data-journey-scene-label>01 / TAKEOFF</span></div>
+          </div>
+          <div class="journey-control-panel">
+            <div class="journey-phase-tabs" role="group" aria-label="Select a phase of flight">
+              <button class="journey-tab is-active" type="button" data-phase-select="takeoff" aria-pressed="true"><span>01</span>Takeoff</button>
+              <button class="journey-tab" type="button" data-phase-select="climb" aria-pressed="false"><span>02</span>Climb</button>
+              <button class="journey-tab" type="button" data-phase-select="cruise" aria-pressed="false"><span>03</span>Cruise</button>
+              <button class="journey-tab" type="button" data-phase-select="descent" aria-pressed="false"><span>04</span>Descent</button>
+            </div>
+            <div class="journey-explanation" aria-live="polite">
+              <span class="lesson-index" data-journey-index>PHASE 01 / TAKEOFF</span>
+              <h3 data-journey-title>Building the airflow.</h3>
+              <p data-journey-copy>As the aircraft accelerates along the runway, airflow over the wings increases. The wing's aerodynamic forces build with that airflow. When the aircraft reaches the conditions needed to take off, it leaves the runway and begins its climb. <a class="inline-cite" href="#ref-1">[1]</a></p>
+            </div>
+            <div class="journey-actions"><button type="button" class="journey-play" data-journey-play><span aria-hidden="true">▶</span> Play the journey</button><button type="button" class="journey-reset" data-journey-reset>Reset</button></div>
+          </div>
+        </div>
+        <p class="lesson-diagram-note">This is a conceptual learning visual, not a performance model. Actual takeoff, climb and descent characteristics vary with aircraft design, weight, configuration and atmospheric conditions.</p>
+      </div>
+    </section>
+
+    <section class="lesson-misconception lesson-section">
+      <div class="lesson-shell misconception-panel">
+        <div class="misconception-mark" aria-hidden="true">?</div>
+        <div>
+          <p class="lesson-index">06 / A COMMON QUESTION</p>
+          <h2>Do the engines <em>keep the aircraft up?</em></h2>
+          <p class="lesson-lead">Not directly. The engines provide thrust. The wings generate most of the lift.</p>
+          <p>That distinction becomes easy to see when you think about a glider. A glider has no engine of its own, yet it can remain airborne after being launched or towed. It moves through the air and its wings generate lift; it gradually trades height for distance unless it finds rising air. <a class="inline-cite" href="#ref-2">[2]</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-summary lesson-section">
+      <div class="lesson-shell lesson-summary-grid">
+        <div>
+          <p class="lesson-index">07 / TAKE IT WITH YOU</p>
+          <h2>Flight is <em>physics in motion.</em></h2>
+          <p class="lesson-lead">An aeroplane doesn't stay in the air because of one part working alone. Flight comes from the way the aircraft, its wings, propulsion and the surrounding air work together.</p>
+          <a class="lesson-back-link" href="index.html#explore">← BACK TO AIRCRAFT BASICS</a>
+        </div>
+        <div class="lesson-takeaways">
+          <div><span>01</span><p>Wings generate most of an aeroplane's lift.</p></div>
+          <div><span>02</span><p>Engines or propellers provide thrust.</p></div>
+          <div><span>03</span><p>Weight acts towards Earth's centre; drag opposes motion through air.</p></div>
+          <div><span>04</span><p>The balance of forces changes with the aircraft's flight condition.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-quiz lesson-section" id="quick-check">
+      <div class="lesson-shell lesson-quiz-shell">
+        <div class="lesson-section-heading"><p class="lesson-index">08 / QUICK FLIGHT CHECK</p><h2>Have the basics <em>clicked?</em></h2><p>Four quick questions to check what you've picked up.</p></div>
+        <form class="lesson-quiz-form" data-lesson-quiz>
+          <fieldset data-question="0"><legend><span>01</span> Which part of a conventional aeroplane generates most of its lift?</legend><label><input type="radio" name="q1" value="0"><span>The engines</span></label><label><input type="radio" name="q1" value="1"><span>The wings</span></label><label><input type="radio" name="q1" value="2"><span>The landing gear</span></label></fieldset>
+          <fieldset data-question="1"><legend><span>02</span> What is the main job of the propulsion system?</legend><label><input type="radio" name="q2" value="0"><span>To directly hold the aircraft up</span></label><label><input type="radio" name="q2" value="1"><span>To produce thrust</span></label><label><input type="radio" name="q2" value="2"><span>To remove the aircraft's weight</span></label></fieldset>
+          <fieldset data-question="2"><legend><span>03</span> Which force always points towards Earth's centre?</legend><label><input type="radio" name="q3" value="0"><span>Lift</span></label><label><input type="radio" name="q3" value="1"><span>Drag</span></label><label><input type="radio" name="q3" value="2"><span>Weight</span></label></fieldset>
+          <fieldset data-question="3"><legend><span>04</span> In ideal steady, straight-and-level, unaccelerated flight, which statement is correct?</legend><label><input type="radio" name="q4" value="0"><span>Lift equals weight, and thrust equals drag</span></label><label><input type="radio" name="q4" value="1"><span>Lift equals thrust, and drag equals weight</span></label><label><input type="radio" name="q4" value="2"><span>All four forces point upwards</span></label></fieldset>
+          <div class="quiz-submit-row"><button class="lesson-primary-button" type="submit">CHECK MY ANSWERS <span aria-hidden="true">↗</span></button><p class="quiz-feedback" data-quiz-feedback aria-live="polite">Choose one answer for each question.</p></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="lesson-references lesson-section" id="references">
+      <div class="lesson-shell">
+        <div class="lesson-section-heading"><p class="lesson-index">09 / REFERENCES & FURTHER READING</p><h2>Follow the <em>source.</em></h2><p>Our illustrations and animations are original StratoCrux work. These sources support the technical explanations in this lesson.</p></div>
+        <ol class="lesson-reference-list">
+          <li id="ref-1"><span class="reference-number">[1]</span><div><strong>Federal Aviation Administration</strong><p><em>Pilot's Handbook of Aeronautical Knowledge</em>, FAA-H-8083-25C, Chapter 4: Principles of Flight. Primary reference for the physical principles and forces acting on aircraft.</p><a href="https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-4-principles-flight" target="_blank" rel="noopener noreferrer">Read Chapter 4 ↗</a></div></li>
+          <li id="ref-2"><span class="reference-number">[2]</span><div><strong>NASA Glenn Research Center</strong><p><em>Four Forces on an Airplane.</em> Explains lift, weight, thrust, drag, their directions and the role of the aircraft's propulsion system.</p><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/four-forces-on-an-airplane/" target="_blank" rel="noopener noreferrer">Read NASA's explanation ↗</a></div></li>
+          <li id="ref-3"><span class="reference-number">[3]</span><div><strong>NASA Glenn Research Center</strong><p><em>Forces in a Climb.</em> Shows how lift and drag are defined relative to the flight path while weight remains vertically directed.</p><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/forces-in-a-climb/" target="_blank" rel="noopener noreferrer">Explore forces in a climb ↗</a></div></li>
+          <li id="ref-4"><span class="reference-number">[4]</span><div><strong>NASA Glenn Research Center</strong><p><em>Cruise Conditions.</em> Explains the idealised equilibrium of forces during steady cruise.</p><a href="https://www.nasa.gov/aeronautics/aeronautics-stem/bga/cruise-conditions/" target="_blank" rel="noopener noreferrer">Explore cruise conditions ↗</a></div></li>
+        </ol>
+        <p class="lesson-source-note">Educational explanation only. This lesson introduces general aerodynamic principles; it is not flight instruction, aircraft-specific guidance or an operational procedure.</p>
+      </div>
+    </section>
   </main>
-  <footer><a class="wordmark" href="https://stratocrux.pages.dev/" aria-label="StratoCrux home"><img class="brand-logo" src="assets/brand/stratocrux-aviation.svg" alt="StratoCrux Aviation"></a><span>A STRATOCRUX AVIATION EXPLAINER</span><span></span></footer><script src="script.js"></script>
-<nav class="sc-legal-global" aria-label="Legal information"><a href="/legal/">Legal centre</a><a href="/legal/privacy.html">Privacy</a><a href="/legal/terms.html">Terms</a><a href="/legal/community-guidelines.html">Community rules</a><a href="/legal/disclaimers.html">Disclaimers</a><a href="/legal/grievance.html">Report / grievance</a></nav>
-</body></html>
+
+  <footer class="lesson-footer">
+    <a class="brand" href="index.html" aria-label="StratoCrux Aviation home"><img class="brand-logo" src="assets/brand/stratocrux-aviation.svg" alt="StratoCrux Aviation"></a>
+    <span>A STRATOCRUX AIRCRAFT BASICS LESSON</span>
+    <a href="community/">ASK A QUESTION IN THE HANGAR ↗</a>
+  </footer>
+  <script src="script.js" defer></script>
+  <script src="lesson-one.js" defer></script>
+  <nav class="sc-legal-global" aria-label="Legal information"><a href="/legal/">Legal centre</a><a href="/legal/privacy.html">Privacy</a><a href="/legal/terms.html">Terms</a><a href="/legal/community-guidelines.html">Community rules</a><a href="/legal/disclaimers.html">Disclaimers</a><a href="/legal/grievance.html">Report / grievance</a></nav>
+</body>
+</html>
