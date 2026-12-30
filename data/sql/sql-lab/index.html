@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <script src="../../ui/stratocrux-theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Write and execute PostgreSQL queries in the StratoCrux SQL Lab. Practise with an original synthetic Commerce database directly in your browser.">
+  <meta name="description" content="Write and execute PostgreSQL queries in the StratoCrux SQL Lab. Practise with original synthetic Commerce, Media, Marketing and SQL JOINs datasets directly in your browser.">
   <meta name="theme-color" content="#F7FAFC">
   <title>Interactive SQL Lab | StratoCrux Data</title>
   <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
@@ -31,25 +31,25 @@
     <div>
       <p class="eyebrow">STRATOCRUX DATA / INTERACTIVE ENVIRONMENT</p>
       <h1>SQL, MEET<br><em>HANDS-ON.</em></h1>
-      <p class="intro">Write a query. Run it. Inspect the result. Explore original Commerce, Media and Marketing datasets in a PostgreSQL sandbox that runs locally in your browser.</p>
+      <p class="intro">Write a query. Run it. Inspect the result. Explore original Commerce, Media, Marketing and SQL JOINs video datasets in a PostgreSQL sandbox that runs locally in your browser.</p>
     </div>
     <div class="engine-card">
       <span class="engine-label">ENGINE</span>
       <strong>POSTGRESQL</strong>
-      <span class="engine-sub">3 ORIGINAL DATA WORLDS / 12 TABLES</span><span class="engine-sub">PGLITE / WEBASSEMBLY</span>
+      <span class="engine-sub">4 ORIGINAL DATA WORLDS / 16 TABLES</span><span class="engine-sub">PGLITE / WEBASSEMBLY</span>
       <span class="engine-state" id="engineState"><i></i> CONNECTING TO DATABASE</span>
     </div>
   </section>
 
   <section class="lab-notice" aria-label="Sandbox information">
     <span class="notice-icon">◎</span>
-    <p><strong>Your sandbox, your rules.</strong> Each visitor gets an independent temporary database in their browser, with original Commerce, Media and Marketing sample data. Queries are not sent to a StratoCrux application server. Refreshing the page restores the original datasets.</p>
+    <p><strong>Your sandbox, your rules.</strong> Each visitor gets an independent temporary database in their browser, with original Commerce, Media, Marketing and JOIN demo sample data. The JOIN demo lives in its own schema, so its customers and orders tables do not interfere with Commerce. Queries are not sent to a StratoCrux application server. Refreshing the page restores the original datasets.</p>
   </section>
 
   <section class="workspace" aria-label="SQL workspace">
     <aside class="explorer panel">
       <div class="panel-heading"><span>DATABASE EXPLORER</span><span class="live-dot" aria-hidden="true"></span></div>
-      <div class="database-name"><span class="db-icon">▤</span><div><strong>stratocrux_lab</strong><small>POSTGRESQL / PUBLIC</small></div></div>
+      <div class="database-name"><span class="db-icon">▤</span><div><strong>stratocrux_lab</strong><small>POSTGRESQL / PUBLIC + JOIN_DEMO</small></div></div>
       <div class="explorer-caption">TABLES <span id="tableCount">LOADING</span></div>
       <div id="tableList" class="table-list"><p class="muted small">Loading database schema…</p></div>
       <div class="explorer-help">Select a table to load a preview query into the editor.</div>
@@ -69,6 +69,21 @@
               <option value="revenue">Revenue by product category</option>
               <option value="media">Documentary titles (Media)</option>
               <option value="marketing">Budget by channel (Marketing)</option>
+              <optgroup label="SQL JOINS VIDEO / JOIN_DEMO SCHEMA">
+                <option value="join_tables">Explore the video tables</option>
+                <option value="join_inner">INNER JOIN: matching pairs</option>
+                <option value="join_left">LEFT JOIN: all customers</option>
+                <option value="join_right">RIGHT JOIN: all orders</option>
+                <option value="join_full">FULL OUTER JOIN: both sides</option>
+                <option value="join_cross">CROSS JOIN: customer-month grid</option>
+                <option value="join_explosion">Why rows multiply: $120 → $360</option>
+                <option value="join_preaggregate">Fix: aggregate before joining</option>
+                <option value="join_where_trap">WHERE after LEFT JOIN</option>
+                <option value="join_on_filter">Filter in ON instead</option>
+                <option value="join_quiz_tickets">Quiz: LEFT JOIN tickets</option>
+                <option value="join_quiz_inner">Quiz: INNER JOIN orders</option>
+                <option value="join_quiz_both">Quiz: two LEFT JOINs</option>
+              </optgroup>
             </select>
           </label>
           <button class="quiet-button" id="clearButton" type="button">CLEAR</button>
@@ -101,7 +116,7 @@ LIMIT 10;</textarea></div>
     <article class="panel quick-start">
       <p class="eyebrow">GOOD PLACE TO BEGIN</p>
       <h2>EXPLORE THE<br><em>DATA FIRST.</em></h2>
-      <p>Try selecting a table from the explorer, then run a simple SELECT query. The Commerce, Media and Marketing tables live together in this learning database.</p>
+      <p>Try selecting a table from the explorer, then run a simple SELECT query. Commerce, Media and Marketing live in the public schema; the SQL JOINs video tables are isolated in join_demo.</p>
       <div class="quick-examples"><button type="button" data-query="SELECT * FROM customers LIMIT 10;">VIEW CUSTOMERS ↗</button><button type="button" data-query="SELECT * FROM products ORDER BY unit_price DESC;">VIEW PRODUCTS ↗</button></div>
     </article>
     <article class="panel lab-rules">
@@ -109,9 +124,9 @@ LIMIT 10;</textarea></div>
       <h2>SAFE TO<br><em>EXPERIMENT.</em></h2>
       <ul>
         <li>Full PostgreSQL query engine in the browser.</li>
-        <li>Three original datasets: Commerce, Media and Marketing.</li>
+        <li>Four original datasets: Commerce, Media, Marketing and the SQL JOINs video demo.</li>
         <li>SELECT, JOIN, GROUP BY, CTEs, window functions and data changes are supported.</li>
-        <li>Reset restores the original Commerce dataset.</li>
+        <li>Reset restores all four original datasets, including the SQL JOINs video demo.</li>
         <li>Queries have an execution timeout and result display limit.</li>
       </ul>
       <a href="../practice-lab/">EXPLORE GUIDED PRACTICE CHALLENGES ↗</a>

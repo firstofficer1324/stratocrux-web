@@ -9,7 +9,7 @@ async function createDatabase() {
     postgresqlconf: ["statement_timeout = '8000ms'", "lock_timeout = '3000ms'"]
   });
 
-  const datasetFiles = ["commerce.sql", "media.sql", "marketing.sql"];
+  const datasetFiles = ["commerce.sql", "media.sql", "marketing.sql", "joins.sql"];
   for (const fileName of datasetFiles) {
     const response = await fetch(new URL(`./datasets/${fileName}`, import.meta.url));
     if (!response.ok) {
@@ -61,24 +61,25 @@ function serialiseResults(results) {
 
 async function inspectDatabase(pg) {
   const result = await pg.query(`
-    SELECT table_name, column_name, data_type, is_nullable
+    SELECT table_schema, table_name, column_name, data_type, is_nullable
     FROM information_schema.columns
-    WHERE table_schema = 'public'
+    WHERE table_schema IN ('public', 'join_demo')
       AND table_name NOT LIKE 'pg_%'
-    ORDER BY table_name, ordinal_position;
+    ORDER BY table_schema, table_name, ordinal_position;
   `);
 
   const tables = new Map();
   for (const row of result.rows) {
-    if (!tables.has(row.table_name)) tables.set(row.table_name, []);
-    tables.get(row.table_name).push({
+    const tableKey = `${row.table_schema}.${row.table_name}`;
+    if (!tables.has(tableKey)) tables.set(tableKey, { schema: row.table_schema, name: row.table_name, columns: [] });
+    tables.get(tableKey).columns.push({
       name: row.column_name,
       type: row.data_type,
       nullable: row.is_nullable === "YES"
     });
   }
 
-  return Array.from(tables.entries()).map(([name, columns]) => ({ name, columns }));
+  return Array.from(tables.values());
 }
 
 async function handleMessage(message) {

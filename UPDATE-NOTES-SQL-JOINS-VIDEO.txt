@@ -1,0 +1,35 @@
+STRATOCRUX DATA / SQL JOINS VIDEO DATASET UPDATE
+
+What changed
+- Added the original synthetic SQL JOINs video dataset in schema join_demo.
+- Tables: customers, orders, support_tickets and months.
+- Added 12 runnable SQL JOIN examples plus a four-table preview to the SQL Lab starter picker.
+- Added direct links so guided-practice challenges can open the relevant SQL Lab query preloaded.
+- Added four video-specific JOIN challenges to the SQL Practice Lab.
+- Updated SQL Lab and Practice Lab descriptions to reflect four dataset worlds and 16 total tables.
+
+Important namespace note
+The existing Commerce tables remain public.customers and public.orders. The video dataset uses
+join_demo.customers and join_demo.orders to avoid collisions. Use the schema-qualified names
+shown in the SQL Lab examples.
+
+Expected checks
+INNER JOIN: 3 rows
+LEFT JOIN: 4 rows
+RIGHT JOIN: 4 rows
+FULL OUTER JOIN: 5 rows
+CROSS JOIN (3 customers x 2 months): 6 rows
+Ava's orders x support tickets: 6 joined rows, 2 distinct orders, SUM(amount) = 360
+Pre-aggregated Ava spend: 120; ticket count: 3
+LEFT JOIN tickets: 5 rows
+INNER JOIN orders: 3 rows
+LEFT JOIN orders then LEFT JOIN tickets: 8 rows
+
+Files changed
+- data/sql/sql-lab/worker.js
+- data/sql/sql-lab/app.js
+- data/sql/sql-lab/index.html
+- data/sql/sql-lab/datasets/joins.sql (new)
+- data/sql/sql-lab/datasets/joins-README.txt (new)
+- data/sql/practice-lab/index.html
+- data/sql/database-fundamentals.html

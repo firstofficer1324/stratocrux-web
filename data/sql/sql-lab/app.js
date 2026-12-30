@@ -84,6 +84,137 @@ ORDER BY release_year DESC, title_name;`
 FROM campaigns
 GROUP BY channel
 ORDER BY total_budget DESC;`
+    },
+    join_tables: {
+      task: "Explore the SQL JOINs video tables",
+      sql: `SELECT * FROM join_demo.customers ORDER BY customer_id;
+
+SELECT * FROM join_demo.orders ORDER BY order_id;
+
+SELECT * FROM join_demo.support_tickets ORDER BY ticket_id;
+
+SELECT * FROM join_demo.months ORDER BY month_id;`
+    },
+    join_inner: {
+      task: "INNER JOIN: keep matching customer-order pairs",
+      sql: `SELECT c.name, o.order_id, o.amount
+FROM join_demo.customers AS c
+INNER JOIN join_demo.orders AS o
+    ON o.customer_id = c.customer_id
+ORDER BY c.customer_id, o.order_id;`
+    },
+    join_left: {
+      task: "LEFT JOIN: keep every customer",
+      sql: `SELECT c.name, o.order_id, o.amount
+FROM join_demo.customers AS c
+LEFT JOIN join_demo.orders AS o
+    ON o.customer_id = c.customer_id
+ORDER BY c.customer_id, o.order_id;`
+    },
+    join_right: {
+      task: "RIGHT JOIN: keep every order, including guest checkout",
+      sql: `SELECT c.name, o.order_id, o.customer_id, o.amount
+FROM join_demo.customers AS c
+RIGHT JOIN join_demo.orders AS o
+    ON o.customer_id = c.customer_id
+ORDER BY o.order_id;`
+    },
+    join_full: {
+      task: "FULL OUTER JOIN: keep unmatched rows from both sides",
+      sql: `SELECT c.name, o.order_id, o.customer_id, o.amount
+FROM join_demo.customers AS c
+FULL OUTER JOIN join_demo.orders AS o
+    ON o.customer_id = c.customer_id
+ORDER BY COALESCE(c.customer_id, o.customer_id), o.order_id;`
+    },
+    join_cross: {
+      task: "CROSS JOIN: build a customer-by-month grid",
+      sql: `SELECT c.name, m.month_name
+FROM join_demo.customers AS c
+CROSS JOIN join_demo.months AS m
+ORDER BY c.customer_id, m.month_id;`
+    },
+    join_explosion: {
+      task: "See why two orders and three tickets create six rows",
+      sql: `SELECT
+    c.name,
+    SUM(o.amount) AS reported_spend,
+    COUNT(*) AS joined_rows,
+    COUNT(DISTINCT o.order_id) AS distinct_orders
+FROM join_demo.customers AS c
+JOIN join_demo.orders AS o
+    ON o.customer_id = c.customer_id
+JOIN join_demo.support_tickets AS t
+    ON t.customer_id = c.customer_id
+GROUP BY c.customer_id, c.name
+ORDER BY c.customer_id;`
+    },
+    join_preaggregate: {
+      task: "Fix row multiplication by aggregating before joining",
+      sql: `WITH order_summary AS (
+    SELECT customer_id, SUM(amount) AS spent
+    FROM join_demo.orders
+    GROUP BY customer_id
+),
+ticket_summary AS (
+    SELECT customer_id, COUNT(*) AS tickets
+    FROM join_demo.support_tickets
+    GROUP BY customer_id
+)
+SELECT
+    c.name,
+    o.spent,
+    COALESCE(t.tickets, 0) AS tickets
+FROM join_demo.customers AS c
+LEFT JOIN order_summary AS o
+    ON o.customer_id = c.customer_id
+LEFT JOIN ticket_summary AS t
+    ON t.customer_id = c.customer_id
+ORDER BY c.customer_id;`
+    },
+    join_where_trap: {
+      task: "WHERE after a LEFT JOIN: see why customers disappear",
+      sql: `SELECT c.name, o.order_id, o.amount
+FROM join_demo.customers AS c
+LEFT JOIN join_demo.orders AS o
+    ON o.customer_id = c.customer_id
+WHERE o.amount > 50
+ORDER BY c.customer_id, o.order_id;`
+    },
+    join_on_filter: {
+      task: "Put the order filter in ON to preserve every customer",
+      sql: `SELECT c.name, o.order_id, o.amount
+FROM join_demo.customers AS c
+LEFT JOIN join_demo.orders AS o
+    ON o.customer_id = c.customer_id
+   AND o.amount > 50
+ORDER BY c.customer_id, o.order_id;`
+    },
+    join_quiz_tickets: {
+      task: "Quiz: customers LEFT JOIN support tickets (five rows)",
+      sql: `SELECT c.name, t.ticket_id
+FROM join_demo.customers AS c
+LEFT JOIN join_demo.support_tickets AS t
+    ON t.customer_id = c.customer_id
+ORDER BY c.customer_id, t.ticket_id;`
+    },
+    join_quiz_inner: {
+      task: "Quiz: customers INNER JOIN orders (three rows)",
+      sql: `SELECT c.name, o.order_id
+FROM join_demo.customers AS c
+INNER JOIN join_demo.orders AS o
+    ON o.customer_id = c.customer_id
+ORDER BY c.customer_id, o.order_id;`
+    },
+    join_quiz_both: {
+      task: "Quiz: LEFT JOIN orders, then LEFT JOIN tickets (eight rows)",
+      sql: `SELECT c.name, o.order_id, t.ticket_id
+FROM join_demo.customers AS c
+LEFT JOIN join_demo.orders AS o
+    ON o.customer_id = c.customer_id
+LEFT JOIN join_demo.support_tickets AS t
+    ON t.customer_id = c.customer_id
+ORDER BY c.customer_id, o.order_id, t.ticket_id;`
     }
   };
 
@@ -152,13 +283,14 @@ ORDER BY total_budget DESC;`
     $("#tableCount").textContent = `${tables.length} TABLES`;
 
     const groups = [
-      { label: "COMMERCE", names: ["customers", "categories", "products", "orders", "order_items", "payments"] },
-      { label: "MEDIA", names: ["viewers", "titles", "watch_history"] },
-      { label: "MARKETING", names: ["campaigns", "contacts", "campaign_touches"] }
+      { label: "COMMERCE", schema: "public", names: ["customers", "categories", "products", "orders", "order_items", "payments"] },
+      { label: "MEDIA", schema: "public", names: ["viewers", "titles", "watch_history"] },
+      { label: "MARKETING", schema: "public", names: ["campaigns", "contacts", "campaign_touches"] },
+      { label: "JOIN DEMO / VIDEO DATA", schema: "join_demo", names: ["customers", "orders", "support_tickets", "months"] }
     ];
 
     groups.forEach((group) => {
-      const groupedTables = tables.filter((table) => group.names.includes(table.name));
+      const groupedTables = tables.filter((table) => table.schema === group.schema && group.names.includes(table.name));
       if (!groupedTables.length) return;
       const wrapper = document.createElement("div");
       wrapper.className = "table-group";
@@ -170,11 +302,13 @@ ORDER BY total_budget DESC;`
         const button = document.createElement("button");
         button.type = "button";
         button.className = "table-item";
-        button.innerHTML = `${escapeHtml(table.name)}<small>${table.columns.length} COLUMNS · VIEW SAMPLE</small>`;
-        button.title = `Load a preview query for ${table.name}`;
+        const qualifiedName = table.schema === "public" ? quoteIdentifier(table.name) : `${quoteIdentifier(table.schema)}.${quoteIdentifier(table.name)}`;
+        const displayName = table.schema === "public" ? table.name : `${table.schema}.${table.name}`;
+        button.innerHTML = `${escapeHtml(displayName)}<small>${table.columns.length} COLUMNS · VIEW SAMPLE</small>`;
+        button.title = `Load a preview query for ${displayName}`;
         button.addEventListener("click", () => {
-          setEditorValue(`SELECT *\nFROM ${quoteIdentifier(table.name)}\nLIMIT 20;`);
-          setHint(`Loaded a preview query for ${table.name}. Press Run Query.`);
+          setEditorValue(`SELECT *\nFROM ${qualifiedName}\nLIMIT 20;`);
+          setHint(`Loaded a preview query for ${displayName}. Press Run Query.`);
           if (state.editor) state.editor.focus();
         });
         wrapper.appendChild(button);
@@ -319,12 +453,12 @@ ORDER BY total_budget DESC;`
 
   async function resetDatabase() {
     if (!state.ready || state.running) return;
-    const confirmed = window.confirm("Reset the Commerce database to its original sample data? Your table changes in this browser session will be lost.");
+    const confirmed = window.confirm("Reset all SQL Lab datasets to their original sample data? Your table changes in this browser session will be lost.");
     if (!confirmed) return;
     state.running = true;
     $("#resetButton").disabled = true;
     $("#runButton").disabled = true;
-    setHint("Rebuilding the original Commerce database…");
+    setHint("Rebuilding all original SQL Lab datasets…");
     setEngineState("RESETTING DATABASE", "");
     try {
       const data = await request("reset", {}, 45000);
@@ -332,7 +466,7 @@ ORDER BY total_budget DESC;`
       setEditorValue(starterQueries.starter.sql);
       clearOutput();
       setEngineState("DATABASE READY", "ready");
-      setHint("Database restored to its original sample data.");
+      setHint("All SQL Lab datasets restored to their original sample data.");
     } catch (error) {
       renderError(error);
       setEngineState("RESET FAILED", "error");
@@ -402,10 +536,18 @@ ORDER BY total_budget DESC;`
       const data = await request("init", {}, 90000);
       renderSchema(data.tables);
       state.ready = true;
+      const requestedExample = new URLSearchParams(window.location.search).get("example");
+      const hasDeepLinkedExample = Boolean(requestedExample && starterQueries[requestedExample]);
+      if (hasDeepLinkedExample) {
+        $("#exampleSelect").value = requestedExample;
+        setEditorValue(starterQueries[requestedExample].sql);
+      }
       $("#runButton").disabled = false;
       $("#resetButton").disabled = false;
       setEngineState("DATABASE READY", "ready");
-      setHint("Ready. Press Ctrl / Cmd + Enter or Run Query.");
+      setHint(hasDeepLinkedExample
+        ? `Loaded: ${starterQueries[requestedExample].task}. Press Run Query when ready.`
+        : "Ready. Press Ctrl / Cmd + Enter or Run Query.");
     } catch (error) {
       setEngineState("COULD NOT START ENGINE", "error");
       setHint(error.message + " Check your internet connection and reload the page.");
