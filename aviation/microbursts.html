@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="ui/stratocrux-theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Understand microbursts and low-level wind shear: how a downburst forms, why headwind can turn into downdraft and tailwind, the Delta Flight 191 case study, and airport detection systems.">
+  <meta name="theme-color" content="#F6F9FC">
+  <title>Microbursts & Wind Shear | StratoCrux Aviation</title>
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ui/stratocrux-theme.css">
+  <link rel="stylesheet" href="lesson-one.css">
+  <link rel="stylesheet" href="microbursts.css">
+  <link rel="stylesheet" href="ui/legal-footer.css">
+</head>
+<body class="sc-lesson-page microburst-page">
+  <header class="topbar av-topbar lesson-topbar">
+    <a class="lesson-brand-lockup" href="index.html" aria-label="StratoCrux Aviation home">
+      <img class="lesson-brand-symbol" src="assets/brand/stratocrux-symbol.svg" alt="">
+      <span class="lesson-brand-name">StratoCrux<small>AVIATION</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#explore">Explore</a>
+      <a href="how-aircraft-fly.html">Lesson 01</a>
+      <a href="#microburst-mechanics">Microbursts</a>
+      <a class="nav-cta" href="community/">The Hangar <span aria-hidden="true">↗</span></a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span class="theme-toggle-label">Dark mode</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="mb-hero">
+      <div class="mb-hero-grid" aria-hidden="true"></div>
+      <div class="lesson-shell mb-hero-inner">
+        <div class="mb-hero-copy">
+          <div class="lesson-breadcrumb"><a href="index.html">AVIATION</a><span>/</span><span>WEATHER & FLIGHT SAFETY</span><span>/</span><span>TOPIC 02</span></div>
+          <p class="lesson-kicker"><span class="lesson-kicker-dot"></span> FLIGHT WEATHER / WINDSHEAR</p>
+          <h1>Microbursts: <em>the wind you can't see.</em></h1>
+          <p class="lesson-deck">A concentrated downdraft can spread into a powerful, rapidly changing wind field. Near the runway, a headwind gain can become a downdraft and a tailwind loss in moments.</p>
+          <div class="lesson-meta"><span>INTERMEDIATE</span><span>8–10 MIN READ</span><span>VISUAL EXPLAINER 002</span></div>
+          <a class="lesson-scroll-link" href="#microburst-mechanics">UNDERSTAND THE MICROBURST <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="mb-hero-art" role="img" aria-label="Original cross-section diagram of a microburst: air descends from a storm cloud and spreads outward near the ground while an aircraft approaches the runway">
+          <div class="mb-art-meta"><span>SC / WEATHER STUDY 002</span><span>CONCEPTUAL CROSS-SECTION</span></div>
+          <svg viewBox="0 0 760 480" aria-hidden="true">
+            <defs>
+              <linearGradient id="mbCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#91AEC0"/><stop offset="1" stop-color="#526F86"/></linearGradient>
+              <linearGradient id="mbAir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58A8D2" stop-opacity=".2"/><stop offset="1" stop-color="#58A8D2" stop-opacity=".9"/></linearGradient>
+              <marker id="mbArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5FAED6"/></marker>
+            </defs>
+            <g class="mb-hero-gridlines" fill="none" stroke="currentColor"><path d="M35 95H725M35 175H725M35 255H725M35 335H725M35 415H725"/><path d="M105 48V438M225 48V438M345 48V438M465 48V438M585 48V438M705 48V438"/></g>
+            <path d="M0 407H760" class="mb-ground-line"/>
+            <path d="M55 408H705" class="mb-runway-line" stroke-dasharray="9 8"/>
+            <g class="mb-cloud" fill="url(#mbCloud)"><path d="M240 150C225 126 239 96 268 89C281 53 328 41 359 61C386 22 449 31 464 75C503 70 530 99 517 131C539 153 520 181 489 181H272C240 181 220 166 240 150Z"/></g>
+            <g class="mb-downflow" fill="none" stroke="url(#mbAir)" stroke-width="7" stroke-linecap="round"><path d="M300 180V305" marker-end="url(#mbArrow)"/><path d="M350 180V326" marker-end="url(#mbArrow)"/><path d="M400 180V326" marker-end="url(#mbArrow)"/><path d="M450 180V305" marker-end="url(#mbArrow)"/></g>
+            <g class="mb-outflow" fill="none" stroke="#5FAED6" stroke-width="3" stroke-linecap="round" marker-end="url(#mbArrow)"><path d="M365 354C290 354 234 365 150 390"/><path d="M395 354C470 354 526 365 610 390"/></g>
+            <g class="mb-outflow-dash" fill="none" stroke="#9CD6EA" stroke-width="1.5" stroke-dasharray="5 9"><path d="M365 370C278 370 220 382 133 405"/><path d="M395 370C482 370 540 382 627 405"/></g>
+            <path class="mb-approach-path" d="M42 283C160 283 242 309 330 331" fill="none" stroke="#D6A46B" stroke-width="2" stroke-dasharray="5 8"/>
+            <g class="mb-plane" transform="translate(182 294) rotate(7)"><path d="M-62 -3L-17 -5L-3 -13L8 -13L4 -4L49 -2L63 3L49 8L4 6L8 16L-3 16L-17 5L-62 3L-70 0Z" fill="#E8F1F6" stroke="#66879B" stroke-width="1.3"/><path d="M-12 -3L2 -27L11 -28L7 -3M-12 3L2 27L11 28L7 3" fill="#B9CFDC" stroke="#66879B" stroke-width="1.2"/></g>
+            <g class="mb-hero-labels"><text x="375" y="20">CONVECTIVE CLOUD</text><text x="382" y="235">DOWNDRAFT</text><text x="380" y="444">DIVERGING SURFACE OUTFLOW</text><text x="64" y="256">APPROACH PATH</text></g>
+            <circle cx="375" cy="355" r="5" class="mb-impact-dot"/>
+          </svg>
+          <div class="mb-art-caption"><span>DESCENDING AIR / SPREADING OUTFLOW / RAPID WIND CHANGE</span><span>ORIGINAL STRATOCRUX ILLUSTRATION</span></div>
+        </div>
+      </div>
+      <div class="lesson-shell lesson-hero-bottom"><span>WEATHER / AERODYNAMICS / OPERATIONAL AWARENESS</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="mb-video-section lesson-section" id="video">
+      <div class="lesson-shell mb-video-grid">
+        <div class="mb-video-copy">
+          <p class="lesson-index">WATCH / STRATOCRUX AVIATION</p>
+          <h2>See the wind change <em>the whole picture.</em></h2>
+          <p>Start with the visual breakdown, then use the interactive sections below to revisit the mechanism, the Delta Flight 191 case study and the systems designed to detect low-level wind shear.</p>
+          <div class="mb-video-meta"><span>05:05 / VIDEO EXPLAINER</span><span>ORIGINAL STRATOCRUX VIDEO</span></div>
+        </div>
+        <div class="mb-video-frame">
+          <video controls playsinline preload="metadata" poster="assets/images/microburst-video-poster.jpg" aria-label="StratoCrux Aviation video explaining microbursts and wind shear">
+            <source src="assets/videos/microburst-windshear.mp4" type="video/mp4">
+            Your browser does not support embedded video. You can still read the lesson below.
+          </video>
+          <div class="mb-video-under"><span>MICROBURSTS / LOW-LEVEL WINDSHEAR</span><a href="#microburst-mechanics">CONTINUE THE LESSON ↓</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-intro lesson-section" id="microburst-mechanics">
+      <div class="lesson-shell lesson-intro-grid">
+        <div><p class="lesson-index">01 / THE BIG IDEA</p><h2>A downburst that <em>spreads out.</em></h2></div>
+        <div class="lesson-intro-copy">
+          <p class="lesson-lead">A microburst is a small-scale, intense downdraft. When the descending air reaches the surface, it spreads outward in multiple directions.</p>
+          <p>That combination creates both vertical and horizontal wind shear. Near an airport, an aircraft can encounter a rapid change in wind speed and direction at exactly the phase of flight when it has very little height available. <a class="inline-cite" href="#ref-1">[1]</a></p>
+        </div>
+      </div>
+      <div class="lesson-shell mb-facts-grid">
+        <article class="mb-fact"><span>DOWNDRAFT CORE</span><strong>&lt; 1 mi</strong><p>Typically less than one mile in diameter while descending from cloud base toward the surface. <a href="#ref-1">[1]</a></p></article>
+        <article class="mb-fact"><span>SURFACE OUTFLOW</span><strong>≈ 2.5 mi</strong><p>The spreading outflow can extend to roughly 2½ miles in diameter. <a href="#ref-1">[1]</a></p></article>
+        <article class="mb-fact"><span>DOWNDRAFTS</span><strong>6,000 ft/min</strong><p>FAA guidance notes that downdrafts can reach this intensity. It is an upper-end characteristic, not a typical value. <a href="#ref-1">[1]</a></p></article>
+        <article class="mb-fact"><span>SHORT-LIVED</span><strong>~15 min</strong><p>An individual microburst seldom lasts longer than about 15 minutes after it reaches the ground. <a href="#ref-1">[1]</a></p></article>
+      </div>
+      <p class="lesson-shell mb-caveat">These figures describe characteristics cited in FAA guidance. Actual size, intensity and duration vary from event to event.</p>
+    </section>
+
+    <section class="mb-encounter lesson-section" id="encounter">
+      <div class="lesson-shell">
+        <div class="lesson-section-heading lesson-section-heading-wide">
+          <div><p class="lesson-index">02 / THE AIRCRAFT ENCOUNTER</p><h2>Three phases. <em>One dangerous sequence.</em></h2></div>
+          <p>Move through the simplified encounter. The wind field changes around the aircraft, and the aircraft's performance can change with it.</p>
+        </div>
+        <div class="mb-encounter-panel" data-stage="headwind">
+          <div class="mb-encounter-art">
+            <div class="mb-encounter-topline"><span>CONCEPTUAL WIND-SHEAR SEQUENCE</span><span data-stage-count>01 / 03</span></div>
+            <svg viewBox="0 0 700 300" role="img" aria-label="Interactive schematic showing the wind direction around an aircraft during a microburst encounter">
+              <defs><marker id="mbWindArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4C9DC5"/></marker></defs>
+              <path d="M25 245H675" class="mb-enc-axis"/><path d="M50 245H650" class="mb-runway-mid" stroke-dasharray="10 9"/>
+              <g class="mb-enc-plane" transform="translate(350 145)"><path d="M-126 -7L-28 -9L-2 -23L20 -23L12 -7L103 -3L128 5L103 13L12 9L20 27L-2 27L-28 9L-126 7L-143 0Z"/><path d="M-38 -7L0 -91L27 -96L14 -5M-38 7L0 91L27 96L14 5"/></g>
+              <g class="mb-stage-group mb-stage-headwind" fill="none" stroke="#4C9DC5" stroke-width="3" stroke-linecap="round" marker-end="url(#mbWindArrow)"><path d="M650 70H495"/><path d="M650 120H495"/><path d="M650 170H495"/><path d="M650 220H495"/></g>
+              <g class="mb-stage-group mb-stage-downdraft" fill="none" stroke="#4C9DC5" stroke-width="3" stroke-linecap="round" marker-end="url(#mbWindArrow)"><path d="M245 32V100"/><path d="M305 32V100"/><path d="M365 32V100"/><path d="M425 32V100"/></g>
+              <g class="mb-stage-group mb-stage-tailwind" fill="none" stroke="#4C9DC5" stroke-width="3" stroke-linecap="round" marker-end="url(#mbWindArrow)"><path d="M50 70H205"/><path d="M50 120H205"/><path d="M50 170H205"/><path d="M50 220H205"/></g>
+              <text x="350" y="282" text-anchor="middle" class="mb-stage-plane-label">AIRCRAFT / APPROACH PHASE</text>
+            </svg>
+            <div class="mb-enc-legend"><span><i class="mb-legend-wind"></i> WIND DIRECTION</span><span><i class="mb-legend-plane"></i> AIRCRAFT FLIGHT PATH</span></div>
+          </div>
+          <div class="mb-encounter-side">
+            <div class="mb-stage-tabs" role="group" aria-label="Select a phase of a microburst encounter">
+              <button type="button" class="is-active" data-stage-select="headwind" aria-pressed="true"><span>01</span>Headwind</button>
+              <button type="button" data-stage-select="downdraft" aria-pressed="false"><span>02</span>Downdraft</button>
+              <button type="button" data-stage-select="tailwind" aria-pressed="false"><span>03</span>Tailwind</button>
+            </div>
+            <div class="mb-stage-copy" aria-live="polite">
+              <p class="lesson-index" data-stage-kicker>PHASE 01 / PERFORMANCE INCREASE</p>
+              <h3 data-stage-title>The first change can feel helpful.</h3>
+              <p data-stage-text>A headwind can initially increase the aircraft's airspeed and performance. That apparent improvement is part of the sequence, not proof that the air ahead is safe.</p>
+              <p class="mb-stage-note" data-stage-note>Watch for the transition. The next part of the wind field can be very different. <a href="#ref-1">[1]</a></p>
+            </div>
+          </div>
+        </div>
+        <p class="mb-caveat">This is a conceptual sequence, not a performance model. The size and timing of the changes depend on the microburst, aircraft and flight path. <a href="#ref-1">[1]</a></p>
+      </div>
+    </section>
+
+    <section class="mb-types lesson-section" id="wet-dry">
+      <div class="lesson-shell">
+        <div class="lesson-section-heading"><p class="lesson-index">03 / WET AND DRY MICROBURSTS</p><h2>Sometimes the warning <em>isn't rain.</em></h2><p>Microbursts can occur beneath heavy rain, but a weak-looking cell can also produce hazardous outflow.</p></div>
+        <div class="mb-type-grid">
+          <article class="mb-type-card">
+            <div class="mb-type-art mb-wet-art">
+              <svg viewBox="0 0 360 190" role="img" aria-label="Original wet microburst illustration with rainfall beneath a cloud and outward surface winds"><path class="mb-type-cloud" d="M110 60C98 43 108 22 130 20C144 -2 177 0 188 23C215 10 242 31 236 54C253 70 242 86 220 86H132C111 86 96 76 110 60Z"/><g class="mb-rain"><path d="M125 93l-8 24m31-24-8 24m31-24-8 24m31-24-8 24m31-24-8 24"/></g><path class="mb-type-ground" d="M28 147H332"/><g class="mb-type-flow"><path d="M180 122V145M180 145l-82 0m82 0 82 0"/></g><path class="mb-type-arrow" d="M100 138l-10 7 10 7M260 138l10 7-10 7"/></svg>
+              <span>WET / PRECIPITATION REACHES THE SURFACE</span>
+            </div>
+            <div class="mb-type-copy"><span class="mb-type-label">WET MICROBURST</span><h3>Rain accompanies the outflow.</h3><p>Heavy precipitation can descend with the downdraft. The rain shaft may make the storm look obvious, but it does not reveal the full wind field near the ground. <a href="#ref-5">[5]</a></p></div>
+          </article>
+          <article class="mb-type-card">
+            <div class="mb-type-art mb-dry-art">
+              <svg viewBox="0 0 360 190" role="img" aria-label="Original dry microburst illustration showing virga evaporating above the surface and outward winds with a dust ring"><path class="mb-type-cloud" d="M110 60C98 43 108 22 130 20C144 -2 177 0 188 23C215 10 242 31 236 54C253 70 242 86 220 86H132C111 86 96 76 110 60Z"/><g class="mb-virga"><path d="M125 93l-4 14m35-14-4 14m35-14-4 14m35-14-4 14"/></g><path class="mb-type-ground" d="M28 147H332"/><g class="mb-type-flow"><path d="M180 122V145M180 145l-82 0m82 0 82 0"/></g><path class="mb-type-arrow" d="M100 138l-10 7 10 7M260 138l10 7-10 7"/><g class="mb-dust"><path d="M67 147q18-20 38 0m150 0q18-20 38 0"/></g></svg>
+              <span>DRY / LITTLE OR NO RAIN AT THE SURFACE</span>
+            </div>
+            <div class="mb-type-copy"><span class="mb-type-label">DRY MICROBURST</span><h3>The ground can look deceptively calm.</h3><p>Some precipitation evaporates before reaching the ground. Virga or a ring of blowing dust may be clues when little or no rain reaches the surface. Neither clue alone confirms a microburst. <a href="#ref-1">[1]</a><a href="#ref-5">[5]</a></p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-case lesson-section" id="delta-191">
+      <div class="lesson-shell">
+        <div class="mb-case-heading"><div><p class="lesson-index">04 / THE CASE STUDY</p><h2>Delta Flight 191.<br><em>A turning point in wind-shear awareness.</em></h2></div><p>On 2 August 1985, Delta Air Lines Flight 191 encountered a microburst while approaching Dallas/Fort Worth International Airport. The investigation became a major reference point in how the aviation system understands low-level wind shear. <a href="#ref-3">[3]</a></p></div>
+        <div class="mb-case-card">
+          <div class="mb-case-date"><span>2 AUGUST 1985</span><strong>DFW / RUNWAY 17L APPROACH</strong><small>LOCKHEED L-1011 / FLIGHT 191</small></div>
+          <div class="mb-case-story"><p>The aircraft passed through a rain shaft beneath a thunderstorm and entered a microburst on approach. The NTSB identified the crew's decision to initiate and continue the approach into a cumulonimbus cloud they had observed to contain visible lightning, together with gaps in low-level wind-shear guidance, training and real-time hazard information, among the probable causes. <a href="#ref-3">[3]</a></p><p>The lesson is broader than one aircraft or one crew: hazard recognition, avoidance policy, training and timely information have to work together.</p></div>
+        </div>
+        <div class="mb-timeline" aria-label="Selected milestones in airport wind-shear detection">
+          <article><span>1985</span><i></i><strong>Delta Flight 191</strong><p>The accident exposes serious gaps in low-altitude wind-shear avoidance, training and real-time warning. <a href="#ref-3">[3]</a></p></article>
+          <article><span>1988</span><i></i><strong>LLWAS fielded</strong><p>The FAA AIM records the original Low-Level Wind Shear Alert System being fielded at 110 US airports. <a href="#ref-2">[2]</a></p></article>
+          <article><span>1994</span><i></i><strong>TDWR enters service</strong><p>The FAA says Terminal Doppler Weather Radar has been in service since 1994, detecting microbursts, gust fronts and wind shifts near airports. <a href="#ref-4">[4]</a></p></article>
+        </div>
+        <p class="mb-caveat">The timeline shows selected milestones, not a complete history of wind-shear research, regulations or airport systems.</p>
+      </div>
+    </section>
+
+    <section class="mb-detection lesson-section" id="detection">
+      <div class="lesson-shell">
+        <div class="lesson-section-heading lesson-section-heading-wide"><div><p class="lesson-index">05 / HOW AIRPORTS LOOK FOR IT</p><h2>Detection is a <em>network.</em></h2></div><p>Different sensors and radar systems observe different parts of the airport environment. Their outputs help controllers issue wind-shear and microburst alerts. <a href="#ref-2">[2]</a></p></div>
+        <div class="mb-detection-grid">
+          <article class="mb-detect-card"><div class="mb-detect-icon"><svg viewBox="0 0 80 68" aria-hidden="true"><path d="M10 58H70M16 58V25m24 33V10m24 48V31"/><circle cx="16" cy="18" r="6"/><circle cx="40" cy="8" r="5"/><circle cx="64" cy="24" r="6"/><path d="M16 18l24-10 24 16"/></svg></div><span>01 / SURFACE WIND SENSORS</span><h3>LLWAS</h3><p>Wind sensors positioned around an airport compare local wind conditions to detect low-level wind-shear patterns. Enhanced LLWAS networks can be integrated with TDWR for microburst and wind-shear alerts. <a href="#ref-2">[2]</a></p></article>
+          <article class="mb-detect-card"><div class="mb-detect-icon"><svg viewBox="0 0 80 68" aria-hidden="true"><path d="M40 57V22M40 22L16 8M40 22L64 8M40 22L9 40M40 22L71 40"/><path d="M9 40l8-1-4 7M71 40l-8-1 4 7M16 8l1 8 6-5M64 8l-1 8-6-5"/></svg></div><span>02 / DOPPLER WEATHER RADAR</span><h3>TDWR</h3><p>Terminal Doppler Weather Radar scans the terminal area for hazardous wind shear, microbursts, gust fronts, wind shifts and precipitation. <a href="#ref-4">[4]</a></p></article>
+          <article class="mb-detect-card"><div class="mb-detect-icon"><svg viewBox="0 0 80 68" aria-hidden="true"><rect x="10" y="9" width="60" height="48" rx="5"/><path d="M18 20h44M18 31h18M18 42h27M50 31h12M50 42h12"/><circle cx="59" cy="48" r="3"/></svg></div><span>03 / INTEGRATED DISPLAYS</span><h3>WSP & ITWS</h3><p>Weather System Processor and Integrated Terminal Weather System contribute weather and wind-shear products to the wider airport information picture. <a href="#ref-2">[2]</a></p></article>
+        </div>
+        <div class="mb-system-note"><strong>Important limitation</strong><p>Detection systems have defined coverage and capabilities. For example, the FAA notes that TDWR does not detect every form of wind shear, nor does it detect turbulence or ordinary gusty and crosswind conditions. A display or the absence of an alert is not a guarantee that the air is hazard-free. These system examples describe the U.S. FAA network; other countries may use different equipment and procedures. <a href="#ref-2">[2]</a></p></div>
+      </div>
+    </section>
+
+    <section class="mb-safety lesson-section" id="avoidance">
+      <div class="lesson-shell mb-safety-grid">
+        <div><p class="lesson-index">06 / THE OPERATIONAL TAKEAWAY</p><h2>Avoidance first.<br><em>Procedures always.</em></h2></div>
+        <div class="mb-safety-copy">
+          <p class="lesson-lead">The best defence against a microburst encounter is to avoid the hazardous weather environment in the first place.</p>
+          <ul><li>Take thunderstorm and wind-shear advisories seriously, particularly near takeoff and landing.</li><li>Do not treat a sudden airspeed gain as proof that the approach is becoming safer; it can be part of a changing wind field. <a href="#ref-1">[1]</a></li><li>If an encounter occurs, the applicable wind-shear escape procedure must come from the aircraft's approved flight manual, checklist and operator procedures.</li></ul>
+          <div class="mb-critical-note"><strong>Not a universal escape checklist</strong><p>The video includes a simplified escape illustration. Pitch targets, thrust settings and configuration guidance are aircraft- and procedure-specific. Do not use the animation or this page as an operational instruction. Train and act only in accordance with the approved aircraft and operator procedures.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-quiz lesson-section" id="knowledge-check">
+      <div class="lesson-shell mb-quiz-shell">
+        <div class="lesson-section-heading"><p class="lesson-index">07 / QUICK KNOWLEDGE CHECK</p><h2>Can you read the <em>wind?</em></h2><p>Three questions to check whether the mechanism has clicked.</p></div>
+        <form class="mb-quiz-form" data-microburst-quiz>
+          <fieldset data-mb-question="0"><legend><span>01</span> Which sequence best describes a typical microburst encounter?</legend><label><input type="radio" name="mbq1" value="0"><span>Tailwind, then headwind, then climb</span></label><label><input type="radio" name="mbq1" value="1"><span>Headwind, followed by downdraft and tailwind</span></label><label><input type="radio" name="mbq1" value="2"><span>Constant wind, followed by turbulence only</span></label></fieldset>
+          <fieldset data-mb-question="1"><legend><span>02</span> Which can be a visual clue to a dry microburst?</legend><label><input type="radio" name="mbq2" value="0"><span>Virga or a ring of blowing dust</span></label><label><input type="radio" name="mbq2" value="1"><span>A perfectly calm, clear sky</span></label><label><input type="radio" name="mbq2" value="2"><span>Only continuous heavy rain</span></label></fieldset>
+          <fieldset data-mb-question="2"><legend><span>03</span> Which source should determine an aircraft's wind-shear escape settings?</legend><label><input type="radio" name="mbq3" value="0"><span>A generic diagram on a website</span></label><label><input type="radio" name="mbq3" value="1"><span>A memorised pitch angle for every aircraft</span></label><label><input type="radio" name="mbq3" value="2"><span>The approved aircraft and operator procedures</span></label></fieldset>
+          <div class="mb-quiz-actions"><button class="lesson-primary-button" type="submit">CHECK MY ANSWERS <span aria-hidden="true">↗</span></button><p data-mb-quiz-feedback aria-live="polite">Choose one answer for each question.</p></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="lesson-references lesson-section" id="references">
+      <div class="lesson-shell">
+        <div class="lesson-section-heading"><p class="lesson-index">08 / REFERENCES & FURTHER READING</p><h2>Follow the <em>source.</em></h2><p>All diagrams on this page are original StratoCrux illustrations. These authoritative sources support the technical and historical explanations.</p></div>
+        <ol class="lesson-reference-list">
+          <li id="ref-1"><span class="reference-number">[1]</span><div><strong>Federal Aviation Administration</strong><p><em>Aeronautical Information Manual, Chapter 7, Section 1, paragraph 7-1-24: Microbursts.</em> Definition, characteristics, typical encounter sequence, visual clues and detection overview.</p><a href="https://www.faa.gov/air_traffic/publications/aim_html/chap7_section_1.html" target="_blank" rel="noopener noreferrer">Read FAA AIM §7-1-24 ↗</a></div></li>
+          <li id="ref-2"><span class="reference-number">[2]</span><div><strong>Federal Aviation Administration</strong><p><em>Aeronautical Information Manual, Chapter 4, Section 3, paragraph 4-3-7: Low Level Wind Shear / Microburst Detection Systems.</em> LLWAS, TDWR, WSP, alerts and system limitations.</p><a href="https://www.faa.gov/air_traffic/publications/aim_html/chap4_section_3.html" target="_blank" rel="noopener noreferrer">Read FAA AIM §4-3-7 ↗</a></div></li>
+          <li id="ref-3"><span class="reference-number">[3]</span><div><strong>National Transportation Safety Board</strong><p><em>Delta Air Lines Flight 191, Lockheed L-1011, Dallas/Fort Worth International Airport, 2 August 1985.</em> Official investigation summary and probable-cause findings.</p><a href="https://www.ntsb.gov/investigations/pages/dca85aa031.aspx" target="_blank" rel="noopener noreferrer">Read the NTSB investigation ↗</a></div></li>
+          <li id="ref-4"><span class="reference-number">[4]</span><div><strong>Federal Aviation Administration</strong><p><em>Terminal Doppler Weather Radar (TDWR).</em> System purpose, capabilities, airport deployment and service background.</p><a href="https://www.faa.gov/air_traffic/weather/tdwr" target="_blank" rel="noopener noreferrer">Explore FAA TDWR ↗</a></div></li>
+          <li id="ref-5"><span class="reference-number">[5]</span><div><strong>National Weather Service</strong><p><em>Weather Spotter's Field Guide: Downbursts.</em> Wet and dry downbursts, virga and surface clues.</p><a href="https://www.weather.gov/spotterguide/downbursts" target="_blank" rel="noopener noreferrer">Read the NWS field guide ↗</a></div></li>
+        </ol>
+        <p class="lesson-source-note">Educational explanation only. This page is not flight instruction, aircraft-specific guidance, an operational checklist or a substitute for approved training and procedures.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-footer">
+    <a class="brand" href="index.html" aria-label="StratoCrux Aviation home"><img class="brand-logo" src="assets/brand/stratocrux-aviation.svg" alt="StratoCrux Aviation"></a>
+    <span>A STRATOCRUX AVIATION WEATHER LESSON</span>
+    <a href="community/">ASK A QUESTION IN THE HANGAR ↗</a>
+  </footer>
+  <script src="script.js" defer></script>
+  <script src="microbursts.js" defer></script>
+  <nav class="sc-legal-global" aria-label="Legal information"><a href="https://stratocrux.pages.dev/legal/">Legal centre</a><a href="https://stratocrux.pages.dev/legal/privacy.html">Privacy</a><a href="https://stratocrux.pages.dev/legal/terms.html">Terms</a><a href="https://stratocrux.pages.dev/legal/community-guidelines.html">Community rules</a><a href="https://stratocrux.pages.dev/legal/disclaimers.html">Disclaimers</a><a href="https://stratocrux.pages.dev/legal/grievance.html">Report / grievance</a></nav>
+</body>
+</html>
