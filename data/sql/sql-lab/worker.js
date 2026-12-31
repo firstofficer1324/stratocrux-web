@@ -9,7 +9,7 @@ async function createDatabase() {
     postgresqlconf: ["statement_timeout = '8000ms'", "lock_timeout = '3000ms'"]
   });
 
-  const datasetFiles = ["commerce.sql", "media.sql", "marketing.sql", "joins.sql"];
+  const datasetFiles = ["commerce.sql", "media.sql", "marketing.sql", "joins.sql", "performance.sql"];
   for (const fileName of datasetFiles) {
     const response = await fetch(new URL(`./datasets/${fileName}`, import.meta.url));
     if (!response.ok) {
@@ -63,7 +63,7 @@ async function inspectDatabase(pg) {
   const result = await pg.query(`
     SELECT table_schema, table_name, column_name, data_type, is_nullable
     FROM information_schema.columns
-    WHERE table_schema IN ('public', 'join_demo')
+    WHERE table_schema IN ('public', 'join_demo', 'performance_lab')
       AND table_name NOT LIKE 'pg_%'
     ORDER BY table_schema, table_name, ordinal_position;
   `);

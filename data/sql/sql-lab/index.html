@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <script src="../../ui/stratocrux-theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Write and execute PostgreSQL queries in the StratoCrux SQL Lab. Practise with original synthetic Commerce, Media, Marketing and SQL JOINs datasets directly in your browser.">
+  <meta name="description" content="Write and execute PostgreSQL queries in the StratoCrux SQL Lab. Practise with original synthetic Commerce, Media, Marketing, SQL JOINs and PostgreSQL performance datasets directly in your browser.">
   <meta name="theme-color" content="#F7FAFC">
   <title>Interactive SQL Lab | StratoCrux Data</title>
   <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
@@ -31,19 +31,19 @@
     <div>
       <p class="eyebrow">STRATOCRUX DATA / INTERACTIVE ENVIRONMENT</p>
       <h1>SQL, MEET<br><em>HANDS-ON.</em></h1>
-      <p class="intro">Write a query. Run it. Inspect the result. Explore original Commerce, Media, Marketing and SQL JOINs video datasets in a PostgreSQL sandbox that runs locally in your browser.</p>
+      <p class="intro">Write a query. Run it. Inspect the result. Explore original Commerce, Media, Marketing, SQL JOINs and PostgreSQL performance datasets in a PostgreSQL sandbox that runs locally in your browser.</p>
     </div>
     <div class="engine-card">
       <span class="engine-label">ENGINE</span>
       <strong>POSTGRESQL</strong>
-      <span class="engine-sub">4 ORIGINAL DATA WORLDS / 16 TABLES</span><span class="engine-sub">PGLITE / WEBASSEMBLY</span>
+      <span class="engine-sub">5 ORIGINAL DATA WORLDS / 24 TABLES</span><span class="engine-sub">PGLITE / WEBASSEMBLY</span>
       <span class="engine-state" id="engineState"><i></i> CONNECTING TO DATABASE</span>
     </div>
   </section>
 
   <section class="lab-notice" aria-label="Sandbox information">
     <span class="notice-icon">◎</span>
-    <p><strong>Your sandbox, your rules.</strong> Each visitor gets an independent temporary database in their browser, with original Commerce, Media, Marketing and JOIN demo sample data. The JOIN demo lives in its own schema, so its customers and orders tables do not interfere with Commerce. Queries are not sent to a StratoCrux application server. Refreshing the page restores the original datasets.</p>
+    <p><strong>Your sandbox, your rules.</strong> Each visitor gets an independent temporary database in their browser, with original Commerce, Media, Marketing, JOIN demo and PostgreSQL performance sample data. The JOIN demo and performance datasets live in separate schemas, so their tables do not interfere with Commerce. Queries are not sent to a StratoCrux application server. Refreshing the page restores the original datasets.</p>
   </section>
 
   <section class="workspace" aria-label="SQL workspace">
@@ -84,6 +84,28 @@
                 <option value="join_quiz_inner">Quiz: INNER JOIN orders</option>
                 <option value="join_quiz_both">Quiz: two LEFT JOINs</option>
               </optgroup>
+              <optgroup label="POSTGRESQL PERFORMANCE VIDEO / PERFORMANCE_LAB SCHEMA">
+                <option value="perf_tables">Explore performance tables</option>
+                <option value="perf_version">Check PostgreSQL version</option>
+                <option value="perf_explain">Pattern 1: EXPLAIN plan</option>
+                <option value="perf_buffers">Pattern 2: ANALYZE + BUFFERS</option>
+                <option value="perf_index">Pattern 3: create B-tree index</option>
+                <option value="perf_covering">Pattern 3: covering index</option>
+                <option value="perf_sargable">Pattern 4: function vs date range</option>
+                <option value="perf_cast">Pattern 4: cast vs native type</option>
+                <option value="perf_wildcard">Pattern 4: leading wildcard</option>
+                <option value="perf_skip_scan">Pattern 4 bonus: PG18+ skip scan</option>
+                <option value="perf_stats_before">Pattern 5: estimates before ANALYZE</option>
+                <option value="perf_stats_after">Pattern 5: refresh with ANALYZE</option>
+                <option value="perf_join_hash">Pattern 6: broad join plan</option>
+                <option value="perf_join_nested">Pattern 6: selective join plan</option>
+                <option value="perf_join_merge">Pattern 6: merge join experiment</option>
+                <option value="perf_mvcc">Pattern 7: inspect MVCC stats</option>
+                <option value="perf_update_events">Pattern 7: create dead tuples</option>
+                <option value="perf_vacuum">Pattern 7: VACUUM / ANALYZE</option>
+                <option value="perf_partition">Pattern 8: monthly partition pruning</option>
+                <option value="perf_audit">Five-question plan audit</option>
+              </optgroup>
             </select>
           </label>
           <button class="quiet-button" id="clearButton" type="button">CLEAR</button>
@@ -116,7 +138,7 @@ LIMIT 10;</textarea></div>
     <article class="panel quick-start">
       <p class="eyebrow">GOOD PLACE TO BEGIN</p>
       <h2>EXPLORE THE<br><em>DATA FIRST.</em></h2>
-      <p>Try selecting a table from the explorer, then run a simple SELECT query. Commerce, Media and Marketing live in the public schema; the SQL JOINs video tables are isolated in join_demo.</p>
+      <p>Try selecting a table from the explorer, then run a simple SELECT query. Commerce, Media and Marketing live in the public schema; SQL JOINs tables are isolated in join_demo; PostgreSQL performance tables are isolated in performance_lab.</p>
       <div class="quick-examples"><button type="button" data-query="SELECT * FROM customers LIMIT 10;">VIEW CUSTOMERS ↗</button><button type="button" data-query="SELECT * FROM products ORDER BY unit_price DESC;">VIEW PRODUCTS ↗</button></div>
     </article>
     <article class="panel lab-rules">
@@ -124,9 +146,9 @@ LIMIT 10;</textarea></div>
       <h2>SAFE TO<br><em>EXPERIMENT.</em></h2>
       <ul>
         <li>Full PostgreSQL query engine in the browser.</li>
-        <li>Four original datasets: Commerce, Media, Marketing and the SQL JOINs video demo.</li>
+        <li>Five original datasets: Commerce, Media, Marketing, the SQL JOINs demo and PostgreSQL performance patterns.</li>
         <li>SELECT, JOIN, GROUP BY, CTEs, window functions and data changes are supported.</li>
-        <li>Reset restores all four original datasets, including the SQL JOINs video demo.</li>
+        <li>Reset restores all fiveiginal datasets, including the SQL JOINs video demo.</li>
         <li>Queries have an execution timeout and result display limit.</li>
       </ul>
       <a href="../practice-lab/">EXPLORE GUIDED PRACTICE CHALLENGES ↗</a>

@@ -215,6 +215,205 @@ LEFT JOIN join_demo.orders AS o
 LEFT JOIN join_demo.support_tickets AS t
     ON t.customer_id = c.customer_id
 ORDER BY c.customer_id, o.order_id, t.ticket_id;`
+    },
+    perf_tables: {
+      task: "Explore the PostgreSQL performance dataset",
+      sql: `SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'performance_lab'
+  AND table_type = 'BASE TABLE'
+ORDER BY table_name;`
+    },
+    perf_version: {
+      task: "Check the PostgreSQL version running in this lab",
+      sql: `SELECT version();`
+    },
+    perf_explain: {
+      task: "Pattern 1: EXPLAIN shows the planned route",
+      sql: `EXPLAIN
+SELECT order_id, customer_id, order_date, amount
+FROM performance_lab.orders
+WHERE customer_id = 4242;`
+    },
+    perf_buffers: {
+      task: "Pattern 2: inspect execution and buffer activity",
+      sql: `EXPLAIN (ANALYZE, BUFFERS)
+SELECT order_id, customer_id, order_date, amount
+FROM performance_lab.orders
+WHERE customer_id = 4242;`
+    },
+    perf_index: {
+      task: "Pattern 3: create a B-tree index and compare the plan",
+      sql: `CREATE INDEX IF NOT EXISTS perf_orders_customer_id_idx
+    ON performance_lab.orders (customer_id);
+
+ANALYZE performance_lab.orders;
+
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT order_id, customer_id, order_date, amount
+FROM performance_lab.orders
+WHERE customer_id = 4242;`
+    },
+    perf_covering: {
+      task: "Pattern 3: try a covering index",
+      sql: `CREATE INDEX IF NOT EXISTS perf_orders_customer_cover_idx
+    ON performance_lab.orders (customer_id)
+    INCLUDE (order_date, amount);
+
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT customer_id, order_date, amount
+FROM performance_lab.orders
+WHERE customer_id = 4242;`
+    },
+    perf_sargable: {
+      task: "Pattern 4: compare a function-wrapped date with a date range",
+      sql: `-- Function on the indexed column:
+EXPLAIN
+SELECT order_id, order_date, amount
+FROM performance_lab.orders
+WHERE DATE_TRUNC('month', order_date::timestamp)
+      = TIMESTAMP '2025-03-01 00:00:00';
+
+-- Search the raw date column with a half-open range:
+EXPLAIN
+SELECT order_id, order_date, amount
+FROM performance_lab.orders
+WHERE order_date >= DATE '2025-03-01'
+  AND order_date <  DATE '2025-04-01';`
+    },
+    perf_cast: {
+      task: "Pattern 4: compare a cast on the column with a typed predicate",
+      sql: `-- Casting the indexed integer column changes the expression:
+EXPLAIN
+SELECT order_id, customer_id
+FROM performance_lab.orders
+WHERE customer_id::text = '4242';
+
+-- Keep the column in its native type:
+EXPLAIN
+SELECT order_id, customer_id
+FROM performance_lab.orders
+WHERE customer_id = 4242;`
+    },
+    perf_wildcard: {
+      task: "Pattern 4: see why a leading wildcard challenges a B-tree",
+      sql: `EXPLAIN
+SELECT order_id, reference_code
+FROM performance_lab.orders
+WHERE reference_code LIKE '%202503%';`
+    },
+    perf_skip_scan: {
+      task: "Pattern 4 bonus: PostgreSQL 18+ B-tree skip scan",
+      sql: `CREATE INDEX IF NOT EXISTS perf_orders_status_date_idx
+    ON performance_lab.orders (order_status, order_date);
+
+EXPLAIN
+SELECT order_id, order_status, order_date
+FROM performance_lab.orders
+WHERE order_date >= DATE '2025-03-01'
+  AND order_date <  DATE '2025-04-01';`
+    },
+    perf_stats_before: {
+      task: "Pattern 5: inspect estimates after a sudden data change",
+      sql: `EXPLAIN (ANALYZE, BUFFERS)
+SELECT order_id, order_date, region, order_total
+FROM performance_lab.flash_sale_orders
+WHERE order_date = DATE '2026-11-29';`
+    },
+    perf_stats_after: {
+      task: "Pattern 5: refresh planner statistics with ANALYZE",
+      sql: `ANALYZE performance_lab.flash_sale_orders;
+
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT order_id, order_date, region, order_total
+FROM performance_lab.flash_sale_orders
+WHERE order_date = DATE '2026-11-29';`
+    },
+    perf_join_hash: {
+      task: "Pattern 6: inspect a broad customer-orders join",
+      sql: `EXPLAIN (ANALYZE, BUFFERS)
+SELECT c.region, COUNT(*) AS order_count, SUM(o.amount) AS revenue
+FROM performance_lab.customers AS c
+JOIN performance_lab.orders AS o
+  ON o.customer_id = c.customer_id
+GROUP BY c.region
+ORDER BY c.region;`
+    },
+    perf_join_nested: {
+      task: "Pattern 6: inspect a selective join for one customer",
+      sql: `EXPLAIN (ANALYZE, BUFFERS)
+SELECT c.customer_name, o.order_id, o.amount
+FROM performance_lab.customers AS c
+JOIN performance_lab.orders AS o
+  ON o.customer_id = c.customer_id
+WHERE c.customer_id = 4242;`
+    },
+    perf_join_merge: {
+      task: "Pattern 6: compare a merge-join plan",
+      sql: `-- Temporarily discourage the other join methods to study a merge plan.
+SET enable_hashjoin = off;
+SET enable_nestloop = off;
+
+EXPLAIN
+SELECT c.customer_id, c.region, o.order_id, o.amount
+FROM performance_lab.customers AS c
+JOIN performance_lab.orders AS o
+  ON o.customer_id = c.customer_id;
+
+RESET enable_hashjoin;
+RESET enable_nestloop;`
+    },
+    perf_mvcc: {
+      task: "Pattern 7: inspect the event table before and after changes",
+      sql: `SELECT relname, n_live_tup, n_dead_tup,
+       last_vacuum, last_autovacuum, last_analyze
+FROM pg_stat_user_tables
+WHERE schemaname = 'performance_lab'
+  AND relname = 'event_log';
+
+SELECT event_status, COUNT(*) AS event_count
+FROM performance_lab.event_log
+GROUP BY event_status
+ORDER BY event_status;`
+    },
+    perf_update_events: {
+      task: "Pattern 7: create new row versions with UPDATE and DELETE",
+      sql: `UPDATE performance_lab.event_log
+SET event_status = 'archived'
+WHERE event_id % 3 = 0;
+
+DELETE FROM performance_lab.event_log
+WHERE event_id % 10 = 0;
+
+SELECT relname, n_live_tup, n_dead_tup
+FROM pg_stat_user_tables
+WHERE schemaname = 'performance_lab'
+  AND relname = 'event_log';`
+    },
+    perf_vacuum: {
+      task: "Pattern 7: reclaim reusable space with VACUUM",
+      sql: `VACUUM (ANALYZE) performance_lab.event_log;`
+    },
+    perf_partition: {
+      task: "Pattern 8: inspect monthly partition pruning",
+      sql: `EXPLAIN (ANALYZE, BUFFERS)
+SELECT COUNT(*) AS february_orders,
+       SUM(amount) AS february_revenue
+FROM performance_lab.monthly_orders
+WHERE order_date >= DATE '2026-02-01'
+  AND order_date <  DATE '2026-03-01';`
+    },
+    perf_audit: {
+      task: "Pattern 8: run the five-question plan audit",
+      sql: `EXPLAIN (ANALYZE, BUFFERS)
+SELECT c.region, COUNT(*) AS order_count, SUM(o.amount) AS revenue
+FROM performance_lab.customers AS c
+JOIN performance_lab.orders AS o
+  ON o.customer_id = c.customer_id
+WHERE o.order_date >= DATE '2026-01-01'
+  AND o.order_date <  DATE '2026-04-01'
+GROUP BY c.region
+ORDER BY revenue DESC;`
     }
   };
 
@@ -286,7 +485,8 @@ ORDER BY c.customer_id, o.order_id, t.ticket_id;`
       { label: "COMMERCE", schema: "public", names: ["customers", "categories", "products", "orders", "order_items", "payments"] },
       { label: "MEDIA", schema: "public", names: ["viewers", "titles", "watch_history"] },
       { label: "MARKETING", schema: "public", names: ["campaigns", "contacts", "campaign_touches"] },
-      { label: "JOIN DEMO / VIDEO DATA", schema: "join_demo", names: ["customers", "orders", "support_tickets", "months"] }
+      { label: "JOIN DEMO / VIDEO DATA", schema: "join_demo", names: ["customers", "orders", "support_tickets", "months"] },
+      { label: "POSTGRESQL PERFORMANCE / VIDEO DATA", schema: "performance_lab", names: ["customers", "orders", "flash_sale_orders", "event_log", "monthly_orders", "monthly_orders_2026_01", "monthly_orders_2026_02", "monthly_orders_2026_03"] }
     ];
 
     groups.forEach((group) => {

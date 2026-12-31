@@ -28,6 +28,20 @@ nav{display:flex;align-items:center;gap:29px;font:10px var(--mono);letter-spacin
 footer{border-top:1px solid var(--line);padding:25px max(24px,calc((100vw - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;color:#82978c;font:9px var(--mono);letter-spacing:.1em}footer a{color:var(--ink)}
 @media(max-width:760px){header{height:69px}nav{gap:13px}nav a:not(.nav-cta){display:none}.nav-cta{font-size:8px}.hero{grid-template-columns:1fr;padding:68px 0 60px;gap:0}.visual{height:340px;order:2}.visual-card{width:90%;height:270px}.manifesto-grid,.method-grid{grid-template-columns:1fr;gap:25px}.section-head{display:block}.section-head p{margin-top:17px}.pillar-grid,.example-grid{grid-template-columns:1fr}.pillar{min-height:235px}.manifesto,.pillars,.method,.examples{padding:65px 0}footer{flex-wrap:wrap;justify-content:flex-start}footer span:last-child{width:100%}}
 @media(max-width:420px){.wrap{width:calc(100% - 34px)}.brand{font-size:13px}.brand-logo{width:170px}.actions{align-items:flex-start;flex-direction:column;gap:16px}.visual{height:300px}.visual-card{padding:18px}.float-tag{font-size:8px}}
+
+.featured-sql{padding:54px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(105deg,rgba(27,67,58,.22),rgba(9,21,22,0));}
+.featured-sql-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.featured-sql h2{font-size:clamp(30px,4vw,46px);line-height:1.02;letter-spacing:-.06em;margin:10px 0}
+.featured-sql h2 em{font-style:normal;color:var(--mint)}
+.featured-sql p{max-width:650px;color:#adc1b7;font-size:13px;line-height:1.8}
+.featured-sql-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
+.featured-sql-tags span{border:1px solid var(--line);padding:7px 9px;color:#b7c9c0;font:9px var(--mono);letter-spacing:.06em}
+.featured-sql-card{border:1px solid rgba(131,224,189,.26);background:linear-gradient(145deg,#102725,#0b191a);padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.featured-sql-card small{font:9px var(--mono);letter-spacing:.14em;color:var(--mint)}
+.featured-sql-card strong{display:block;font-size:30px;letter-spacing:-.06em;line-height:1.05;margin:12px 0}
+.featured-sql-card .actions{margin-top:19px;gap:16px;flex-wrap:wrap}
+.featured-sql-card .button{font-size:9px}
+@media(max-width:760px){.featured-sql-inner{grid-template-columns:1fr;gap:20px}.featured-sql{padding:42px 0}}
 </style>
   <link rel="stylesheet" href="ui/stratocrux-theme.css">
 <link rel="stylesheet" href="../ui/legal-footer.css">
@@ -43,6 +57,27 @@ footer{border-top:1px solid var(--line);padding:25px max(24px,calc((100vw - 1160
 <div class="visual" aria-label="Illustration of a data dashboard"><div class="visual-card"><div class="screen-top"><span>StratoCrux / DATA LAB</span><span>OVERVIEW_001</span></div><div class="screen-title">From raw data to useful insight.</div><div class="bars"><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i></div><div class="screen-foot"><span>DATA / VISUALISED</span><span>INSIGHT → ACTION</span></div></div><span class="float-tag tag-a">01 / EXPLORE</span><span class="float-tag tag-b">02 / ANALYSE</span></div>
 <div class="hero-foot"><span>TOOLS ARE ONLY THE BEGINNING.</span><span>SCROLL TO EXPLORE ↓</span></div>
 </section>
+
+<section class="featured-sql">
+  <div class="wrap featured-sql-inner">
+    <div>
+      <p class="eyebrow">NEW / POSTGRESQL PERFORMANCE</p>
+      <h2>Correct SQL is only<br><em>the starting point.</em></h2>
+      <p>Learn to read execution plans, reason about pages and buffers, choose indexes carefully, recognise filter patterns, refresh planner statistics, compare join strategies and understand maintenance and partitions.</p>
+      <div class="featured-sql-tags"><span>EXPLAIN / ANALYZE</span><span>B-TREE INDEXES</span><span>JOIN PLANS</span><span>VACUUM / PARTITIONS</span></div>
+    </div>
+    <div class="featured-sql-card">
+      <small>VIDEO COMPANION / 008 PATTERNS</small>
+      <strong>PostgreSQL Performance Patterns</strong>
+      <p>Eight visual breakdowns, runnable examples and guided practice with a dedicated synthetic dataset.</p>
+      <div class="actions">
+        <a class="button" href="postgresql-performance.html">READ THE LESSON ↗</a>
+        <a class="quiet-link" href="practice-lab/">OPEN PRACTICE LAB</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="manifesto"><div class="wrap manifesto-grid"><div><p class="eyebrow">01 / THE IDEA</p><h2>DON'T JUST<br>LEARN THE TOOL.<br><em>UNDERSTAND IT.</em></h2></div><div class="manifesto-copy"><p class="lead">A formula is more useful when you understand the problem it solves. A query is more powerful when you know what the data is telling you.</p><p>StratoCrux Data is about building that understanding. We break down technical concepts, demonstrate useful workflows and connect tools to the decisions they help people make.</p><p>No unnecessary jargon. No magic-button tutorials. Just clear explanations, thoughtful practice and skills that travel beyond a single example.</p></div></div></section>
 <section class="pillars wrap" id="pillars"><div class="section-head"><div><p class="eyebrow">02 / EXPLORE THE TOOLKIT</p><h2>TOOLS TO THINK.<br><em>SKILLS TO BUILD.</em></h2></div><p>Four connected areas to help you work with information, uncover patterns and communicate what matters.</p></div>
 <div class="pillar-grid">

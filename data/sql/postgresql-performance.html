@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn eight practical PostgreSQL performance patterns: EXPLAIN, buffers, B-tree indexes, query shape, planner statistics, join algorithms, MVCC, VACUUM and partition pruning. Practise in the StratoCrux SQL Lab.">
+  <meta name="theme-color" content="#0a1717">
+  <title>PostgreSQL Performance: 8 Patterns | StratoCrux Data</title>
+  <script src="../ui/stratocrux-theme.js"></script>
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../ui/stratocrux-theme.css">
+  <link rel="stylesheet" href="../ui/legal-footer.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--pg-bg:#091617;--pg-panel:#102323;--pg-panel2:#132b29;--pg-ink:#eff7f2;--pg-muted:#a4b9af;--pg-mint:#83e0bd;--pg-line:rgba(190,224,208,.15);--pg-mono:"DM Mono",monospace;--pg-sans:Manrope,Arial,sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--pg-bg);color:var(--pg-ink);font-family:var(--pg-sans);line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .pg-wrap{width:min(1120px,calc(100% - 42px));margin:auto}
+    .pg-header{height:76px;border-bottom:1px solid var(--pg-line);display:flex;align-items:center;justify-content:space-between;padding:0 max(21px,calc((100vw - 1120px)/2));gap:24px}
+    .pg-brand img{display:block;width:200px;height:auto}
+    .pg-nav{display:flex;align-items:center;gap:23px;color:#bdcec5;font:10px var(--pg-mono);letter-spacing:.06em}
+    .pg-nav a:hover{color:var(--pg-mint)}
+    .pg-theme{border:1px solid var(--pg-line);background:transparent;color:var(--pg-ink);padding:8px 10px;cursor:pointer}
+    .pg-hero{padding:78px 0 55px;display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
+    .pg-kicker,.pg-label{font:10px var(--pg-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--pg-mint)}
+    .pg-hero h1{font-size:clamp(43px,6.6vw,78px);line-height:.98;letter-spacing:-.075em;margin:19px 0 20px}
+    .pg-hero h1 em,.pg-section-title em{font-style:normal;color:var(--pg-mint)}
+    .pg-lead{max-width:620px;color:#b5c8bf;font-size:15px;line-height:1.85}
+    .pg-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+    .pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 16px;background:var(--pg-mint);color:#071a15;font:600 10px var(--pg-mono);letter-spacing:.07em}
+    .pg-btn.secondary{background:transparent;border:1px solid rgba(131,224,189,.4);color:var(--pg-mint)}
+    .pg-hero-visual{border:1px solid rgba(131,224,189,.26);background:radial-gradient(circle at 52% 36%,rgba(73,156,123,.22),transparent 48%),linear-gradient(145deg,#112e2a,#091617);padding:22px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+    .pg-hero-visual:before,.pg-hero-visual:after{content:"";position:absolute;border:1px solid rgba(131,224,189,.12);border-radius:50%;width:340px;height:340px;left:50%;top:50%;transform:translate(-50%,-50%)}
+    .pg-hero-visual:after{width:245px;height:245px}
+    .pg-hero-visual>*{position:relative;z-index:1}
+    .pg-terminal-top{display:flex;justify-content:space-between;color:#8eaaa0;font:9px var(--pg-mono);letter-spacing:.09em}
+    .pg-terminal-code{font:13px/1.9 var(--pg-mono);color:#d8f4e7}
+    .pg-terminal-code span{color:var(--pg-mint)}
+    .pg-terminal-foot{display:flex;justify-content:space-between;color:#8eaaa0;font:9px var(--pg-mono)}
+    .pg-video-section{padding:20px 0 72px}
+    .pg-video-shell{border:1px solid rgba(131,224,189,.25);background:#071211;padding:12px;box-shadow:0 28px 80px rgba(0,0,0,.25)}
+    .pg-video-shell video{width:100%;display:block;aspect-ratio:16/9;background:#050c0b}
+    .pg-video-meta{display:flex;justify-content:space-between;gap:20px;padding:12px 5px 2px;color:#9fb5aa;font:9px var(--pg-mono);letter-spacing:.08em;flex-wrap:wrap}
+    .pg-outline{border-top:1px solid var(--pg-line);border-bottom:1px solid var(--pg-line);padding:55px 0}
+    .pg-outline-head,.pg-section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:24px}
+    .pg-section-title{font-size:clamp(31px,4vw,47px);line-height:1.02;letter-spacing:-.065em;margin:10px 0 0}
+    .pg-muted{max-width:480px;color:var(--pg-muted);font-size:13px}
+    .pg-pattern-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .pg-pattern-link{display:block;border:1px solid var(--pg-line);padding:15px;background:rgba(17,42,39,.65);min-height:92px;transition:border-color .18s,transform .18s}
+    .pg-pattern-link:hover{border-color:rgba(131,224,189,.55);transform:translateY(-2px)}
+    .pg-pattern-link small{display:block;color:var(--pg-mint);font:9px var(--pg-mono);letter-spacing:.1em}
+    .pg-pattern-link strong{display:block;font-size:13px;line-height:1.35;margin-top:8px}
+    .pg-pattern{padding:65px 0;border-bottom:1px solid var(--pg-line)}
+    .pg-pattern-grid2{display:grid;grid-template-columns:.95fr 1.05fr;gap:38px;align-items:center}
+    .pg-pattern-number{font:11px var(--pg-mono);color:var(--pg-mint);letter-spacing:.15em}
+    .pg-pattern h3{font-size:clamp(27px,3.5vw,40px);letter-spacing:-.055em;line-height:1.06;margin:10px 0 16px}
+    .pg-pattern p{color:#b1c4bb;font-size:14px;line-height:1.8}
+    .pg-pattern p strong{color:#f0f7f2}
+    .pg-code{background:#06100f;border:1px solid rgba(131,224,189,.2);padding:16px;overflow:auto;color:#d7e9df;font:11px/1.8 var(--pg-mono);white-space:pre}
+    .pg-code .comment{color:#7e9c8e}
+    .pg-lab-link{display:inline-flex;align-items:center;gap:10px;margin-top:13px;color:var(--pg-mint);font:10px var(--pg-mono);letter-spacing:.08em;border-bottom:1px solid rgba(131,224,189,.4);padding-bottom:5px}
+    .pg-visual{border:1px solid var(--pg-line);background:linear-gradient(150deg,#122b28,#0a1717);padding:22px;min-height:245px}
+    .pg-visual-title{font:9px var(--pg-mono);letter-spacing:.12em;color:#9db7aa;margin-bottom:17px}
+    .plan-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;align-items:center}
+    .plan-node{background:#183a33;border:1px solid rgba(131,224,189,.3);padding:12px 7px;text-align:center;font-size:10px;color:#e1f5e9;min-height:65px;display:grid;place-content:center}
+    .plan-node small{display:block;color:#91b5a3;font:8px var(--pg-mono);margin-top:4px}
+    .plan-arrow{text-align:center;color:var(--pg-mint);font-size:17px}
+    .page-matrix{display:grid;grid-template-columns:repeat(12,1fr);gap:5px}
+    .page-cell{aspect-ratio:1.2;background:#244b41;border:1px solid rgba(131,224,189,.16)}
+    .page-cell.hot{background:#83e0bd;box-shadow:0 0 12px rgba(131,224,189,.4)}
+    .matrix-legend{display:flex;justify-content:space-between;gap:10px;margin-top:13px;color:#9db7aa;font:9px var(--pg-mono)}
+    .btree{display:flex;flex-direction:column;align-items:center;gap:17px;padding:6px}
+    .btree-row{display:flex;justify-content:center;gap:12px;width:100%}
+    .btree-node{border:1px solid rgba(131,224,189,.5);background:#163b32;color:#effaf3;padding:10px 12px;font:10px var(--pg-mono);text-align:center;min-width:70px}
+    .btree-node.leaf{background:#204c3e}
+    .btree-branches{color:var(--pg-mint);font:10px var(--pg-mono);letter-spacing:.2em}
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .compare-card{padding:16px;border:1px solid var(--pg-line);background:#0b1a19;min-width:0}
+    .compare-card.bad{border-color:rgba(226,144,105,.45)}
+    .compare-card.good{border-color:rgba(131,224,189,.4)}
+    .compare-card small{display:block;font:9px var(--pg-mono);letter-spacing:.12em;margin-bottom:10px;color:#a4b9af}
+    .compare-card pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#d7e9df;font:10px/1.7 var(--pg-mono)}
+    .estimate-bars{display:grid;gap:17px}
+    .estimate-row{display:grid;grid-template-columns:105px 1fr 65px;align-items:center;gap:10px;font:9px var(--pg-mono);color:#b2c6bb}
+    .estimate-track{height:14px;background:#213733;position:relative}
+    .estimate-fill{height:100%;background:#d19b57}
+    .estimate-fill.actual{background:#83e0bd}
+    .estimate-note{margin-top:12px;color:#91aa9e;font-size:11px}
+    .join-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+    .join-method{border:1px solid var(--pg-line);padding:14px;background:#0c1b1a}
+    .join-method strong{font-size:13px}
+    .join-method p{font-size:11px;margin:8px 0 0}
+    .mini-flow{display:flex;align-items:center;justify-content:center;gap:5px;margin:13px 0 7px;color:var(--pg-mint);font:9px var(--pg-mono);flex-wrap:wrap}
+    .mini-flow span{border:1px solid rgba(131,224,189,.35);padding:5px 7px}
+    .tuple-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;align-items:center}
+    .tuple-step{background:#17352e;border:1px solid rgba(131,224,189,.28);padding:12px 8px;text-align:center;color:#e4f4eb;font-size:10px}
+    .tuple-step small{display:block;color:#9db7aa;font:8px var(--pg-mono);margin-top:5px}
+    .partition-drawers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .drawer{border:1px solid rgba(131,224,189,.32);background:#163a32;padding:12px;text-align:center;color:#e4f4eb;font:10px var(--pg-mono)}
+    .drawer.active{border-color:var(--pg-mint);box-shadow:0 0 0 2px rgba(131,224,189,.12)}
+    .audit-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+    .audit-item{border:1px solid var(--pg-line);padding:16px 12px;background:#102320;min-height:130px}
+    .audit-item b{display:block;color:var(--pg-mint);font:11px var(--pg-mono)}
+    .audit-item strong{display:block;font-size:13px;line-height:1.35;margin-top:9px}
+    .pg-callout{border:1px solid rgba(131,224,189,.28);background:rgba(21,57,48,.38);padding:17px 19px;margin-top:20px;color:#c5d8ce;font-size:12px}
+    .pg-callout strong{color:var(--pg-mint)}
+    .pg-reference{padding:58px 0}
+    .pg-reference-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .pg-reference-list a{border:1px solid var(--pg-line);padding:13px 15px;color:#b7c9c0;font-size:11px}
+    .pg-reference-list a:hover{border-color:var(--pg-mint);color:var(--pg-mint)}
+    .pg-footer{border-top:1px solid var(--pg-line);padding:24px 0;display:flex;justify-content:space-between;gap:20px;color:#819a8e;font:9px var(--pg-mono);letter-spacing:.07em;flex-wrap:wrap}
+    @media(max-width:860px){.pg-hero{grid-template-columns:1fr;padding-top:57px}.pg-pattern-grid{grid-template-columns:repeat(2,1fr)}.pg-pattern-grid2{grid-template-columns:1fr}.pg-pattern-grid2 .pg-visual{order:2}.audit-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.pg-header{height:auto;min-height:68px;padding:12px 18px;flex-wrap:wrap}.pg-brand img{width:170px}.pg-nav{gap:13px}.pg-nav a:not(:first-child){display:none}.pg-wrap{width:calc(100% - 32px)}.pg-hero{padding:48px 0 35px}.pg-video-section{padding-bottom:46px}.pg-video-meta{font-size:8px}.pg-outline-head,.pg-section-head{display:block}.pg-pattern{padding:48px 0}.pg-pattern-grid{grid-template-columns:1fr 1fr}.pg-pattern h3{font-size:30px}.plan-flow{grid-template-columns:1fr 1fr}.compare{grid-template-columns:1fr}.join-methods{grid-template-columns:1fr}.tuple-flow{grid-template-columns:1fr 1fr}.audit-grid{grid-template-columns:1fr 1fr}.pg-reference-list{grid-template-columns:1fr}.pg-footer{display:block}.pg-footer span{display:block;margin-top:8px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pg-pattern-link{transition:none}}
+  </style>
+</head>
+<body>
+<header class="pg-header">
+  <a class="pg-brand" href="../index.html" aria-label="StratoCrux Data home"><img src="../assets/brand/stratocrux-data.svg" alt="StratoCrux Data"></a>
+  <nav class="pg-nav" aria-label="Lesson navigation">
+    <a href="index.html">SQL hub</a>
+    <a href="practice-lab/">Practice Lab</a>
+    <a href="sql-lab/">SQL Lab</a>
+    <button class="pg-theme theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" aria-pressed="false">◐ Theme</button>
+  </nav>
+</header>
+
+<main>
+  <section class="pg-hero pg-wrap">
+    <div>
+      <p class="pg-kicker">STRATOCRUX DATA / POSTGRESQL PERFORMANCE</p>
+      <h1>Correct SQL.<br><em>Better plans.</em></h1>
+      <p class="pg-lead">A query can return the right answer and still do far more work than necessary. Learn to read the route PostgreSQL chooses, understand what it touches, and recognise the patterns that make a query easier to optimise.</p>
+      <div class="pg-actions">
+        <a class="pg-btn" href="#watch">WATCH THE VIDEO <span>↘</span></a>
+        <a class="pg-btn secondary" href="sql-lab/?example=perf_explain">OPEN SQL LAB ↗</a>
+      </div>
+    </div>
+    <div class="pg-hero-visual" aria-label="Original illustration of a PostgreSQL query plan">
+      <div class="pg-terminal-top"><span>QUERY / PLAN / INSIGHT</span><span>PERFORMANCE_008</span></div>
+      <div class="pg-terminal-code">
+        <span>EXPLAIN</span><br>
+        SELECT *<br>
+        FROM performance_lab.orders<br>
+        WHERE customer_id = <span>4242</span>;<br><br>
+        <span>-- understand the work, not just the result</span>
+      </div>
+      <div class="pg-terminal-foot"><span>PLAN → EXECUTE → MEASURE</span><span>STRATOCRUX DATA</span></div>
+    </div>
+  </section>
+
+  <section class="pg-video-section pg-wrap" id="watch">
+    <div class="pg-video-shell">
+      <video controls preload="metadata" playsinline>
+        <source src="assets/postgresql-8-patterns.mp4" type="video/mp4">
+        Your browser does not support the HTML video player. You can still use the written lesson and SQL Lab below.
+      </video>
+      <div class="pg-video-meta"><span>STRATOCRUX DATA / POSTGRESQL: 8 PERFORMANCE PATTERNS</span><span>13:08 / LANDSCAPE VIDEO</span></div>
+    </div>
+  </section>
+
+  <section class="pg-outline">
+    <div class="pg-wrap">
+      <div class="pg-outline-head">
+        <div><p class="pg-label">THE LEARNING PATH</p><h2 class="pg-section-title">Eight patterns.<br><em>One performance mindset.</em></h2></div>
+        <p class="pg-muted">Use the links to jump to an idea, then open the companion query in the SQL Lab. The practice data is synthetic and intentionally sized for an in-browser learning environment.</p>
+      </div>
+      <div class="pg-pattern-grid">
+        <a class="pg-pattern-link" href="#pattern-1"><small>01 / PLAN</small><strong>EXPLAIN the route</strong></a>
+        <a class="pg-pattern-link" href="#pattern-2"><small>02 / PAGES</small><strong>Read buffers, not only rows</strong></a>
+        <a class="pg-pattern-link" href="#pattern-3"><small>03 / INDEX</small><strong>B-tree and covering indexes</strong></a>
+        <a class="pg-pattern-link" href="#pattern-4"><small>04 / FILTER</small><strong>Keep predicates index-friendly</strong></a>
+        <a class="pg-pattern-link" href="#pattern-5"><small>05 / STATS</small><strong>Refresh planner estimates</strong></a>
+        <a class="pg-pattern-link" href="#pattern-6"><small>06 / JOIN</small><strong>Know the three join engines</strong></a>
+        <a class="pg-pattern-link" href="#pattern-7"><small>07 / MVCC</small><strong>Understand dead tuples</strong></a>
+        <a class="pg-pattern-link" href="#pattern-8"><small>08 / PARTITION</small><strong>Prune the data you don't need</strong></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-pattern" id="pattern-1">
+    <div class="pg-wrap pg-pattern-grid2">
+      <div>
+        <span class="pg-pattern-number">PATTERN 01 / READ THE PLAN</span>
+        <h3>EXPLAIN shows the route.<br><em>ANALYZE runs it.</em></h3>
+        <p><strong>EXPLAIN</strong> asks PostgreSQL to show the plan it intends to use. <strong>EXPLAIN ANALYZE</strong> actually executes the statement and reports observed row counts and timing alongside estimates.</p>
+        <p>Read the plan from the bottom upward: scan nodes feed join, sort and aggregate nodes. Compare estimated rows with actual rows. A large mismatch can send the planner down a poor route.</p>
+        <a class="pg-lab-link" href="sql-lab/?example=perf_explain">LOAD EXPLAIN EXAMPLE IN SQL LAB ↗</a><br>
+        <a class="pg-lab-link" href="sql-lab/?example=perf_buffers">LOAD EXPLAIN ANALYZE ↗</a>
+        <div class="pg-callout"><strong>Safety:</strong> EXPLAIN ANALYZE executes the statement. For UPDATE or DELETE experiments, use a transaction and ROLLBACK when you intend to undo the test.</div>
+      </div>
+      <div class="pg-visual">
+        <div class="pg-visual-title">A QUERY PLAN IS A TREE OF OPERATIONS</div>
+        <div class="plan-flow">
+          <div class="plan-node">SQL query<small>WHAT you ask</small></div><div class="plan-node">Planner<small>estimates costs</small></div><div class="plan-node">Plan nodes<small>scan / join</small></div><div class="plan-node">Result<small>rows returned</small></div>
+        </div>
+        <div class="pg-callout">The plan describes <strong>how</strong> PostgreSQL intends to get the answer, not just what the answer is.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-pattern" id="pattern-2">
+    <div class="pg-wrap pg-pattern-grid2">
+      <div>
+        <span class="pg-pattern-number">PATTERN 02 / THINK IN PAGES</span>
+        <h3>PostgreSQL reads<br><em>blocks of data.</em></h3>
+        <p>A query may return a small number of rows after examining many table pages. Row count alone does not tell you how much work was needed to find them.</p>
+        <p>Use <code>EXPLAIN (ANALYZE, BUFFERS)</code> to see shared buffer hits and reads. A hit means the needed block was already in PostgreSQL's shared buffers; a read means it had to be brought into those buffers. These are block-level signals, not row counts.</p>
+        <a class="pg-lab-link" href="sql-lab/?example=perf_buffers">INSPECT BUFFER ACTIVITY ↗</a>
+      </div>
+      <div class="pg-visual">
+        <div class="pg-visual-title">ILLUSTRATIVE TABLE PAGES / SELECTED ROWS INSIDE FEWER BLOCKS</div>
+        <div class="page-matrix" aria-hidden="true">
+          <i class="page-cell"></i><i class="page-cell"></i><i class="page-cell hot"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell hot"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i>
+          <i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell hot"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell hot"></i><i class="page-cell"></i>
+          <i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i><i class="page-cell"></i>
+        </div>
+        <div class="matrix-legend"><span><i class="page-cell hot" style="display:inline-block;width:9px;height:9px;vertical-align:middle"></i> blocks touched</span><span>many rows can share one page</span></div>
+        <div class="pg-callout">On common PostgreSQL builds, a block is <strong>8 KB</strong>. Check the actual setting with <code>SHOW block_size;</code>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-pattern" id="pattern-3">
+    <div class="pg-wrap pg-pattern-grid2">
+      <div>
+        <span class="pg-pattern-number">PATTERN 03 / INDEX WITH INTENT</span>
+        <h3>A B-tree walks down,<br><em>then points to rows.</em></h3>
+        <p>A B-tree index helps PostgreSQL locate matching keys without checking every table row. The index stores key values and references to the table's heap tuples.</p>
+        <p>A covering index can include extra columns so a query may be answered from the index alone. PostgreSQL still needs visibility information; an index-only scan benefits when the visibility map marks relevant heap pages all-visible.</p>
+        <pre class="pg-code">CREATE INDEX perf_orders_customer_cover_idx
+ON performance_lab.orders (customer_id)
+INCLUDE (order_date, amount);</pre>
+        <a class="pg-lab-link" href="sql-lab/?example=perf_index">CREATE A B-TREE INDEX ↗</a><br>
+        <a class="pg-lab-link" href="sql-lab/?example=perf_covering">TRY A COVERING INDEX ↗</a>
+        <div class="pg-callout"><strong>Trade-off:</strong> indexes consume storage and add work to inserts, updates and deletes. Index the workload, not every column.</div>
+      </div>
+      <div class="pg-visual">
+        <div class="pg-visual-title">SIMPLIFIED B-TREE SEARCH PATH</div>
+        <div class="btree">
+          <div class="btree-row"><div class="btree-node">40 | 80</div></div>
+          <div class="btree-branches">↙　　　 ↓　　　 ↘</div>
+          <div class="btree-row"><div class="btree-node">10–39</div><div class="btree-node">40–79</div><div class="btree-node">80–99</div></div>
+          <div class="btree-branches">↓　　　 ↓　　　 ↓</div>
+          <div class="btree-row"><div class="btree-node leaf">key → tuple</div><div class="btree-node leaf">key → tuple</div><div class="btree-node leaf">key → tuple</div></div>
+        </div>
+        <div class="pg-callout">The index narrows the search path. The heap may still need to be visited to fetch the row and confirm visibility.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-pattern" id="pattern-4">
+    <div class="pg-wrap">
+      <div class="pg-section-head"><div><span class="pg-pattern-number">PATTERN 04 / QUERY SHAPE</span><h3 class="pg-section-title">Don't make the indexed column<br><em>harder to search.</em></h3></div><p class="pg-muted">The expression in a WHERE clause can affect whether a plain B-tree index can support the predicate. Compare these common patterns.</p></div>
+      <div class="compare">
+        <div class="compare-card bad"><small>FUNCTION ON THE COLUMN</small><pre>WHERE DATE_TRUNC(
+  'month',
+  order_date
+) = TIMESTAMP '2025-03-01'</pre></div>
+        <div class="compare-card good"><small>RANGE ON THE RAW COLUMN</small><pre>WHERE order_date >= DATE '2025-03-01'
+  AND order_date < DATE '2025-04-01'</pre></div>
+        <div class="compare-card bad"><small>CAST THE COLUMN</small><pre>WHERE customer_id::text = '4242'</pre></div>
+        <div class="compare-card good"><small>COMPARE LIKE TYPES</small><pre>WHERE customer_id = 4242</pre></div>
+        <div class="compare-card bad"><small>LEADING WILDCARD</small><pre>WHERE reference_code LIKE '%202503%'</pre></div>
+        <div class="compare-card good"><small>WHEN PREFIX SEARCH IS THE REAL NEED</small><pre>WHERE reference_code LIKE 'ORD-202503%'</pre></div>
+      </div>
+      <p class="pg-muted">A leading-wildcard substring search is not normally served efficiently by a standard B-tree. For genuine substring search workloads, PostgreSQL's <code>pg_trgm</code> extension and a GIN or GiST index may be appropriate. Prefix searches can use B-tree indexes under suitable operator-class and collation conditions; the planner still decides.</p>
+      <a class="pg-lab-link" href="sql-lab/?example=perf_sargable">COMPARE FUNCTION VS RANGE ↗</a>
+      <a class="pg-lab-link" href="sql-lab/?example=perf_cast">COMPARE CAST VS NATIVE TYPE ↗</a>
+      <a class="pg-lab-link" href="sql-lab/?example=perf_wildcard">TEST THE WILDCARD FILTER ↗</a>
+      <div class="pg-callout"><strong>PostgreSQL 18+ bonus:</strong> B-tree skip scan can sometimes use a multicolumn index even when a query does not constrain its leading column. It is cost-based and most useful when the omitted leading column has relatively few distinct values. It is not a guarantee that every such query will use the index.</div>
+      <pre class="pg-code">-- The index begins with order_status, but the query filters by order_date.
+CREATE INDEX perf_orders_status_date_idx
+ON performance_lab.orders (order_status, order_date);
+
+EXPLAIN
+SELECT order_id, order_status, order_date
+FROM performance_lab.orders
+WHERE order_date >= DATE '2025-03-01'
+  AND order_date < DATE '2025-04-01';</pre>
+      <a class="pg-lab-link" href="sql-lab/?example=perf_skip_scan">TRY THE POSTGRESQL 18+ SKIP-SCAN EXAMPLE ↗</a>
+    </div>
+  </section>
+
+  <section class="pg-pattern" id="pattern-5">
+    <div class="pg-wrap pg-pattern-grid2">
+      <div>
+        <span class="pg-pattern-number">PATTERN 05 / PLANNER STATISTICS</span>
+        <h3>Yesterday's plan can be<br><em>wrong for today's data.</em></h3>
+        <p>The planner estimates how many rows a filter will return. Those estimates come from statistics collected by <code>ANALYZE</code>. If the distribution changes sharply after a bulk load, the stored statistics can stop representing the table.</p>
+        <p>The performance dataset starts with a spread of dates, collects statistics, and then adds a large synthetic flash-sale load to one date. Compare the plan before and after running <code>ANALYZE</code>.</p>
+        <a class="pg-lab-link" href="sql-lab/?example=perf_stats_before">RUN BEFORE ANALYZE ↗</a><br>
+        <a class="pg-lab-link" href="sql-lab/?example=perf_stats_after">RUN AFTER ANALYZE ↗</a>
+      </div>
+      <div class="pg-visual">
+        <div class="pg-visual-title">ESTIMATE VS ACTUAL / ILLUSTRATIVE ONLY</div>
+        <div class="estimate-bars">
+          <div class="estimate-row"><span>Stale estimate</span><div class="estimate-track"><div class="estimate-fill" style="width:15%"></div></div><b>low</b></div>
+          <div class="estimate-row"><span>Actual rows</span><div class="estimate-track"><div class="estimate-fill actual" style="width:100%"></div></div><b>high</b></div>
+          <div class="estimate-row"><span>After ANALYZE</span><div class="estimate-track"><div class="estimate-fill actual" style="width:93%"></div></div><b>closer</b></div>
+        </div>
+        <p class="estimate-note">The planner gets a better picture of the changed distribution. Exact estimates depend on statistics sampling and the data loaded.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-pattern" id="pattern-6">
+    <div class="pg-wrap">
+      <div class="pg-section-head"><div><span class="pg-pattern-number">PATTERN 06 / JOIN STRATEGIES</span><h3 class="pg-section-title">Three join engines.<br><em>Different kinds of work.</em></h3></div><p class="pg-muted">PostgreSQL chooses a join method based on estimated input sizes, available paths, ordering, memory and cost. There is no universally fastest join.</p></div>
+      <div class="join-methods">
+        <article class="join-method"><strong>Nested Loop</strong><div class="mini-flow"><span>outer row</span>→<span>inner lookup</span></div><p>Often effective when the outer input is small and the inner side can be reached cheaply, for example through an index.</p></article>
+        <article class="join-method"><strong>Hash Join</strong><div class="mini-flow"><span>build hash</span>→<span>probe rows</span></div><p>Often effective for larger equality joins: PostgreSQL builds a hash table from one input and probes it with the other.</p></article>
+        <article class="join-method"><strong>Merge Join</strong><div class="mini-flow"><span>sorted A</span>⇄<span>sorted B</span></div><p>Works by advancing through two inputs ordered on the join key. The order may come from indexes or sorting.</p></article>
+      </div>
+      <a class="pg-lab-link" href="sql-lab/?example=perf_join_nested">INSPECT A SELECTIVE JOIN ↗</a>
+      <a class="pg-lab-link" href="sql-lab/?example=perf_join_hash">INSPECT A BROAD JOIN ↗</a>
+      <a class="pg-lab-link" href="sql-lab/?example=perf_join_merge">EXPERIMENT WITH MERGE JOIN ↗</a>
+      <div class="pg-callout"><strong>Don't force a join type in production just because a video showed it.</strong> Use planner switches only to learn how plan alternatives look. Restore defaults and measure representative workloads before changing server settings.</div>
+    </div>
+  </section>
+
+  <section class="pg-pattern" id="pattern-7">
+    <div class="pg-wrap pg-pattern-grid2">
+      <div>
+        <span class="pg-pattern-number">PATTERN 07 / MVCC & MAINTENANCE</span>
+        <h3>Deleted doesn't always mean<br><em>physically gone.</em></h3>
+        <p>PostgreSQL uses multiversion concurrency control (MVCC). An UPDATE creates a new row version; a DELETE marks a version as no longer current. Old versions cannot be removed while they might still be visible to a transaction.</p>
+        <p>Routine <code>VACUUM</code> makes dead-tuple space reusable and maintains visibility information. It generally does not compact the whole table or return all reclaimed space to the operating system. <code>VACUUM FULL</code> rewrites the table and takes a stronger lock.</p>
+        <a class="pg-lab-link" href="sql-lab/?example=perf_mvcc">INSPECT THE EVENT TABLE ↗</a><br>
+        <a class="pg-lab-link" href="sql-lab/?example=perf_update_events">CREATE UPDATE / DELETE ACTIVITY ↗</a><br>
+        <a class="pg-lab-link" href="sql-lab/?example=perf_vacuum">RUN VACUUM (ANALYZE) ↗</a>
+      </div>
+      <div class="pg-visual">
+        <div class="pg-visual-title">A SIMPLIFIED ROW-VERSION LIFECYCLE</div>
+        <div class="tuple-flow">
+          <div class="tuple-step">INSERT<small>version 1</small></div>
+          <div class="tuple-step">UPDATE<small>new version</small></div>
+          <div class="tuple-step">DELETE<small>old version dead</small></div>
+          <div class="tuple-step">VACUUM<small>space reusable</small></div>
+        </div>
+        <div class="pg-callout">The <strong>visibility map</strong> tracks pages whose tuples are all visible or frozen. It can help index-only scans avoid visiting the heap for visibility checks.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-pattern" id="pattern-8">
+    <div class="pg-wrap pg-pattern-grid2">
+      <div>
+        <span class="pg-pattern-number">PATTERN 08 / PARTITION PRUNING</span>
+        <h3>Split large tables by a key.<br><em>Scan only what qualifies.</em></h3>
+        <p>Range partitioning divides one logical table into child tables with non-overlapping key ranges. Monthly partitions are a common pattern for date-based event or transaction tables.</p>
+        <p>When a query filters on the partition key, PostgreSQL can prune partitions that cannot contain matching rows. Partitioning is a design choice for suitable data volumes and access patterns, not a blanket speed switch.</p>
+        <pre class="pg-code">SELECT COUNT(*), SUM(amount)
+FROM performance_lab.monthly_orders
+WHERE order_date >= DATE '2026-02-01'
+  AND order_date < DATE '2026-03-01';</pre>
+        <a class="pg-lab-link" href="sql-lab/?example=perf_partition">INSPECT PARTITION PRUNING ↗</a>
+      </div>
+      <div class="pg-visual">
+        <div class="pg-visual-title">MONTHLY PARTITIONS / RANGE BY ORDER_DATE</div>
+        <div class="partition-drawers">
+          <div class="drawer">JAN<br><small>2026_01</small></div>
+          <div class="drawer active">FEB<br><small>2026_02</small></div>
+          <div class="drawer">MAR<br><small>2026_03</small></div>
+        </div>
+        <div class="pg-callout"><strong>February filter:</strong> the February partition is the relevant drawer. January and March can be pruned from this range query.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-outline">
+    <div class="pg-wrap">
+      <div class="pg-section-head"><div><p class="pg-label">THE FIVE-QUESTION AUDIT</p><h2 class="pg-section-title">Before you tune,<br><em>ask these five questions.</em></h2></div><p class="pg-muted">A simple repeatable checklist for reading a plan before reaching for another index.</p></div>
+      <div class="audit-grid">
+        <div class="audit-item"><b>01 / PAGES?</b><strong>Which scan is touching the table or index?</strong></div>
+        <div class="audit-item"><b>02 / FETCHES?</b><strong>How many buffers and heap fetches appear?</strong></div>
+        <div class="audit-item"><b>03 / ESTIMATES?</b><strong>Do estimated and actual rows disagree?</strong></div>
+        <div class="audit-item"><b>04 / JOINS?</b><strong>Are the join method and row counts sensible?</strong></div>
+        <div class="audit-item"><b>05 / DEAD SPACE?</b><strong>Is table churn or maintenance part of the problem?</strong></div>
+      </div>
+      <div class="pg-callout"><strong>Practice note:</strong> this lesson uses original synthetic tables in a browser-based PostgreSQL sandbox. Plans and timings can differ from the video and from a production server. The sandbox is for learning the mechanics, not benchmarking production hardware.</div>
+      <div class="pg-actions">
+        <a class="pg-btn" href="sql-lab/?example=perf_audit">RUN THE FIVE-QUESTION AUDIT ↗</a>
+        <a class="pg-btn secondary" href="practice-lab/">MORE SQL CHALLENGES ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-reference">
+    <div class="pg-wrap">
+      <p class="pg-label">REFERENCES / OFFICIAL POSTGRESQL DOCUMENTATION</p>
+      <h2 class="pg-section-title">Go deeper.<br><em>Read the source.</em></h2>
+      <p class="pg-muted">These references verify the technical explanations. The diagrams and examples on this page are original StratoCrux teaching materials; the SQL Lab records are synthetic.</p>
+      <div class="pg-reference-list">
+        <a href="https://www.postgresql.org/docs/18/using-explain.html" target="_blank" rel="noopener">01 / Using EXPLAIN and EXPLAIN ANALYZE ↗</a>
+        <a href="https://www.postgresql.org/docs/18/indexes-multicolumn.html" target="_blank" rel="noopener">02 / Multicolumn B-tree indexes and skip scan ↗</a>
+        <a href="https://www.postgresql.org/docs/18/indexes-expressional.html" target="_blank" rel="noopener">03 / Indexes on expressions ↗</a>
+        <a href="https://www.postgresql.org/docs/18/indexes-index-only-scans.html" target="_blank" rel="noopener">04 / Index-only scans and covering indexes ↗</a>
+        <a href="https://www.postgresql.org/docs/18/sql-analyze.html" target="_blank" rel="noopener">05 / ANALYZE and planner statistics ↗</a>
+        <a href="https://www.postgresql.org/docs/18/routine-vacuuming.html" target="_blank" rel="noopener">06 / Routine vacuuming and visibility maps ↗</a>
+        <a href="https://www.postgresql.org/docs/18/ddl-partitioning.html" target="_blank" rel="noopener">07 / Table partitioning and partition pruning ↗</a>
+        <a href="https://www.postgresql.org/docs/18/runtime-config-query.html" target="_blank" rel="noopener">08 / Query-planner settings and join methods ↗</a>
+        <a href="https://www.postgresql.org/docs/18/pgtrgm.html" target="_blank" rel="noopener">09 / pg_trgm for indexed substring search ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pg-footer pg-wrap">
+  <a href="../index.html">STRATOCRUX DATA</a>
+  <span>POSTGRESQL PERFORMANCE / VISUAL LEARNING</span>
+  <a href="https://stratocrux.pages.dev/" target="_blank" rel="noopener">STRATOCRUX / KNOWLEDGE, MADE VISIBLE.</a>
+</footer>
+</body>
+</html>
