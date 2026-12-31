@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="ui/stratocrux-theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Understand how a barometric altimeter works, what QNH, QFE and standard pressure mean, why pressure and cold temperature create altitude errors, and what Flight 1572 teaches.">
+  <meta name="theme-color" content="#F6F9FC">
+  <title>Altimeters: What the Dial Can't Tell You | StratoCrux Aviation</title>
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ui/stratocrux-theme.css">
+  <link rel="stylesheet" href="lesson-one.css">
+  <link rel="stylesheet" href="altimeter.css">
+  <link rel="stylesheet" href="ui/legal-footer.css">
+</head>
+<body class="sc-lesson-page altimeter-page">
+  <header class="topbar av-topbar lesson-topbar">
+    <a class="lesson-brand-lockup" href="index.html" aria-label="StratoCrux Aviation home">
+      <img class="lesson-brand-symbol" src="assets/brand/stratocrux-symbol.svg" alt="">
+      <span class="lesson-brand-name">StratoCrux<small>AVIATION</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#explore">Explore</a>
+      <a href="how-aircraft-fly.html">Lesson 01</a>
+      <a href="microbursts.html">Microbursts</a>
+      <a href="#altimeter-mechanics">Altimeters</a>
+      <a class="nav-cta" href="community/">The Hangar <span aria-hidden="true">↗</span></a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span class="theme-toggle-label">Dark mode</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="al-hero">
+      <div class="al-hero-grid" aria-hidden="true"></div>
+      <div class="lesson-shell al-hero-inner">
+        <div class="al-hero-copy">
+          <div class="lesson-breadcrumb"><a href="index.html">AVIATION</a><span>/</span><span>FLIGHT INSTRUMENTS</span><span>/</span><span>TOPIC 003</span></div>
+          <p class="lesson-kicker"><span class="lesson-kicker-dot"></span> PRESSURE / ALTITUDE / AWARENESS</p>
+          <h1>Your altimeter says <em>6,000 ft.</em></h1>
+          <p class="lesson-deck">The instrument is measuring pressure, not the mountain below you. Learn what the dial is actually telling you, how its reference setting changes the reading, and why true altitude can be different.</p>
+          <div class="lesson-meta"><span>FOUNDATION</span><span>7–9 MIN READ</span><span>VISUAL EXPLAINER 003</span></div>
+          <a class="lesson-scroll-link" href="#altimeter-mechanics">READ THE INSTRUMENT <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="al-hero-art" role="img" aria-label="An original altimeter illustration beside an aircraft and mountain, showing that indicated altitude and terrain clearance are different quantities">
+          <div class="al-art-meta"><span>SC / FLIGHT INSTRUMENTS 003</span><span>CONCEPTUAL SCENE</span></div>
+          <svg viewBox="0 0 760 480" aria-hidden="true">
+            <defs>
+              <linearGradient id="alDialFace" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE8EF"/></linearGradient>
+              <linearGradient id="alMountain" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8FA8BA"/><stop offset="1" stop-color="#536F83"/></linearGradient>
+              <filter id="alShadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#051629" flood-opacity=".25"/></filter>
+            </defs>
+            <g class="al-grid-lines" fill="none" stroke="currentColor"><path d="M24 82H736M24 162H736M24 242H736M24 322H736M24 402H736"/><path d="M95 42V445M215 42V445M335 42V445M455 42V445M575 42V445M695 42V445"/></g>
+            <path d="M30 407H730" class="al-ground"/><path d="M270 407L405 250L474 294L548 166L720 407Z" fill="url(#alMountain)" opacity=".82"/>
+            <path d="M548 166H720" class="al-summit-line" stroke-dasharray="5 8"/><text x="554" y="151" class="al-hero-label">TERRAIN / 5,500 FT MSL</text>
+            <path d="M38 225H510" class="al-altitude-line" stroke-dasharray="9 8"/><g class="al-plane" transform="translate(250 214)"><path d="M-70 0L-24 -5L-5 -18L7 -18L4 -4L58 -2L73 2L58 7L4 5L7 18L-5 18L-24 5L-70 3L-78 0Z" fill="#EAF3F8" stroke="#4E778F" stroke-width="1.5"/><path d="M-10 -4L2 -29L12 -30L8 -4M-10 4L2 29L12 30L8 4" fill="#B9CDD9" stroke="#4E778F" stroke-width="1.3"/></g>
+            <text x="58" y="196" class="al-hero-label">INDICATED ALTITUDE / 6,000 FT</text>
+            <g class="al-dial" transform="translate(604 265)" filter="url(#alShadow)">
+              <circle r="122" fill="url(#alDialFace)" stroke="#1D3448" stroke-width="7"/><circle r="105" fill="none" stroke="#B5C8D4" stroke-width="1.4"/>
+              <g stroke="#28465C" stroke-width="3" stroke-linecap="round"><path d="M0 -104V-89M52 -90L45 -78M90 -52L78 -45M104 0H89M90 52L78 45M52 90L45 78M0 104V89M-52 90L-45 78M-90 52L-78 45M-104 0H-89M-90 -52L-78 -45M-52 -90L-45 -78"/></g>
+              <g fill="#25445B" font-family="Manrope,sans-serif" font-weight="700" font-size="15" text-anchor="middle"><text x="0" y="-62">0</text><text x="59" y="-42">1</text><text x="70" y="20">2</text><text x="43" y="76">3</text><text x="-22" y="80">4</text><text x="-72" y="43">5</text><text x="-62" y="-32">6</text><text x="-25" y="-78">7</text></g>
+              <path d="M0 0L-5 -78L5 -78Z" fill="#D16C5C"/><path d="M0 0L-29 27L-21 34Z" fill="#1E536F"/><circle r="8" fill="#1D3448"/><rect x="-48" y="38" width="96" height="28" rx="6" fill="#EAF1F5" stroke="#B5C8D4"/><text x="0" y="57" text-anchor="middle" class="al-dial-value">6,000</text>
+            </g>
+            <g class="al-art-callout"><rect x="36" y="345" width="236" height="45" rx="8"/><text x="52" y="363">THE DIAL REPORTS PRESSURE</text><text x="52" y="378">NOT TERRAIN CLEARANCE</text></g>
+          </svg>
+          <div class="al-art-caption"><span>INDICATED ALTITUDE ≠ HEIGHT ABOVE TERRAIN</span><span>ORIGINAL STRATOCRUX ILLUSTRATION</span></div>
+        </div>
+      </div>
+      <div class="lesson-shell lesson-hero-bottom"><span>INSTRUMENTS / ATMOSPHERE / TERRAIN AWARENESS</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="al-video-section lesson-section" id="video">
+      <div class="lesson-shell al-video-grid">
+        <div class="al-video-copy">
+          <p class="lesson-index">WATCH / STRATOCRUX AVIATION</p>
+          <h2>One dial. <em>Several ways to be wrong.</em></h2>
+          <p>Watch the short explainer first. Then use the interactive sections to revisit the instrument mechanism, pressure settings, pressure and temperature errors, and the Flight 1572 case study.</p>
+          <div class="al-video-meta"><span>04:08 / VIDEO EXPLAINER</span><span>ORIGINAL STRATOCRUX VIDEO</span></div>
+        </div>
+        <div class="al-video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/RWcxcEdc6YM?start=2&rel=0" title="StratoCrux Aviation: How an altimeter works and why altitude can mislead" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <div class="al-video-under"><span>ALTIMETERS / PRESSURE SETTINGS / TRUE ALTITUDE</span><a href="https://www.youtube.com/watch?v=RWcxcEdc6YM&t=2s" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-intro lesson-section" id="altimeter-mechanics">
+      <div class="lesson-shell lesson-intro-grid">
+        <div><p class="lesson-index">01 / WHAT THE INSTRUMENT MEASURES</p><h2>An altimeter is a <em>pressure instrument.</em></h2></div>
+        <div class="lesson-intro-copy">
+          <p class="lesson-lead">A barometric altimeter senses the surrounding static air pressure and converts that pressure into an altitude indication using a standard atmospheric model. It does not look down and measure the ground. <a class="inline-cite" href="#ref-1">[1]</a></p>
+          <p>As an aircraft climbs, static pressure generally decreases. The instrument's aneroid capsules expand, and a mechanical linkage moves the pointers. During a descent, increasing static pressure compresses the capsules and the indication decreases. <a class="inline-cite" href="#ref-1">[1]</a></p>
+        </div>
+      </div>
+      <div class="lesson-shell al-mechanism-grid">
+        <article class="al-mechanism-card"><span>01 / INPUT</span><svg viewBox="0 0 240 126" role="img" aria-label="Static pressure entering an altimeter case through a static port"><path d="M17 64H76" class="al-static-flow"/><path d="M67 56L78 64L67 72" class="al-static-flow"/><rect x="90" y="20" width="132" height="88" rx="13" class="al-instrument-case"/><circle cx="90" cy="64" r="7" class="al-static-port"/><path d="M103 43H121M103 64H121M103 85H121" class="al-static-dots"/><text x="156" y="57" text-anchor="middle" class="al-svg-label">STATIC</text><text x="156" y="73" text-anchor="middle" class="al-svg-label">PRESSURE</text></svg><h3>Static pressure enters</h3><p>The static system supplies ambient pressure to the altimeter case. The instrument responds to that pressure, not to a direct measurement of terrain below.</p></article>
+        <article class="al-mechanism-card"><span>02 / SENSOR</span><svg viewBox="0 0 240 126" role="img" aria-label="A stack of aneroid capsules expanding as surrounding pressure decreases"><path d="M26 25H212M26 101H212" class="al-capsule-guide"/><g class="al-capsules"><path d="M62 38Q120 23 178 38L178 88Q120 103 62 88Z" class="al-capsule"/><path d="M62 50Q120 35 178 50M62 63Q120 48 178 63M62 76Q120 61 178 76" class="al-capsule-lines"/></g><path d="M120 25V11M113 17L120 10L127 17" class="al-expand-arrow"/><text x="120" y="119" text-anchor="middle" class="al-svg-label">LOWER PRESSURE / EXPANSION</text></svg><h3>Aneroid capsules move</h3><p>Inside the instrument, sealed capsules expand as surrounding static pressure falls and compress as it rises. Their movement is the sensing mechanism. <a href="#ref-1">[1]</a></p></article>
+        <article class="al-mechanism-card"><span>03 / DISPLAY</span><svg viewBox="0 0 240 126" role="img" aria-label="Mechanical linkage transfers capsule movement to an altimeter pointer"><circle cx="72" cy="61" r="39" class="al-mini-dial"/><path d="M72 61L91 30" class="al-mini-needle"/><circle cx="72" cy="61" r="5" class="al-mini-hub"/><path d="M118 61H151M143 53L152 61L143 69" class="al-linkage"/><rect x="164" y="27" width="58" height="68" rx="8" class="al-readout"/><text x="193" y="53" text-anchor="middle" class="al-svg-label">ALT</text><text x="193" y="72" text-anchor="middle" class="al-svg-value">6,000</text></svg><h3>Linkage moves the dial</h3><p>A mechanical linkage transfers capsule movement to the pointers, turning a pressure change into an altitude indication.</p></article>
+      </div>
+      <p class="lesson-shell al-note">Think of the altimeter as a calibrated barometer. Its answer depends on both the pressure it senses and the reference pressure selected by the pilot.</p>
+    </section>
+
+    <section class="al-settings lesson-section" id="settings">
+      <div class="lesson-shell">
+        <div class="lesson-section-heading lesson-section-heading-wide"><div><p class="lesson-index">02 / THE SETTING WINDOW</p><h2>One knob. <em>Three reference ideas.</em></h2></div><p>The barometric setting tells the instrument where to count from. Select a setting to see what the indication means.</p></div>
+        <div class="al-setting-explorer">
+          <div class="al-setting-tabs" role="tablist" aria-label="Altimeter reference setting">
+            <button class="al-setting-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="al-setting-panel" id="al-tab-qnh" data-alt-setting="qnh">QNH <small>LOCAL / MSL</small></button>
+            <button class="al-setting-tab" type="button" role="tab" aria-selected="false" aria-controls="al-setting-panel" id="al-tab-qfe" data-alt-setting="qfe">QFE <small>FIELD DATUM</small></button>
+            <button class="al-setting-tab" type="button" role="tab" aria-selected="false" aria-controls="al-setting-panel" id="al-tab-qne" data-alt-setting="qne">STANDARD <small>1013.25 hPa</small></button>
+          </div>
+          <div class="al-setting-panel" id="al-setting-panel" role="tabpanel" aria-labelledby="al-tab-qnh" tabindex="0">
+            <div class="al-setting-readout"><span id="al-setting-code">QNH</span><strong id="al-setting-number">LOCAL PRESSURE REDUCED TO SEA LEVEL</strong><small id="al-setting-dial">Airport elevation on the ground</small></div>
+            <div class="al-setting-copy"><h3 id="al-setting-title">Altitude above mean sea level</h3><p id="al-setting-text">QNH is the local pressure setting corrected to mean sea level. At the airport reference point, an altimeter set to QNH indicates the aerodrome elevation above mean sea level. In flight, the indication is referenced to mean sea level, subject to pressure and temperature errors. <a href="#ref-2">[2]</a></p><div class="al-setting-example" id="al-setting-example">ON THE RUNWAY → THE DIAL SHOWS AIRPORT ELEVATION ABOVE MSL</div></div>
+          </div>
+        </div>
+        <div class="al-transition-note"><strong>Transition altitude is local.</strong><p>QNH/QFE and standard-pressure procedures are applied according to the published transition altitude and transition level for the region. Do not assume the United States' FL180 example applies everywhere. <a href="#ref-2">[2]</a></p></div>
+      </div>
+    </section>
+
+    <section class="al-pressure lesson-section" id="pressure-error">
+      <div class="lesson-shell">
+        <div class="lesson-section-heading lesson-section-heading-wide"><div><p class="lesson-index">03 / PRESSURE ERROR</p><h2>High to low. <em>Look out below.</em></h2></div><p>If pressure falls and the altimeter setting is not updated, the instrument can indicate a higher altitude than the aircraft's true altitude. The aircraft is closer to the surface than the dial suggests. <a href="#ref-3">[3]</a></p></div>
+        <div class="al-pressure-explorer">
+          <div class="al-pressure-visual">
+            <div class="al-pressure-labels"><span>OLDER / HIGHER SETTING</span><span>LOWER LOCAL PRESSURE</span></div>
+            <svg viewBox="0 0 600 250" role="img" aria-label="Aircraft at a lower true altitude while the old higher pressure setting makes the altimeter indicate a greater altitude"><path d="M30 65H570" class="al-pressure-level al-pressure-level-high"/><path d="M30 145H570" class="al-pressure-level al-pressure-level-low"/><path d="M72 65L100 55L128 65" class="al-pressure-arrow"/><path d="M472 145L500 155L528 145" class="al-pressure-arrow"/><g class="al-pressure-plane" transform="translate(300 112)"><path d="M-55 0L-20 -4L-4 -16L6 -16L4 -4L46 -2L58 1L46 5L4 4L6 16L-4 16L-20 4L-55 3L-62 0Z"/></g><path d="M300 72V94M292 86L300 95L308 86" class="al-pressure-gap"/><text x="34" y="45" class="al-pressure-svg-label">INDICATED REFERENCE</text><text x="34" y="180" class="al-pressure-svg-label">LOWER TRUE ALTITUDE</text><text x="300" y="220" text-anchor="middle" class="al-pressure-svg-caption">A PRESSURE-REFERENCE ERROR, NOT A TERRAIN SENSOR</text></svg>
+            <div class="al-pressure-legend"><span><i class="al-legend-high"></i> Indicated reference</span><span><i class="al-legend-low"></i> True altitude may be lower</span></div>
+          </div>
+          <div class="al-pressure-controls">
+            <label for="al-pressure-delta">Pressure decrease from the setting</label>
+            <div class="al-range-row"><input type="range" id="al-pressure-delta" min="0" max="20" step="1" value="20"><output id="al-pressure-delta-output" for="al-pressure-delta">20 hPa</output></div>
+            <div class="al-pressure-result"><span>Illustrative indicated altitude</span><strong>6,000 ft</strong><div class="al-result-divider"></div><span>Estimated indication error</span><strong class="al-error-value" id="al-pressure-error">≈ 600 ft</strong><span>Illustrative true altitude</span><strong class="al-true-value" id="al-pressure-true">≈ 5,400 ft</strong></div>
+            <p id="al-pressure-explanation" aria-live="polite">Using the video's simplified rule of thumb, a 20 hPa decrease represents roughly 600 ft of indication error. The aircraft could be about 600 ft lower than the dial suggests.</p>
+          </div>
+        </div>
+        <div class="al-caution-strip"><strong>Rule of thumb, not a correction procedure.</strong><p>The video uses approximately 30 ft per hPa to make the effect visible. The actual relationship varies with conditions. Use current official altimeter settings and approved procedures; do not use this slider to calculate an operational correction. <a href="#ref-3">[3]</a></p></div>
+      </div>
+    </section>
+
+    <section class="al-temperature lesson-section" id="temperature-error">
+      <div class="lesson-shell">
+        <div class="lesson-section-heading lesson-section-heading-wide"><div><p class="lesson-index">04 / TEMPERATURE ERROR</p><h2>Cold air changes <em>the spacing.</em></h2></div><p>A barometric altimeter is calibrated to a standard atmosphere. When the air column is colder than standard, pressure levels are closer together vertically, so true altitude is lower than indicated. <a href="#ref-4">[4]</a></p></div>
+        <div class="al-temperature-explorer">
+          <div class="al-temperature-graphic">
+            <div class="al-air-column al-column-standard"><span>STANDARD</span><i></i><i></i><i></i><i></i><small>WIDER VERTICAL SPACING</small></div>
+            <div class="al-air-column al-column-cold"><span>COLDER AIR</span><i></i><i></i><i></i><i></i><small>COMPRESSED SPACING</small></div>
+            <div class="al-altitude-arrow"><span>PRESSURE LEVELS</span><b>↕</b></div>
+          </div>
+          <div class="al-temperature-copy">
+            <div class="al-temperature-toggle" role="group" aria-label="Select atmospheric temperature condition"><button type="button" class="is-active" data-alt-temp="cold" aria-pressed="true">Colder than standard</button><button type="button" data-alt-temp="standard" aria-pressed="false">Standard</button><button type="button" data-alt-temp="warm" aria-pressed="false">Warmer than standard</button></div>
+            <h3 id="al-temp-title">True altitude is lower than indicated</h3>
+            <p id="al-temp-copy">In colder-than-standard air, a given pressure surface is physically lower than the standard-atmosphere model suggests. The altimeter can therefore over-read true altitude.</p><a class="inline-cite" href="#ref-4">[4]</a>
+            <div class="al-temp-warning"><strong>Do not “fix” cold temperature by moving the setting knob.</strong><p>Where cold-temperature corrections apply, use the published procedure and required correction method. The FAA specifically says not to change the altimeter setting to accomplish a cold-temperature altitude correction. <a href="#ref-4">[4]</a></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="al-case-study lesson-section" id="flight-1572">
+      <div class="lesson-shell">
+        <div class="lesson-section-heading lesson-section-heading-wide"><div><p class="lesson-index">05 / CASE STUDY</p><h2>American Airlines 1572. <em>Bradley, 1995.</em></h2></div><p>A real approach illustrates why current pressure information and minimum-altitude discipline matter. The altimeter setting was a contributing factor, not the sole cause. <a href="#ref-5">[5]</a></p></div>
+        <div class="al-case-grid">
+          <div class="al-case-timeline">
+            <div class="al-case-stamp"><span>12 NOVEMBER 1995</span><strong>BRADLEY INTERNATIONAL / CONNECTICUT</strong></div>
+            <div class="al-case-event"><span>01</span><div><strong>Pressure was falling</strong><p>The flight was operating in conditions where current altimeter information mattered during the approach.</p></div></div>
+            <div class="al-case-event"><span>02</span><div><strong>The setting was not current</strong><p>The NTSB report describes an altimeter setting of 29.23 inHg where the correct QFE setting near the time of the event was about 29.15 inHg. The difference made the primary altimeters indicate roughly 76 ft higher than the aircraft's true height above the reference datum. <a href="#ref-5">[5]</a></p></div></div>
+            <div class="al-case-event"><span>03</span><div><strong>The aircraft struck trees on approach</strong><p>The aircraft later landed short of the runway. The NTSB identified the crew's failure to maintain the required minimum descent altitude until the required runway visual references were in sight as the probable cause. <a href="#ref-5">[5]</a></p></div></div>
+          </div>
+          <aside class="al-case-finding"><span>NTSB / PROBABLE CAUSE</span><strong>Minimum descent altitude was not maintained until the required visual references were in sight.</strong><p>Contributing factors included the approach controller's failure to provide a current altimeter setting and the flightcrew's failure to request a more current setting. <a href="#ref-5">[5]</a></p><a href="https://web.ntsb.gov/investigations/?ntsbnumber=DCA96MA008" target="_blank" rel="noopener noreferrer">READ THE NTSB INVESTIGATION ↗</a></aside>
+        </div>
+        <p class="al-case-note">This is a learning case study, not a complete accident reconstruction. The NTSB's findings include additional operational and system factors beyond the altimeter setting alone.</p>
+      </div>
+    </section>
+
+    <section class="al-defences lesson-section" id="defences">
+      <div class="lesson-shell">
+        <div class="lesson-section-heading"><p class="lesson-index">06 / BUILDING A BETTER PICTURE</p><h2>Four layers. <em>One margin to protect.</em></h2><p>The video highlights four useful sources of altitude awareness. Each contributes a different kind of information; none replaces approved procedures.</p></div>
+        <div class="al-defence-grid">
+          <article><span>01 / BAROMETRIC REFERENCE</span><div class="al-defence-icon">⌁</div><h3>Use the latest setting</h3><p>Obtain and set the current applicable altimeter setting according to local procedures. Re-check when required.</p></article>
+          <article><span>02 / TEMPERATURE</span><div class="al-defence-icon">°C</div><h3>Apply cold corrections</h3><p>Where published cold-temperature procedures apply, use the specified correction method and report corrected altitudes as required.</p></article>
+          <article><span>03 / HEIGHT ABOVE SURFACE</span><div class="al-defence-icon">↕</div><h3>Understand radio altitude</h3><p>A radio altimeter measures height above the surface beneath the aircraft within its operating limits. It is not a substitute for barometric altitude or obstacle-clearance procedures.</p></article>
+          <article><span>04 / TERRAIN AWARENESS</span><div class="al-defence-icon">⌖</div><h3>Respect terrain warnings</h3><p>Terrain-awareness and warning systems add another layer of awareness. They do not guarantee clearance or replace flight-planning and operating minima.</p></article>
+        </div>
+        <div class="al-critical-note"><strong>The operational rule</strong><p>Use the aircraft flight manual, operator SOPs, current aeronautical information and applicable regulations. A website diagram, generic rule of thumb or memory aid is not an operational checklist.</p></div>
+      </div>
+    </section>
+
+    <section class="al-quiz lesson-section" id="knowledge-check">
+      <div class="lesson-shell al-quiz-shell">
+        <div class="lesson-section-heading"><p class="lesson-index">07 / QUICK KNOWLEDGE CHECK</p><h2>Can you trust <em>the dial?</em></h2><p>Four questions. Think about what the instrument actually senses, and what its reference means.</p></div>
+        <form class="al-quiz-form" data-altimeter-quiz>
+          <fieldset data-al-question="0"><legend><span>01</span> An aircraft moves from high pressure to low pressure without updating its setting. What happens?</legend><label><input type="radio" name="alq1" value="over"><span>The altimeter can indicate higher than true altitude.</span></label><label><input type="radio" name="alq1" value="under"><span>The altimeter always indicates lower than true altitude.</span></label><label><input type="radio" name="alq1" value="same"><span>The indication is unaffected by pressure.</span></label></fieldset>
+          <fieldset data-al-question="1"><legend><span>02</span> In colder-than-standard air, true altitude is generally…</legend><label><input type="radio" name="alq2" value="higher"><span>Higher than indicated altitude.</span></label><label><input type="radio" name="alq2" value="lower"><span>Lower than indicated altitude.</span></label><label><input type="radio" name="alq2" value="same"><span>Exactly the same as indicated altitude.</span></label></fieldset>
+          <fieldset data-al-question="2"><legend><span>03</span> Which setting makes the altimeter read approximately zero at its defined airfield reference datum?</legend><label><input type="radio" name="alq3" value="qnh"><span>QNH</span></label><label><input type="radio" name="alq3" value="qfe"><span>QFE</span></label><label><input type="radio" name="alq3" value="std"><span>Standard pressure / 1013.25 hPa</span></label></fieldset>
+          <fieldset data-al-question="3"><legend><span>04</span> What did the NTSB identify as the probable cause in Flight 1572?</legend><label><input type="radio" name="alq4" value="setting"><span>The altimeter setting alone caused the accident.</span></label><label><input type="radio" name="alq4" value="mda"><span>The crew did not maintain the required minimum descent altitude until required runway visual references were in sight.</span></label><label><input type="radio" name="alq4" value="radar"><span>The radio altimeter failed.</span></label></fieldset>
+          <div class="al-quiz-actions"><button class="lesson-primary-button" type="submit">CHECK MY ANSWERS <span aria-hidden="true">↗</span></button><p data-al-quiz-feedback aria-live="polite">Choose one answer for each question.</p></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="lesson-references lesson-section" id="references">
+      <div class="lesson-shell">
+        <div class="lesson-section-heading"><p class="lesson-index">08 / REFERENCES & FURTHER READING</p><h2>Follow the <em>source.</em></h2><p>The diagrams on this page are original StratoCrux illustrations. These authoritative sources support the instrument, pressure, temperature and accident explanations.</p></div>
+        <ol class="lesson-reference-list">
+          <li id="ref-1"><span class="reference-number">[1]</span><div><strong>Federal Aviation Administration</strong><p><em>Pilot's Handbook of Aeronautical Knowledge, Chapter 8: Flight Instruments.</em> Pressure-altimeter principle, static pressure and aneroid capsule operation.</p><a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/phak/10_phak_ch8.pdf" target="_blank" rel="noopener noreferrer">Read FAA PHAK, Chapter 8 ↗</a></div></li>
+          <li id="ref-2"><span class="reference-number">[2]</span><div><strong>Federal Aviation Administration</strong><p><em>Instrument Procedures Handbook, Chapter 2: En Route Operations / Altimeter Settings.</em> Definitions and use of QNH, QFE and standard-pressure (QNE) references; transition levels vary by region.</p><a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook/FAA-H-8083-16B.pdf" target="_blank" rel="noopener noreferrer">Read FAA Instrument Procedures Handbook ↗</a></div></li>
+          <li id="ref-3"><span class="reference-number">[3]</span><div><strong>Federal Aviation Administration</strong><p><em>Aeronautical Information Manual, 7-2: Barometric Altimeter Errors and Setting Procedures.</em> Pressure-setting errors, high-to-low pressure and the need for current settings.</p><a href="https://www.faa.gov/air_traffic/publications/aim_html/chap7_section_2.html" target="_blank" rel="noopener noreferrer">Read FAA AIM §7-2 ↗</a></div></li>
+          <li id="ref-4"><span class="reference-number">[4]</span><div><strong>Federal Aviation Administration</strong><p><em>Aeronautical Information Manual, 7-3: Cold Temperature Barometric Altimeter Errors and Procedures.</em> Temperature effects, correction tables and operating procedures.</p><a href="https://www.faa.gov/air_traffic/publications/aim_html/chap7_section_3.html" target="_blank" rel="noopener noreferrer">Read FAA AIM §7-3 ↗</a></div></li>
+          <li id="ref-5"><span class="reference-number">[5]</span><div><strong>National Transportation Safety Board</strong><p><em>American Airlines Flight 1572, DCA96MA008, East Granby, Connecticut, 12 November 1995.</em> Official probable-cause findings and contributing factors.</p><a href="https://web.ntsb.gov/investigations/?ntsbnumber=DCA96MA008" target="_blank" rel="noopener noreferrer">Read the NTSB investigation ↗</a></div></li>
+        </ol>
+        <p class="lesson-source-note">Educational explanation only. This page is not flight instruction, an aircraft-specific procedure, an operational checklist or a substitute for approved training. Always follow the current aircraft documentation, operator procedures and local regulations.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-footer">
+    <a class="brand" href="index.html" aria-label="StratoCrux Aviation home"><img class="brand-logo" src="assets/brand/stratocrux-aviation.svg" alt="StratoCrux Aviation"></a>
+    <span>A STRATOCRUX AVIATION FLIGHT INSTRUMENTS LESSON</span>
+    <a href="community/">ASK A QUESTION IN THE HANGAR ↗</a>
+  </footer>
+  <script src="script.js" defer></script>
+  <script src="altimeter.js" defer></script>
+  <nav class="sc-legal-global" aria-label="Legal information"><a href="https://stratocrux.pages.dev/legal/">Legal centre</a><a href="https://stratocrux.pages.dev/legal/privacy.html">Privacy</a><a href="https://stratocrux.pages.dev/legal/terms.html">Terms</a><a href="https://stratocrux.pages.dev/legal/community-guidelines.html">Community rules</a><a href="https://stratocrux.pages.dev/legal/disclaimers.html">Disclaimers</a><a href="https://stratocrux.pages.dev/legal/grievance.html">Report / grievance</a></nav>
+</body>
+</html>

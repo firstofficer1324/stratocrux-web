@@ -13,6 +13,21 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="ui/stratocrux-theme.css">
   <link rel="stylesheet" href="aviation-home.css">
+  <style>
+    .aviation-home .av-latest-video{padding:92px 0;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .aviation-home .av-latest-video-grid{display:grid;grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr);gap:clamp(32px,6vw,80px);align-items:center}
+    .aviation-home .av-latest-video-copy h2{margin:18px 0 16px;color:var(--av-ink);font-size:clamp(37px,4.5vw,58px);line-height:1.03;letter-spacing:-.065em;font-weight:800}
+    .aviation-home .av-latest-video-copy h2 em{color:var(--av-accent);font-style:normal}
+    .aviation-home .av-latest-video-copy>p:not(.av-section-index){max-width:440px;margin:0 0 25px;color:var(--av-muted);font-size:14px;line-height:1.85}
+    .aviation-home .av-latest-video-frame{min-width:0;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:var(--ui-shadow)}
+    .aviation-home .av-latest-video-label{display:flex;align-items:center;gap:10px;margin:2px 4px 12px;color:var(--av-muted);font:600 9px var(--mono);letter-spacing:.1em}
+    .aviation-home .av-latest-video-label .av-live-dot{flex:0 0 7px;margin:0}
+    .aviation-home .av-video-ratio{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;border-radius:11px;background:#061525}
+    .aviation-home .av-video-ratio iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .aviation-home .av-video-fallback{margin:11px 4px 0;color:var(--av-muted);font-size:11px}
+    .aviation-home .av-video-fallback a{color:var(--av-accent);font-weight:700}
+    @media(max-width:760px){.aviation-home .av-latest-video{padding:72px 0}.aviation-home .av-latest-video-grid{grid-template-columns:1fr;gap:28px}.aviation-home .av-latest-video-copy h2{font-size:clamp(37px,8.5vw,52px)}}
+  </style>
 <link rel="stylesheet" href="ui/legal-footer.css">
 </head>
 <body class="aviation-home">
@@ -26,6 +41,8 @@
       <a href="#flight-path">Flight path</a>
       <a href="how-aircraft-fly.html">Lesson 01</a>
       <a href="microbursts.html">Microbursts</a>
+      <a href="altimeter.html">Altimeters</a>
+      <a href="#latest-video">Latest video</a>
       <a class="nav-cta" href="community/">The Hangar <span aria-hidden="true">↗</span></a>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span class="theme-toggle-label">Dark mode</span></button>
     </nav>
@@ -142,6 +159,54 @@
             <div class="av-card-bottom"><span>EXPLORE TOPIC 002</span><span>OPEN LESSON ↗</span></div>
           </div>
         </a>
+        <a class="av-microburst-feature av-altimeter-feature" href="altimeter.html" data-reveal>
+          <div class="av-microburst-art">
+            <div class="av-card-head"><span>FLIGHT INSTRUMENTS / 003</span><span class="av-card-arrow">↗</span></div>
+            <svg viewBox="0 0 520 230" role="img" aria-label="Original altimeter dial showing a pressure-based altitude indication alongside a terrain profile">
+              <g fill="none" stroke="currentColor" opacity=".25"><path d="M18 48H502M18 98H502M18 148H502M18 198H502"/><path d="M72 20V212M172 20V212M272 20V212M372 20V212M472 20V212"/></g>
+              <path d="M22 193L110 193L171 143L226 165L291 84L363 193H500" fill="#7F9BAD" opacity=".52"/>
+              <path d="M18 83H288" stroke="#62A6CE" stroke-width="2" stroke-dasharray="7 7"/>
+              <circle cx="405" cy="105" r="78" fill="none" stroke="currentColor" opacity=".65" stroke-width="3"/>
+              <circle cx="405" cy="105" r="62" fill="none" stroke="#62A6CE" stroke-width="1.5" opacity=".8"/>
+              <path d="M405 105L405 50" stroke="#D6A46B" stroke-width="4" stroke-linecap="round"/><path d="M405 105L372 129" stroke="#62A6CE" stroke-width="3" stroke-linecap="round"/><circle cx="405" cy="105" r="6" fill="currentColor"/>
+              <rect x="369" y="130" width="72" height="23" rx="5" fill="currentColor" opacity=".12"/><text x="405" y="146" text-anchor="middle" fill="currentColor" font-size="12" font-family="'DM Mono',monospace" font-weight="700">6,000</text>
+              <text x="28" y="68" fill="currentColor" font-size="10" font-family="'DM Mono',monospace" letter-spacing="1.2">INDICATED ALTITUDE</text><text x="220" y="215" text-anchor="middle" fill="currentColor" font-size="9" font-family="'DM Mono',monospace" letter-spacing="1.1">PRESSURE ≠ TERRAIN</text>
+            </svg>
+            <div class="av-basics-art-note"><span>QNH / QFE / STANDARD</span><span>PRESSURE & TEMPERATURE</span></div>
+          </div>
+          <div class="av-microburst-copy">
+            <div class="av-card-head"><span>FLIGHT INSTRUMENTS / ALTITUDE AWARENESS</span><span>03</span></div>
+            <h3>Altimeters: what the dial can't tell you</h3>
+            <p>Explore how a barometric altimeter senses pressure, what QNH, QFE and standard settings mean, and why pressure and cold temperature can make true altitude differ from the indication.</p>
+            <div class="av-basics-points"><span>How the instrument works</span><span>High-to-low pressure error</span><span>American Airlines Flight 1572</span></div>
+            <div class="av-card-bottom"><span>EXPLORE TOPIC 003</span><span>OPEN LESSON ↗</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="av-latest-video" id="latest-video" aria-labelledby="av-latest-video-title">
+      <div class="av-wrap av-latest-video-grid">
+        <div class="av-latest-video-copy" data-reveal>
+          <p class="av-section-index">03 / WATCH THE LATEST</p>
+          <h2 id="av-latest-video-title">Latest from<br><em>StratoCrux Aviation.</em></h2>
+          <p>Watch our newest aviation video, then explore the visual lessons and explainers across the StratoCrux Aviation learning hub.</p>
+          <a class="av-button av-button-primary" href="https://www.youtube.com/watch?v=RWcxcEdc6YM&t=2s" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="av-latest-video-frame" data-reveal>
+          <div class="av-latest-video-label"><span class="av-live-dot"></span> STRATOCRUX AVIATION / LATEST UPLOAD</div>
+          <div class="av-video-ratio">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/RWcxcEdc6YM?start=2&rel=0"
+              title="Latest StratoCrux Aviation video"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p class="av-video-fallback">Having trouble playing the video? <a href="https://www.youtube.com/watch?v=RWcxcEdc6YM&t=2s" target="_blank" rel="noopener noreferrer">Open it on YouTube.</a></p>
+        </div>
       </div>
     </section>
 
