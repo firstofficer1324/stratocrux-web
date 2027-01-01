@@ -42,6 +42,31 @@ footer{border-top:1px solid var(--line);padding:25px max(24px,calc((100vw - 1160
 .featured-sql-card .actions{margin-top:19px;gap:16px;flex-wrap:wrap}
 .featured-sql-card .button{font-size:9px}
 @media(max-width:760px){.featured-sql-inner{grid-template-columns:1fr;gap:20px}.featured-sql{padding:42px 0}}
+
+/* VIDEO REFERENCES / WATCH & BUILD */
+.watch-build{padding:82px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(115deg,rgba(23,67,57,.24),rgba(7,20,21,.16));}
+.watch-build .section-head{margin-bottom:30px}
+.watch-build-grid{display:grid;grid-template-columns:minmax(245px,.72fr) minmax(0,1.28fr);gap:28px;align-items:stretch}
+.watch-video-card,.watch-project-card{border:1px solid rgba(131,224,189,.22);background:linear-gradient(145deg,#102725,#0b191a);min-width:0}
+.watch-video-card{padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.watch-video-card small,.watch-project-card small{font:9px var(--mono);letter-spacing:.14em;color:var(--mint);text-transform:uppercase}
+.watch-video-frame{width:min(100%,300px);aspect-ratio:9/16;background:#020707;border:1px solid rgba(131,224,189,.2);border-radius:10px;overflow:hidden;margin:16px auto 13px}
+.watch-video-frame iframe{display:block;width:100%;height:100%;border:0}
+.watch-video-card h3{font-size:18px;line-height:1.25;letter-spacing:-.035em;text-align:center;margin:3px 0 6px}
+.watch-video-card p{font-size:12px;color:#aebfb7;text-align:center;margin:0;max-width:290px}
+.watch-project-card{padding:22px;display:flex;flex-direction:column;gap:14px}
+.watch-project-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.watch-project-head h3{font-size:25px;line-height:1.12;letter-spacing:-.05em;margin:7px 0 0}
+.watch-project-card .project-copy{font-size:13px;line-height:1.8;color:#b2c4bb;margin:0;max-width:680px}
+.project-preview{border:1px solid rgba(190,224,208,.17);background:#f6f0e7;overflow:hidden;border-radius:8px}
+.project-preview-top{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#132422;color:#b9c9c1;font:8px var(--mono);letter-spacing:.1em}
+.project-preview-dots{display:flex;gap:5px}.project-preview-dots i{width:6px;height:6px;border-radius:50%;background:#6c897c;display:block}
+.project-preview iframe{display:block;width:100%;height:285px;border:0;background:#fbf5ec}
+.project-actions{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin-top:auto;padding-top:3px}
+.project-actions .button{font-size:9px}.project-actions .quiet-link{font-size:9px}
+.watch-note{font:9px var(--mono);letter-spacing:.04em;color:#81988d;margin-top:2px}
+@media(max-width:760px){.watch-build{padding:62px 0}.watch-build-grid{grid-template-columns:1fr}.watch-video-frame{width:min(100%,270px)}.watch-project-head{display:block}.project-preview iframe{height:250px}}
+
 </style>
 <link rel="stylesheet" href="ui/stratocrux-theme.css">
 <link rel="stylesheet" href="ui/legal-footer.css">
@@ -49,7 +74,7 @@ footer{border-top:1px solid var(--line);padding:25px max(24px,calc((100vw - 1160
 <body class="data-home">
 <header>
 <a class="brand" href="index.html" aria-label="StratoCrux Data home"><img class="brand-logo" src="assets/brand/stratocrux-data.svg" alt="StratoCrux Data"></a>
-<nav aria-label="Main navigation"><a href="#pillars">EXPLORE</a><a href="#approach">OUR APPROACH</a><a class="nav-cta" href="#examples">SEE WHAT'S POSSIBLE ↗</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span class="theme-toggle-label">Dark mode</span></button></nav>
+<nav aria-label="Main navigation"><a href="#pillars">EXPLORE</a><a href="#approach">OUR APPROACH</a><a href="#watch-build">WATCH &amp; BUILD</a><a class="nav-cta" href="#examples">SEE WHAT'S POSSIBLE ↗</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span class="theme-toggle-label">Dark mode</span></button></nav>
 </header>
 <main>
 <section class="hero wrap">
@@ -74,6 +99,43 @@ footer{border-top:1px solid var(--line);padding:25px max(24px,calc((100vw - 1160
         <a class="button" href="sql/postgresql-performance.html">EXPLORE THE LESSON ↗</a>
         <a class="quiet-link" href="sql/practice-lab/">OPEN PRACTICE LAB</a>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="watch-build" id="watch-build" aria-labelledby="watch-build-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">VIDEO REFERENCES / WATCH &amp; BUILD</p><h2 id="watch-build-title">WATCH THE IDEA.<br><em>EXPLORE THE RESULT.</em></h2></div>
+      <p>Our videos don't have to end at the screen. Explore the experiments, inspect the project files and try things yourself.</p>
+    </div>
+    <div class="watch-build-grid">
+      <article class="watch-video-card">
+        <small>STRATOCRUX DATA / SHORT B01</small>
+        <div class="watch-video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/deB1Ceks4T4" title="Can AI Build a Website From ONE Sentence? | StratoCrux Data" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <h3>Can AI Build a Website From ONE Sentence?</h3>
+        <p>One prompt. A fictional coffee shop. A first website generated with an AI coding tool.</p>
+        <a class="quiet-link" href="https://youtube.com/shorts/deB1Ceks4T4" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a>
+      </article>
+      <article class="watch-project-card">
+        <div class="watch-project-head">
+          <div><small>PROJECT FILE / 001</small><h3>Northstar Coffee</h3></div>
+          <span class="num">AI WEBSITE EXPERIMENT</span>
+        </div>
+        <p class="project-copy">The Short follows a one-sentence brief becoming a website for a fictional coffee shop. Explore the generated result below, open it in a separate tab or download the original HTML to inspect and modify it yourself.</p>
+        <div class="project-preview">
+          <div class="project-preview-top"><span>NORTHSTAR COFFEE / LIVE PREVIEW</span><span class="project-preview-dots"><i></i><i></i><i></i></span></div>
+          <iframe src="projects/northstar-coffee/northstar_coffee_first_result.html" title="Live preview of the Northstar Coffee AI-generated website" loading="lazy" sandbox="allow-scripts"></iframe>
+        </div>
+        <div class="project-actions">
+          <a class="button" href="projects/northstar-coffee/northstar_coffee_first_result.html" target="_blank" rel="noopener">OPEN FULL PROJECT ↗</a>
+          <a class="quiet-link" href="projects/northstar-coffee/northstar_coffee_first_result.html" download="northstar_coffee_first_result.html">DOWNLOAD HTML ↓</a>
+        </div>
+        <p class="watch-note">DEMO NOTE: Northstar Coffee is fictional. Contact details, prices and location are sample content, not a real business listing.</p>
+      </article>
     </div>
   </div>
 </section>

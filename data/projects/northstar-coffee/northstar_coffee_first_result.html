@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northstar Coffee</title>
+<style>
+  :root{--ink:#2b1d16;--cream:#fbf5ec;--caramel:#c9813f;--forest:#1f3d36;--card:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+  header{position:sticky;top:0;z-index:10;background:rgba(251,245,236,.95);border-bottom:1px solid #eadfce}
+  nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+  .logo{font-family:Georgia,serif;font-weight:bold;font-size:1.3rem;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--caramel)}
+  .links{display:flex;gap:28px;list-style:none}
+  .links a{text-decoration:none;color:var(--ink);font-weight:600}
+  .links a:hover{color:var(--caramel)}
+  .burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+  .hero{background:radial-gradient(circle at 80% 30%,#3a6b5e,var(--forest) 60%);color:var(--cream);padding:90px 24px}
+  .hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  .hero h1{font-size:3.6rem;margin-bottom:18px}
+  .hero p{font-size:1.15rem;opacity:.9;margin-bottom:30px;max-width:34rem}
+  .btn{display:inline-block;background:var(--caramel);color:#fff;padding:14px 28px;border-radius:40px;text-decoration:none;font-weight:700;margin-right:12px}
+  .btn.ghost{background:transparent;border:2px solid var(--cream)}
+  .cup{justify-self:center;width:260px;height:260px}
+  section{padding:80px 24px;max-width:1100px;margin:auto}
+  h2{font-size:2.4rem;margin-bottom:10px}
+  .lead{color:#7a6658;margin-bottom:36px}
+  .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .item{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(43,29,22,.07)}
+  .item header{position:static;background:none;border:0;display:flex;justify-content:space-between;margin-bottom:6px}
+  .price{color:var(--caramel);font-weight:800}
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  table{width:100%;border-collapse:collapse}
+  td{padding:10px 0;border-bottom:1px solid #eadfce}
+  td:last-child{text-align:right;font-weight:600}
+  .contact a{color:var(--caramel);font-weight:700;text-decoration:none}
+  footer{background:var(--ink);color:var(--cream);text-align:center;padding:30px}
+  @media (max-width:760px){
+    .burger{display:block}
+    .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--cream);padding:20px 24px;border-bottom:1px solid #eadfce}
+    .links.open{display:flex}
+    .hero{padding:60px 24px}
+    .hero-inner,.menu,.info{grid-template-columns:1fr}
+    .hero h1{font-size:2.5rem}
+    .cup{width:180px;height:180px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="logo" href="#home">Northstar <span>Coffee</span></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <ul class="links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <h1>Find your way to a better morning.</h1>
+      <p>Small-batch coffee, warm pastries and a quiet corner to enjoy them in.</p>
+      <a class="btn" href="#menu">View Menu</a>
+      <a class="btn ghost" href="#location">Visit Us</a>
+    </div>
+    <svg class="cup" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="95" fill="#fbf5ec" opacity=".08"/>
+      <path d="M55 85h80v40a35 35 0 0 1-35 35h-10a35 35 0 0 1-35-35z" fill="#fbf5ec"/>
+      <path d="M135 95h8a18 18 0 0 1 0 36h-10" fill="none" stroke="#fbf5ec" stroke-width="10"/>
+      <path d="M78 70c-10-14 10-18 0-34M100 70c-10-14 10-18 0-34M122 70c-10-14 10-18 0-34" fill="none" stroke="#c9813f" stroke-width="6" stroke-linecap="round"/>
+      <rect x="45" y="168" width="110" height="9" rx="4" fill="#c9813f"/>
+    </svg>
+  </div>
+</div>
+
+<section id="menu">
+  <h2>Our Menu</h2>
+  <p class="lead">Roasted in small batches, made to order.</p>
+  <div class="menu">
+    <div class="item"><header><h3>Espresso</h3><span class="price">$3.00</span></header><p>A short, rich shot with a caramel finish.</p></div>
+    <div class="item"><header><h3>Flat White</h3><span class="price">$4.50</span></header><p>Double shot with silky steamed milk.</p></div>
+    <div class="item"><header><h3>Cappuccino</h3><span class="price">$4.25</span></header><p>Equal parts espresso, milk and foam.</p></div>
+    <div class="item"><header><h3>Cold Brew</h3><span class="price">$4.75</span></header><p>Steeped slowly for eighteen hours.</p></div>
+    <div class="item"><header><h3>Butter Croissant</h3><span class="price">$3.75</span></header><p>Flaky, golden and baked each morning.</p></div>
+    <div class="item"><header><h3>Cinnamon Bun</h3><span class="price">$4.00</span></header><p>Soft, spiced and lightly glazed.</p></div>
+  </div>
+</section>
+
+<section class="info">
+  <div class="item" id="hours">
+    <h2>Opening Hours</h2>
+    <table>
+      <tr><td>Monday to Friday</td><td>7:00 am – 6:00 pm</td></tr>
+      <tr><td>Saturday</td><td>8:00 am – 6:00 pm</td></tr>
+      <tr><td>Sunday</td><td>8:00 am – 3:00 pm</td></tr>
+    </table>
+  </div>
+  <div class="item" id="location">
+    <h2>Location</h2>
+    <p>12 Lantern Lane<br>Harbour District<br>Fictional City 00000</p>
+    <p class="lead">Two minutes from the ferry stop.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Say Hello</h2>
+  <p class="lead">Questions, large orders or just want to chat about beans?</p>
+  <p>Phone: <a href="tel:+15555550142">(555) 555-0142</a></p>
+  <p>Email: <a href="mailto:hello@northstarcoffee.example">hello@northstarcoffee.example</a></p>
+</section>
+
+<footer>&copy; Northstar Coffee. A fictional coffee shop.</footer>
+
+<script>
+  const burger = document.querySelector('.burger');
+  const links = document.querySelector('.links');
+  burger.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    burger.setAttribute('aria-expanded', false);
+  }));
+</script>
+</body>
+</html>
