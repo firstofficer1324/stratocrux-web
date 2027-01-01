@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="ui/stratocrux-theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore mountain waves, standing lenticular clouds, rotor zones and the turbulence that can form downwind of mountain ranges. An original visual lesson from StratoCrux Aviation.">
+  <meta name="theme-color" content="#F6F9FC">
+  <title>Mountain Waves: The Invisible Waves Behind the Clouds | StratoCrux Aviation</title>
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ui/stratocrux-theme.css">
+  <link rel="stylesheet" href="lesson-one.css">
+  <link rel="stylesheet" href="ui/legal-footer.css">
+  <style>
+    .mw-page{--mw-accent:#61A9D4;--mw-warm:#D6A46B;--mw-deep:#0C2237}
+    .mw-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(118deg,#0A1A2B,#123B5A);border-bottom:1px solid var(--lesson-line)}
+    .mw-hero-grid{position:absolute;inset:0;z-index:-1;opacity:.2;background-image:linear-gradient(rgba(137,184,208,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(137,184,208,.35) 1px,transparent 1px);background-size:62px 62px;mask-image:linear-gradient(90deg,transparent,black 34%,black)}
+    .mw-hero-inner{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);align-items:center;gap:38px;padding-top:72px;padding-bottom:56px;min-height:640px}
+    .mw-hero-copy{position:relative;z-index:1;max-width:590px}.mw-hero h1{max-width:620px;margin:20px 0;color:#F4F8FB;font-size:clamp(47px,5.2vw,74px)!important;line-height:1.02!important;letter-spacing:-.065em!important;font-weight:800!important}.mw-hero h1 em{color:#80C4E8;font-style:normal}.mw-hero .lesson-breadcrumb{color:#B4C9D7}.mw-hero .lesson-breadcrumb a{color:#8DC6E5}.mw-hero .lesson-kicker{color:#8DC6E5}.mw-hero .lesson-deck{color:#C5D5DF}.mw-hero .lesson-meta{color:#AFC4D2}.mw-hero .lesson-scroll-link{color:#F4F8FB}.mw-hero-art{min-width:0;position:relative;padding:18px 0 0}.mw-art-meta,.mw-art-caption{display:flex;justify-content:space-between;gap:12px;color:#AFC4D2;font:8px var(--mono);letter-spacing:.08em}.mw-hero-svg{display:block;width:100%;margin:12px 0;overflow:visible}.mw-grid-lines{fill:none;stroke:rgba(159,197,218,.28);stroke-width:1}.mw-terrain{fill:#355A76;stroke:#9BB7C9;stroke-width:1.5}.mw-airflow{fill:none;stroke:#85C6E7;stroke-width:2.2;stroke-dasharray:9 12;stroke-linecap:round;animation:mw-flow 8s linear infinite}.mw-airflow-2{stroke:#C2DFEE;stroke-width:1.4;opacity:.58;animation-duration:11s;animation-direction:reverse}.mw-airflow-3{stroke:#69A9D1;stroke-width:1.2;opacity:.64;animation-duration:13s}.mw-hero-cloud{fill:#C8D9E4;stroke:#EAF4F8;stroke-width:1.2;opacity:.9}.mw-hero-label{fill:#C7DCE8;font:9px var(--mono);letter-spacing:1.1px}.mw-hero-label-warm{fill:#E3B77F}.mw-rotor-ring{fill:none;stroke:#E0A36C;stroke-width:2;stroke-dasharray:5 5;transform-box:fill-box;transform-origin:center;animation:mw-rotate 15s linear infinite}.mw-plane-symbol{fill:#EEF5F8;stroke:#6C9DB8;stroke-width:1.2}.mw-art-caption{padding-top:12px;border-top:1px solid rgba(190,216,230,.22)}
+    .mw-video-section{padding:78px 0;background:var(--lesson-panel);border-bottom:1px solid var(--lesson-line)}.mw-video-grid{display:grid;grid-template-columns:minmax(230px,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,68px);align-items:center}.mw-video-copy h2{margin:0 0 14px;color:var(--lesson-ink);font-size:clamp(29px,3.6vw,43px);line-height:1.06;letter-spacing:-.055em}.mw-video-copy h2 em{color:var(--lesson-blue);font-style:normal}.mw-video-copy>p:not(.lesson-index){color:var(--lesson-muted);font-size:12px;line-height:1.85}.mw-video-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;color:var(--lesson-muted);font:8px var(--mono);letter-spacing:.08em}.mw-video-frame{min-width:0;padding:13px;border:1px solid var(--lesson-line);border-radius:17px;background:var(--lesson-panel);box-shadow:var(--ui-shadow)}.mw-video-ratio{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;border-radius:10px;background:#07192A}.mw-video-ratio iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.mw-video-under{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:12px 4px 2px;color:var(--lesson-muted);font:8px var(--mono);letter-spacing:.07em}.mw-video-under a{color:var(--lesson-blue);font-weight:700}
+    .mw-intro{padding:94px 0;background:var(--lesson-bg)}.mw-intro-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(35px,7vw,95px);align-items:start}.mw-intro h2,.mw-section-heading h2{margin:0;color:var(--lesson-ink);font-size:clamp(37px,4.4vw,58px);line-height:1.06;letter-spacing:-.06em}.mw-intro h2 em,.mw-section-heading h2 em{color:var(--lesson-blue);font-style:normal}.mw-intro-copy{max-width:700px}.mw-lead{margin:0 0 16px;color:var(--lesson-ink);font-size:18px;line-height:1.75;font-weight:650;letter-spacing:-.02em}.mw-intro-copy p:not(.mw-lead){color:var(--lesson-muted);font-size:13px;line-height:1.9}.mw-inline-cite{color:var(--lesson-blue);font:700 9px var(--mono);vertical-align:super}
+    .mw-wave-section{padding:96px 0;background:var(--lesson-panel2);border-block:1px solid var(--lesson-line)}.mw-section-heading{max-width:760px;margin-bottom:34px}.mw-section-heading>p:last-child{max-width:680px;color:var(--lesson-muted);font-size:13px;line-height:1.85}.mw-wave-explorer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:18px;align-items:stretch}.mw-wave-visual{padding:18px 20px 14px;border:1px solid var(--lesson-line);border-radius:17px;background:var(--lesson-panel);box-shadow:var(--ui-shadow)}.mw-visual-top,.mw-visual-bottom{display:flex;justify-content:space-between;gap:12px;color:var(--lesson-muted);font:8px var(--mono);letter-spacing:.08em}.mw-wave-svg{display:block;width:100%;margin:18px 0 12px;overflow:visible}.mw-wave-grid{fill:none;stroke:var(--lesson-line);stroke-width:1}.mw-wave-ridge{fill:#7E9BAD;stroke:#4E7189;stroke-width:1.5}.mw-wave-stream{fill:none;stroke:#4C9DCA;stroke-width:2.5;stroke-dasharray:8 11;stroke-linecap:round;animation:mw-flow 7s linear infinite}.mw-wave-stream.muted{stroke:#87BEDB;stroke-width:1.4;opacity:.72;animation-duration:10s;animation-direction:reverse}.mw-wave-stream.faint{stroke:#C2DCE9;stroke-width:1.1;opacity:.62;animation-duration:12s}.mw-wave-arrow{stroke:#D4A16B;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}.mw-wave-label{fill:var(--lesson-muted);font:9px var(--mono);letter-spacing:.7px}.mw-wave-clouds{opacity:0;transition:opacity .3s ease}.mw-wave-svg.show-clouds .mw-wave-clouds{opacity:1}.mw-wave-cloud{fill:#AFC8D7;stroke:#6F9BB4;stroke-width:1.2}.mw-wave-rotor{fill:none;stroke:#C98D5A;stroke-width:2.5;stroke-dasharray:5 4}.mw-wave-controls{display:flex;flex-direction:column;gap:11px;padding:20px;border:1px solid var(--lesson-line);border-radius:17px;background:var(--lesson-panel)}.mw-mode-tabs{display:flex;gap:6px;flex-wrap:wrap}.mw-mode-tabs button{padding:9px 12px;border:1px solid var(--lesson-line);border-radius:8px;background:var(--lesson-panel2);color:var(--lesson-muted);font:700 8px var(--sans);cursor:pointer}.mw-mode-tabs button[aria-pressed="true"]{border-color:var(--lesson-blue);background:color-mix(in srgb,var(--lesson-blue) 12%,var(--lesson-panel));color:var(--lesson-ink)}.mw-control-title{margin:8px 0 0;color:var(--lesson-ink);font-size:14px;font-weight:750}.mw-controls-copy{margin:0;color:var(--lesson-muted);font-size:10px;line-height:1.75}.mw-range-row{display:flex;justify-content:space-between;gap:10px;margin-top:6px;color:var(--lesson-muted);font:8px var(--mono)}.mw-wave-controls input[type=range]{width:100%;accent-color:var(--lesson-blue)}.mw-component-meter{height:8px;overflow:hidden;border-radius:99px;background:var(--lesson-panel2);border:1px solid var(--lesson-line)}.mw-component-meter span{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#4B9FCB,#8CC9E8);transition:width .25s ease}.mw-control-note{margin:0;padding-top:10px;border-top:1px solid var(--lesson-line);color:var(--lesson-muted);font-size:9px;line-height:1.7}
+    .mw-ingredients{padding:96px 0;background:var(--lesson-bg)}.mw-three-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.mw-card{min-width:0;padding:22px;border:1px solid var(--lesson-line);border-radius:15px;background:var(--lesson-panel);box-shadow:var(--ui-shadow)}.mw-card-number{color:var(--lesson-blue);font:600 8px var(--mono);letter-spacing:.1em}.mw-card-icon{display:grid;place-items:center;width:56px;height:56px;margin:18px 0 15px;border:1px solid var(--lesson-line);border-radius:14px;background:var(--lesson-panel2);color:var(--lesson-blue);font-size:25px}.mw-card h3{margin:0 0 8px;color:var(--lesson-ink);font-size:17px;letter-spacing:-.035em}.mw-card p{margin:0;color:var(--lesson-muted);font-size:11px;line-height:1.8}.mw-rule-note{display:grid;grid-template-columns:.38fr 1fr;gap:22px;margin-top:18px;padding:17px 19px;border-left:2px solid var(--mw-warm);background:var(--lesson-panel2)}.mw-rule-note strong{color:var(--lesson-ink);font-size:11px}.mw-rule-note p{margin:0;color:var(--lesson-muted);font-size:10px;line-height:1.8}
+    .mw-clouds{padding:96px 0;background:var(--lesson-panel2);border-block:1px solid var(--lesson-line)}.mw-cloud-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.mw-cloud-card{overflow:hidden;border:1px solid var(--lesson-line);border-radius:15px;background:var(--lesson-panel)}.mw-cloud-card svg{display:block;width:100%;height:155px;background:linear-gradient(145deg,var(--lesson-panel2),var(--lesson-panel))}.mw-cloud-card-copy{padding:20px 21px}.mw-cloud-card-copy>span{color:var(--lesson-blue);font:600 8px var(--mono);letter-spacing:.08em}.mw-cloud-card h3{margin:11px 0 8px;color:var(--lesson-ink);font-size:17px}.mw-cloud-card p{margin:0;color:var(--lesson-muted);font-size:10px;line-height:1.8}.mw-cloud-note{margin-top:17px;padding:16px 19px;border:1px solid var(--lesson-line);border-radius:12px;color:var(--lesson-muted);font-size:10px;line-height:1.8;background:var(--lesson-panel)}.mw-cloud-note strong{color:var(--lesson-ink)}
+    .mw-hazards{padding:96px 0;background:var(--lesson-bg)}.mw-hazard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.mw-hazard{padding:19px 17px;border:1px solid var(--lesson-line);border-radius:13px;background:var(--lesson-panel)}.mw-hazard-icon{color:var(--lesson-blue);font-size:21px}.mw-hazard h3{margin:13px 0 7px;color:var(--lesson-ink);font-size:14px}.mw-hazard p{margin:0;color:var(--lesson-muted);font-size:10px;line-height:1.8}
+    .mw-case{padding:96px 0;background:var(--lesson-panel2);border-block:1px solid var(--lesson-line)}.mw-case-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:stretch}.mw-case-story{padding:25px;border:1px solid var(--lesson-line);border-radius:16px;background:var(--lesson-panel)}.mw-case-stamp{display:flex;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--lesson-line);color:var(--lesson-muted);font:8px var(--mono);letter-spacing:.07em}.mw-case-event{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:17px 0;border-bottom:1px solid var(--lesson-line)}.mw-case-event:last-child{border-bottom:0;padding-bottom:0}.mw-case-event>span{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--lesson-line);border-radius:50%;color:var(--lesson-blue);font:600 8px var(--mono)}.mw-case-event strong{color:var(--lesson-ink);font-size:11px}.mw-case-event p{margin:5px 0 0;color:var(--lesson-muted);font-size:10px;line-height:1.8}.mw-case-finding{display:flex;flex-direction:column;justify-content:center;padding:30px;border-radius:16px;background:linear-gradient(145deg,#102D48,#081A2B);color:#EDF5F8}.mw-case-finding>span{color:#8DC7E4;font:600 8px var(--mono);letter-spacing:.1em}.mw-case-finding strong{margin:14px 0;color:#F5FAFC;font-size:clamp(20px,2.5vw,29px);line-height:1.22;letter-spacing:-.05em}.mw-case-finding p{color:#B9CBD7;font-size:10px;line-height:1.85}.mw-case-finding a{margin-top:9px;color:#8DC7E4;font:700 8px var(--mono);letter-spacing:.07em}.mw-case-caveat{margin:15px 0 0;color:var(--lesson-muted);font-size:9px;line-height:1.8}
+    .mw-awareness{padding:96px 0;background:var(--lesson-bg)}.mw-awareness-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.mw-awareness-card{padding:21px;border:1px solid var(--lesson-line);border-radius:14px;background:var(--lesson-panel)}.mw-awareness-card span{color:var(--lesson-blue);font:600 8px var(--mono);letter-spacing:.08em}.mw-awareness-card h3{margin:13px 0 8px;color:var(--lesson-ink);font-size:16px}.mw-awareness-card p{margin:0;color:var(--lesson-muted);font-size:10px;line-height:1.8}.mw-safety-strip{margin-top:18px;padding:18px 20px;border-left:2px solid var(--mw-warm);background:var(--lesson-panel2)}.mw-safety-strip strong{color:var(--lesson-ink);font-size:11px}.mw-safety-strip p{margin:6px 0 0;color:var(--lesson-muted);font-size:10px;line-height:1.8}
+    .mw-quiz{padding:96px 0;background:var(--lesson-panel2);border-top:1px solid var(--lesson-line)}.mw-quiz-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(32px,6vw,80px);align-items:start}.mw-quiz-intro h2{margin:0;color:var(--lesson-ink);font-size:clamp(34px,4vw,49px);line-height:1.05;letter-spacing:-.055em}.mw-quiz-intro h2 em{color:var(--lesson-blue);font-style:normal}.mw-quiz-intro p{color:var(--lesson-muted);font-size:11px;line-height:1.8}.mw-quiz-form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.mw-quiz-form fieldset{min-width:0;padding:17px;border:1px solid var(--lesson-line);border-radius:12px;background:var(--lesson-panel)}.mw-quiz-form fieldset:last-of-type{grid-column:1/-1}.mw-quiz-form legend{padding:0;color:var(--lesson-ink);font-size:11px;font-weight:750;line-height:1.6}.mw-quiz-form legend span{display:block;margin-bottom:6px;color:var(--lesson-blue);font:600 8px var(--mono)}.mw-quiz-form label{display:flex;gap:8px;margin-top:10px;color:var(--lesson-muted);font-size:10px;line-height:1.5;cursor:pointer}.mw-quiz-form input{margin-top:2px;accent-color:var(--lesson-blue)}.mw-quiz-form fieldset.is-correct{border-color:#329477}.mw-quiz-form fieldset.is-incorrect{border-color:#B66C67}.mw-quiz-actions{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.mw-quiz-feedback{margin:0;color:var(--lesson-muted);font-size:10px}.mw-refs{padding:88px 0;background:var(--lesson-bg)}.mw-ref-list{margin:24px 0 0;padding:0;list-style:none;border-top:1px solid var(--lesson-line)}.mw-ref-list li{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:19px 0;border-bottom:1px solid var(--lesson-line)}.mw-ref-list>li>span{color:var(--lesson-blue);font:600 8px var(--mono)}.mw-ref-list strong{color:var(--lesson-ink);font-size:11px}.mw-ref-list p{margin:5px 0;color:var(--lesson-muted);font-size:10px;line-height:1.75}.mw-ref-list a{color:var(--lesson-blue);font:700 8px var(--mono);letter-spacing:.05em}.mw-ref-note{margin:20px 0 0;color:var(--lesson-muted);font-size:9px;line-height:1.8}
+    @keyframes mw-flow{to{stroke-dashoffset:-100}}@keyframes mw-rotate{to{transform:rotate(360deg)}}
+    @media(max-width:940px){.mw-hero-inner{grid-template-columns:1fr;gap:25px;padding-top:52px}.mw-hero-copy{max-width:760px}.mw-hero-art{max-width:800px;width:100%;margin-inline:auto}.mw-video-grid{grid-template-columns:1fr;gap:24px}.mw-wave-explorer{grid-template-columns:1fr}.mw-wave-controls{display:grid;grid-template-columns:1fr 1fr}.mw-wave-controls .mw-control-note{grid-column:1/-1}.mw-three-grid{grid-template-columns:1fr 1fr}.mw-cloud-grid{grid-template-columns:1fr 1fr}.mw-hazard-grid{grid-template-columns:1fr 1fr}.mw-case-grid{grid-template-columns:1fr}.mw-case-finding{min-height:220px}.mw-quiz-grid{grid-template-columns:1fr}}
+    @media(max-width:680px){.mw-hero-inner{padding-top:38px;padding-bottom:34px;min-height:0}.mw-hero h1{font-size:clamp(42px,11vw,61px)!important}.mw-hero-art svg{max-height:300px}.mw-art-meta,.mw-art-caption{font-size:6px}.mw-video-section,.mw-intro,.mw-wave-section,.mw-ingredients,.mw-clouds,.mw-hazards,.mw-case,.mw-awareness,.mw-quiz,.mw-refs{padding:68px 0}.mw-video-frame{padding:7px}.mw-video-under{font-size:6px}.mw-intro-grid{grid-template-columns:1fr;gap:21px}.mw-lead{font-size:16px}.mw-wave-visual{padding:12px 10px}.mw-visual-top,.mw-visual-bottom{font-size:6px}.mw-wave-controls{display:flex;padding:15px}.mw-three-grid,.mw-cloud-grid,.mw-hazard-grid,.mw-awareness-grid{grid-template-columns:1fr}.mw-rule-note{grid-template-columns:1fr;gap:7px;padding:15px}.mw-cloud-card svg{height:140px}.mw-case-story{padding:18px}.mw-case-finding{padding:23px}.mw-quiz-form{grid-template-columns:1fr}.mw-quiz-form fieldset:last-of-type{grid-column:auto}.mw-quiz-actions{grid-column:auto}.lesson-footer{padding:19px 20px;flex-wrap:wrap}.lesson-footer>span{order:3;width:100%}.lesson-footer>a:last-child{font-size:7px}}
+    @media(prefers-reduced-motion:reduce){.mw-page *, .mw-page *::before,.mw-page *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body class="sc-lesson-page mw-page">
+  <header class="topbar av-topbar lesson-topbar">
+    <a class="lesson-brand-lockup" href="index.html" aria-label="StratoCrux Aviation home">
+      <img class="lesson-brand-symbol" src="assets/brand/stratocrux-symbol.svg" alt="">
+      <span class="lesson-brand-name">StratoCrux<small>AVIATION</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#explore">Explore</a>
+      <a href="how-aircraft-fly.html">Lesson 01</a>
+      <a href="microbursts.html">Microbursts</a>
+      <a href="altimeter.html">Altimeters</a>
+      <a href="#wave-mechanics">Mountain waves</a>
+      <a class="nav-cta" href="community/">The Hangar <span aria-hidden="true">↗</span></a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span class="theme-toggle-label">Dark mode</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="mw-hero">
+      <div class="mw-hero-grid" aria-hidden="true"></div>
+      <div class="lesson-shell mw-hero-inner">
+        <div class="mw-hero-copy">
+          <div class="lesson-breadcrumb"><a href="index.html">AVIATION</a><span>/</span><span>WEATHER & TERRAIN</span><span>/</span><span>TOPIC 004</span></div>
+          <p class="lesson-kicker"><span class="lesson-kicker-dot"></span> FLIGHT WEATHER / MOUNTAIN WAVES</p>
+          <h1>The mountain stays still.<br><em>The air doesn't.</em></h1>
+          <p class="lesson-deck">When stable air flows across a mountain ridge, it can rise, overshoot and oscillate downwind. The wave pattern can remain fixed relative to the terrain while powerful currents move through it.</p>
+          <div class="lesson-meta"><span>INTERMEDIATE</span><span>6–8 MIN READ</span><span>VISUAL EXPLAINER 004</span></div>
+          <a class="lesson-scroll-link" href="#wave-mechanics">FOLLOW THE AIRFLOW <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="mw-hero-art" role="img" aria-label="Original cross-section of airflow crossing a mountain ridge and forming standing waves, lenticular clouds and a rotor on the lee side">
+          <div class="mw-art-meta"><span>SC / WEATHER STUDY 004</span><span>CONCEPTUAL CROSS-SECTION</span></div>
+          <svg class="mw-hero-svg" viewBox="0 0 760 430" aria-hidden="true">
+            <defs>
+              <linearGradient id="mwHeroSky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#1B547A" stop-opacity=".15"/><stop offset="1" stop-color="#4D93BA" stop-opacity=".03"/></linearGradient>
+              <linearGradient id="mwHeroMountain" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#9AB6C8"/><stop offset="1" stop-color="#375A73"/></linearGradient>
+            </defs>
+            <rect x="0" y="0" width="760" height="390" fill="url(#mwHeroSky)"/>
+            <g class="mw-grid-lines"><path d="M20 75H740M20 155H740M20 235H740M20 315H740"/><path d="M95 30V370M215 30V370M335 30V370M455 30V370M575 30V370M695 30V370"/></g>
+            <path class="mw-terrain" d="M0 370H105L190 248L250 320L310 370H760V410H0Z" fill="url(#mwHeroMountain)"/>
+            <g fill="none" stroke="#8AC9E7" stroke-width="2.6" stroke-dasharray="10 12" stroke-linecap="round">
+              <path class="mw-airflow" d="M8 150C95 150 150 149 192 126C245 96 265 105 312 141S395 198 453 145S560 94 614 145S698 184 752 151"/>
+              <path class="mw-airflow mw-airflow-2" d="M8 193C105 193 151 192 193 171C244 143 273 146 317 177S398 224 454 183S558 137 615 183S697 224 752 193"/>
+              <path class="mw-airflow mw-airflow-3" d="M8 236C109 236 158 235 201 218C246 200 275 193 320 216S397 253 454 221S560 183 616 219S698 260 752 236"/>
+            </g>
+            <g class="mw-hero-cloud">
+              <path d="M163 113C154 103 165 89 180 89C184 69 209 65 220 82C238 68 259 81 256 99C270 109 261 121 245 121H181C169 121 158 119 163 113Z"/>
+              <path d="M408 94C398 83 411 69 427 72C438 56 459 59 466 75C483 68 500 79 496 94C509 106 500 117 482 117H426C413 117 403 111 408 94Z"/>
+            </g>
+            <g fill="none" stroke="#E2AD74" stroke-width="2.5" stroke-linecap="round"><path d="M24 285H120m-10-7 10 7-10 7"/><path d="M335 260C355 241 372 242 387 260" stroke-dasharray="4 5"/></g>
+            <g fill="none" stroke="#E2AD74" stroke-width="2.5"><circle cx="367" cy="326" r="23" class="mw-rotor-ring"/><path d="M352 326C360 310 379 311 383 325C388 339 370 346 360 336" stroke-dasharray="4 4"/></g>
+            <g class="mw-plane-symbol" transform="translate(570 87) rotate(-2)"><path d="M0 -24L6 -5L54 7L56 14L7 7L7 25L17 31L17 36L0 31L-17 36L-17 31L-7 25L-7 7L-56 14L-54 7L-6 -5Z"/></g>
+            <g class="mw-hero-label"><text x="20" y="270" class="mw-hero-label-warm">CROSS-BARRIER WIND</text><text x="192" y="390">WINDWARD</text><text x="192" y="407" font-size="7">UPFLOW</text><text x="410" y="390">LEE / DOWNWIND</text><text x="410" y="407" font-size="7">WAVE + ROTOR ZONE</text><text x="530" y="55">AIR FLOWS THROUGH</text><text x="530" y="68" font-size="7">PATTERN STAYS NEAR TERRAIN</text></g>
+            <path d="M0 370H760" stroke="#B4C9D6" stroke-width="1.5" opacity=".6"/>
+          </svg>
+          <div class="mw-art-caption"><span>RIDGE / STANDING WAVE / LEE-SIDE ROTOR</span><span>ORIGINAL STRATOCRUX ILLUSTRATION</span></div>
+        </div>
+      </div>
+      <div class="lesson-shell lesson-hero-bottom"><span>ATMOSPHERE / TERRAIN / TURBULENCE</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="mw-video-section lesson-section" id="video">
+      <div class="lesson-shell mw-video-grid">
+        <div class="mw-video-copy">
+          <p class="lesson-index">WATCH / STRATOCRUX AVIATION</p>
+          <h2>Mountain waves.<br><em>The invisible turbulence.</em></h2>
+          <p>Watch the short visual explainer first. Then use the original diagrams and interactive model below to revisit the wave structure, cloud clues, rotor hazards and the Mount Fuji case study.</p>
+          <div class="mw-video-meta"><span>03:46 / VIDEO EXPLAINER</span><span>ORIGINAL STRATOCRUX VIDEO</span></div>
+        </div>
+        <div class="mw-video-frame">
+          <div class="mw-video-ratio"><iframe src="https://www.youtube-nocookie.com/embed/cvTwwwCSvaQ?start=2&rel=0" title="StratoCrux Aviation: Mountain Waves" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          <div class="mw-video-under"><span>MOUNTAIN WAVES / LENTICULARS / ROTORS</span><span><a href="https://www.youtube.com/watch?v=cvTwwwCSvaQ&t=2s" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE ↗</a> &nbsp;·&nbsp; <a href="#wave-mechanics">CONTINUE THE LESSON ↓</a></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mw-intro lesson-section" id="wave-mechanics">
+      <div class="lesson-shell mw-intro-grid">
+        <div><p class="lesson-index">01 / THE BIG IDEA</p><h2>A wave that is <em>standing still.</em></h2></div>
+        <div class="mw-intro-copy">
+          <p class="mw-lead">A mountain wave is an atmospheric gravity wave created when airflow is displaced vertically by a ridge or mountain barrier.</p>
+          <p>Stable air resists being pushed away from its equilibrium level. As it passes over the ridge, it is forced upward, then gravity and momentum set up an oscillation: the air descends, overshoots, rises again and can form a repeating wave pattern downwind. The shape of the terrain, wind direction, wind profile and atmospheric stability all influence the result. <a class="mw-inline-cite" href="#ref-1">[1]</a></p>
+          <p>The word <strong>standing</strong> describes the pattern relative to the terrain. The air keeps moving through the wave, but the wave pattern can remain in approximately the same place. That is why a lenticular cloud may appear almost fixed while moisture is continually condensing and evaporating within it. <a class="mw-inline-cite" href="#ref-1">[1]</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mw-wave-section lesson-section" aria-labelledby="mw-wave-title">
+      <div class="lesson-shell">
+        <div class="mw-section-heading"><p class="lesson-index">02 / EXPLORE THE FLOW</p><h2 id="mw-wave-title">The air moves.<br><em>The pattern remains.</em></h2><p>Switch between the airflow view and cloud clues. Change the angle away from a perpendicular approach to the ridge to see how the cross-barrier component changes geometrically.</p></div>
+        <div class="mw-wave-explorer">
+          <div class="mw-wave-visual">
+            <div class="mw-visual-top"><span>LEE-WAVE CROSS-SECTION</span><span id="mw-view-label">AIRFLOW VIEW</span></div>
+            <svg class="mw-wave-svg" id="mw-wave-svg" viewBox="0 0 720 330" role="img" aria-label="Interactive diagram of wind crossing a ridge and forming standing mountain waves downwind">
+              <defs><marker id="mwFlowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4C9DCA"/></marker></defs>
+              <g class="mw-wave-grid"><path d="M20 60H700M20 130H700M20 200H700M20 270H700"/><path d="M90 25V292M210 25V292M330 25V292M450 25V292M570 25V292M690 25V292"/></g>
+              <path class="mw-wave-ridge" d="M0 282H95L190 103L262 226L320 282H720V320H0Z"/>
+              <g fill="none" stroke="#4C9DCA" stroke-width="3" stroke-linecap="round" marker-end="url(#mwFlowArrow)">
+                <path class="mw-wave-stream" d="M15 70C85 70 140 69 184 48C235 22 265 28 310 58S391 108 455 61S568 22 625 64S678 87 706 70"/>
+                <path class="mw-wave-stream muted" d="M15 116C89 116 141 115 189 99C235 83 269 81 312 105S390 145 455 111S569 78 626 111S680 137 706 116"/>
+                <path class="mw-wave-stream faint" d="M15 160C92 160 144 159 194 147C238 136 269 130 313 148S392 179 455 155S568 129 626 156S680 181 706 160"/>
+              </g>
+              <path class="mw-wave-arrow" d="M24 228H116m-9-7 9 7-9 7"/>
+              <g class="mw-wave-label"><text x="24" y="215">WIND ACROSS RIDGE</text><text x="118" y="302">WINDWARD</text><text x="118" y="314" font-size="7">AIR IS FORCED UP</text><text x="390" y="302">LEE / DOWNWIND</text><text x="390" y="314" font-size="7">ALTERNATING ASCENT + DESCENT</text></g>
+              <g class="mw-wave-clouds">
+                <path class="mw-wave-cloud" d="M125 85C119 75 131 63 143 66C149 51 170 52 177 66C191 61 204 71 200 84C212 95 202 104 189 104H145C132 104 122 98 125 85Z"/>
+                <path class="mw-wave-cloud" d="M410 38C426 24 456 24 475 36C493 25 523 28 537 43C554 50 549 61 529 63H425C407 61 398 51 410 38Z"/>
+                <path class="mw-wave-cloud" d="M565 96C581 82 610 81 630 94C649 83 674 89 683 103C696 114 687 123 672 123H579C561 122 552 109 565 96Z"/>
+                <ellipse class="mw-wave-rotor" cx="384" cy="238" rx="34" ry="17"/>
+                <path class="mw-wave-rotor" d="M359 239C369 211 401 214 408 235C414 254 387 263 371 248"/>
+                <g class="mw-wave-label"><text x="145" y="45">CAP CLOUD</text><text x="438" y="20">LENTICULAR</text><text x="352" y="274">ROTOR ZONE</text></g>
+              </g>
+            </svg>
+            <div class="mw-visual-bottom"><span>CONCEPTUAL MODEL / NOT TO SCALE</span><span>ORIGINAL STRATOCRUX SVG</span></div>
+          </div>
+          <div class="mw-wave-controls">
+            <div><p class="lesson-index">DISPLAY LAYERS</p><div class="mw-mode-tabs" role="group" aria-label="Diagram display mode"><button type="button" data-mw-mode="flow" aria-pressed="true">Airflow</button><button type="button" data-mw-mode="clouds" aria-pressed="false">Cloud clues</button></div></div>
+            <div><p class="mw-control-title">Angle away from perpendicular</p><p class="mw-controls-copy">A wind approaching nearly across the ridge has a larger cross-barrier component than one running more along it.</p></div>
+            <label for="mw-angle"><span class="mw-range-row"><span>0° / ACROSS THE RIDGE</span><strong id="mw-angle-value">0°</strong></span><input id="mw-angle" type="range" min="0" max="60" step="5" value="0"><span class="mw-range-row"><span>RELATIVE CROSS-BARRIER COMPONENT</span><strong id="mw-component-value">100%</strong></span></label>
+            <div class="mw-component-meter" aria-hidden="true"><span id="mw-component-meter"></span></div>
+            <p id="mw-mode-copy" class="mw-controls-copy" aria-live="polite">Air is being forced over the ridge. The wave pattern forms on the lee side while the airflow continues downstream.</p>
+            <p class="mw-control-note">Geometry illustration only. This control does not predict whether a mountain wave will form or how strong it will be. Atmospheric stability, wind speed and vertical wind profile, moisture, and terrain shape also matter. <a class="mw-inline-cite" href="#ref-1">[1]</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mw-ingredients lesson-section">
+      <div class="lesson-shell">
+        <div class="mw-section-heading"><p class="lesson-index">03 / THE SETUP</p><h2>Three ingredients.<br><em>One atmospheric pattern.</em></h2><p>No single wind-speed number guarantees a mountain wave. The combination of terrain, cross-barrier flow and the atmosphere's stability profile determines what develops. <a class="mw-inline-cite" href="#ref-1">[1]</a></p></div>
+        <div class="mw-three-grid">
+          <article class="mw-card"><span class="mw-card-number">01 / DIRECTION</span><div class="mw-card-icon" aria-hidden="true">↗</div><h3>Wind across the ridge</h3><p>Flow approaching nearly perpendicular to the mountain barrier is displaced upward more effectively than flow travelling along the ridge. Terrain orientation matters.</p></article>
+          <article class="mw-card"><span class="mw-card-number">02 / WIND FIELD</span><div class="mw-card-icon" aria-hidden="true">≋</div><h3>Enough flow to cross it</h3><p>Wind strength and how it changes with height influence the wave. Stronger flow can support more energetic mountain-wave conditions, but speed alone is not a complete predictor.</p></article>
+          <article class="mw-card"><span class="mw-card-number">03 / STABILITY</span><div class="mw-card-icon" aria-hidden="true">▤</div><h3>A stable layer</h3><p>Stable air resists vertical displacement and tends to oscillate after being lifted over the ridge. Stability and wind shear aloft help determine whether waves propagate vertically or become trapped.</p></article>
+        </div>
+        <div class="mw-rule-note"><strong>About the speeds in the video</strong><p>The video uses approximately 7 m/s for smaller terrain and 15 m/s for larger mountains as simplified illustrative values. Treat them as examples, not universal formation thresholds or operational go/no-go limits. Local terrain and the full atmospheric profile can change the outcome.</p></div>
+      </div>
+    </section>
+
+    <section class="mw-clouds lesson-section">
+      <div class="lesson-shell">
+        <div class="mw-section-heading"><p class="lesson-index">04 / READ THE SKY</p><h2>Three cloud clues.<br><em>Different parts of the wave.</em></h2><p>Moisture makes parts of a mountain-wave system visible. Each cloud type can point to a different part of the airflow, but clouds are not a dependable measure of turbulence intensity. <a class="mw-inline-cite" href="#ref-1">[1]</a></p></div>
+        <div class="mw-cloud-grid">
+          <article class="mw-cloud-card">
+            <svg viewBox="0 0 320 155" role="img" aria-label="Cap cloud near the summit of a mountain ridge"><path d="M0 132H75L145 35L207 132H320V155H0Z" fill="#7895AA" opacity=".85"/><path d="M112 50C98 38 111 20 128 24C140 6 165 9 174 25C194 17 209 31 204 48C221 58 208 70 190 70H127C114 70 104 62 112 50Z" fill="#D3E1E9" stroke="#8FAEC1" stroke-width="1.5"/><path d="M15 93H92" stroke="#5EA9D2" stroke-width="2" stroke-dasharray="6 7"/><text x="18" y="80" font-family="monospace" font-size="8" fill="#5D8199">UPFLOW</text></svg>
+            <div class="mw-cloud-card-copy"><span>WINDWARD / RIDGE</span><h3>Cap cloud</h3><p>A cloud may form over or near the crest where moist air is lifted. It can obscure terrain and may accompany strong mountain-induced flow.</p></div>
+          </article>
+          <article class="mw-cloud-card">
+            <svg viewBox="0 0 320 155" role="img" aria-label="Smooth lens-shaped standing lenticular cloud above a mountain wave"><path d="M0 132H75L145 35L207 132H320V155H0Z" fill="#7895AA" opacity=".85"/><path d="M184 55C211 31 262 31 294 55C264 78 212 78 184 55Z" fill="#D3E1E9" stroke="#8FAEC1" stroke-width="1.5"/><path d="M180 55C213 43 263 43 299 55" fill="none" stroke="#F7FBFD" stroke-width="2" opacity=".8"/><path d="M8 94C73 94 114 93 145 83C185 71 211 75 243 94S283 110 315 94" fill="none" stroke="#5EA9D2" stroke-width="2" stroke-dasharray="6 7"/><text x="198" y="25" font-family="monospace" font-size="8" fill="#5D8199">WAVE CREST</text></svg>
+            <div class="mw-cloud-card-copy"><span>LEE / WAVE CREST</span><h3>Standing lenticular</h3><p>A smooth lens-shaped cloud can mark a wave crest. It may appear stationary because cloud droplets form on one side and evaporate on the other while air continues to move.</p></div>
+          </article>
+          <article class="mw-cloud-card">
+            <svg viewBox="0 0 320 155" role="img" aria-label="Rotor cloud and rotating airflow beneath a mountain wave"><path d="M0 132H75L145 35L207 132H320V155H0Z" fill="#7895AA" opacity=".85"/><path d="M178 71C193 50 221 52 233 70C249 87 233 103 212 101C195 99 191 82 204 75C214 69 225 78 220 87" fill="none" stroke="#C88A56" stroke-width="3" stroke-linecap="round"/><path d="M162 57C180 43 214 40 236 58" fill="none" stroke="#5EA9D2" stroke-width="2" stroke-dasharray="5 7"/><text x="175" y="122" font-family="monospace" font-size="8" fill="#8A684E">ROLLING FLOW</text></svg>
+            <div class="mw-cloud-card-copy"><span>LEE / BELOW WAVE</span><h3>Rotor cloud</h3><p>A rotor cloud can form in a rolling circulation beneath a wave crest. Rotor zones may contain severe-to-extreme turbulence and wind shear. <a class="mw-inline-cite" href="#ref-1">[1]</a></p></div>
+          </article>
+        </div>
+        <div class="mw-cloud-note"><strong>No cloud does not mean no wave.</strong> Mountain waves and hazardous wind events can occur in dry air without visible lenticular or rotor clouds. Cloud shape alone cannot tell you the intensity of the airflow. <a class="mw-inline-cite" href="#ref-1">[1]</a></div>
+      </div>
+    </section>
+
+    <section class="mw-hazards lesson-section">
+      <div class="lesson-shell">
+        <div class="mw-section-heading"><p class="lesson-index">05 / WHY PILOTS CARE</p><h2>Four ways the wave<br><em>can become hazardous.</em></h2><p>A mountain-wave system can include smooth lift in one location and dangerous vertical motion or turbulence nearby. The hazard depends on where the aircraft is relative to the flow.</p></div>
+        <div class="mw-hazard-grid">
+          <article class="mw-hazard"><div class="mw-hazard-icon" aria-hidden="true">↓</div><h3>Strong downdrafts</h3><p>Descending air on the lee side can be powerful. In some conditions, the vertical motion can exceed an aircraft's climb capability. <a class="mw-inline-cite" href="#ref-1">[1]</a></p></article>
+          <article class="mw-hazard"><div class="mw-hazard-icon" aria-hidden="true">↻</div><h3>Rotor turbulence</h3><p>Rotating flow near or below ridge level can produce severe wind shear, sharp rolling moments and loss-of-control risk. <a class="mw-inline-cite" href="#ref-1">[1]</a></p></article>
+          <article class="mw-hazard"><div class="mw-hazard-icon" aria-hidden="true">≋</div><h3>Wave breaking</h3><p>When a wave overturns or breaks, the orderly airflow can become turbulent. Severe turbulence can occur in relatively small regions. <a class="mw-inline-cite" href="#ref-1">[1]</a></p></article>
+          <article class="mw-hazard"><div class="mw-hazard-icon" aria-hidden="true">❄</div><h3>Cloud icing</h3><p>Visible wave clouds can also contain supercooled liquid water in suitable subfreezing conditions. Icing depends on the cloud's microphysics and temperature, not simply its lens shape.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mw-case lesson-section">
+      <div class="lesson-shell">
+        <div class="mw-section-heading"><p class="lesson-index">06 / CASE STUDY</p><h2>BOAC Flight 911.<br><em>Mount Fuji, 1966.</em></h2><p>A historic accident report describes the severe turbulence encountered near Gotemba City and examines the possible role of a strong mountain-wave system downwind of Mount Fuji.</p></div>
+        <div class="mw-case-grid">
+          <div class="mw-case-story">
+            <div class="mw-case-stamp"><span>5 MARCH 1966</span><span>ICAO ACCIDENT DIGEST / AR-008-66</span></div>
+            <div class="mw-case-event"><span>01</span><div><strong>The setting</strong><p>A BOAC Boeing 707 was flying near Mount Fuji in clear visual conditions. The mountain and surrounding terrain created a complex airflow environment.</p></div></div>
+            <div class="mw-case-event"><span>02</span><div><strong>The weather analysis</strong><p>The investigation discussed the possibility of a strong mountain-wave system in the lee of Mount Fuji, along with powerful downslope and surrounding flows.</p></div></div>
+            <div class="mw-case-event"><span>03</span><div><strong>The finding</strong><p>The official summary states that the aircraft encountered abnormally severe turbulence over Gotemba City, imposing gust loads considerably above the design limit. <a class="mw-inline-cite" href="#ref-3">[3]</a></p></div></div>
+          </div>
+          <aside class="mw-case-finding"><span>IMPORTANT INVESTIGATION NUANCE</span><strong>The probable cause was severe turbulence, not a conclusively measured mountain wave.</strong><p>The ICAO summary says investigators could not meteorologically verify the exact turbulence at the location. A strong lee-side mountain-wave system was considered a possible explanation, not a directly confirmed measurement. This distinction matters when learning from accident reports. <a href="#ref-3">[3]</a></p><a href="https://news.ncac.mn/uploads/bookSubject/2022-10/633be4922ca9b.pdf" target="_blank" rel="noopener noreferrer">READ THE ICAO ACCIDENT DIGEST ↗</a></aside>
+        </div>
+        <p class="mw-case-caveat">This is a concise weather-focused case study, not a complete accident reconstruction. The source's uncertainty is retained rather than turning a meteorological hypothesis into a proven finding.</p>
+      </div>
+    </section>
+
+    <section class="mw-awareness lesson-section">
+      <div class="lesson-shell">
+        <div class="mw-section-heading"><p class="lesson-index">07 / STAYING OUT OF TROUBLE</p><h2>Read the whole picture.<br><em>Not one cloud.</em></h2><p>Mountain-wave awareness starts before the aircraft reaches the terrain. Visual signs are useful clues, but they are only one part of the weather picture.</p></div>
+        <div class="mw-awareness-grid">
+          <article class="mw-awareness-card"><span>01 / BEFORE FLIGHT</span><h3>Review the environment</h3><p>Check current mountain-wave and turbulence forecasts, winds aloft, stability information, pilot reports and route-specific weather products.</p></article>
+          <article class="mw-awareness-card"><span>02 / IN THE SKY</span><h3>Recognise the clues</h3><p>Look for lenticular, cap and rotor clouds, blowing dust and other terrain-related indicators. Remember that dangerous flow can exist without cloud.</p></article>
+          <article class="mw-awareness-card"><span>03 / DECISION-MAKING</span><h3>Respect the lee side</h3><p>Use aircraft performance, terrain clearance, approved procedures and appropriate mountain-flying training to make route and altitude decisions.</p></article>
+        </div>
+        <div class="mw-safety-strip"><strong>Learning illustration, not an operational procedure.</strong><p>The video includes simplified ideas such as crossing with altitude margin and considering approach geometry. These are not universal clearance or manoeuvring instructions. Real decisions must follow current weather information, aircraft flight manuals, operator procedures, regulations and qualified mountain-flying training. <a class="mw-inline-cite" href="#ref-2">[2]</a></p></div>
+      </div>
+    </section>
+
+    <section class="mw-quiz lesson-section">
+      <div class="lesson-shell mw-quiz-grid">
+        <div class="mw-quiz-intro"><p class="lesson-index">08 / CHECK YOUR UNDERSTANDING</p><h2>Three quick questions.<br><em>One clearer picture.</em></h2><p>Try these using the same concepts from the video. The final question checks the video's simplified example, not a universal forecast threshold.</p></div>
+        <form class="mw-quiz-form" id="mw-quiz">
+          <fieldset data-answer="rotor"><legend><span>QUESTION 01</span>Which cloud is associated with the rolling circulation beneath a mountain-wave crest?</legend><label><input type="radio" name="mwq1" value="lenticular"> <span>Lenticular cloud</span></label><label><input type="radio" name="mwq1" value="rotor"> <span>Rotor cloud</span></label><label><input type="radio" name="mwq1" value="cap"> <span>Cap cloud</span></label></fieldset>
+          <fieldset data-answer="lee"><legend><span>QUESTION 02</span>Where does the repeating lee-wave pattern develop relative to the ridge?</legend><label><input type="radio" name="mwq2" value="windward"> <span>Only on the windward slope</span></label><label><input type="radio" name="mwq2" value="lee"> <span>Downwind, on the lee side</span></label><label><input type="radio" name="mwq2" value="summit"> <span>Only directly above the summit</span></label></fieldset>
+          <fieldset data-answer="15"><legend><span>QUESTION 03</span>In the video's simplified illustration, what wind speed is shown for a larger mountain?</legend><label><input type="radio" name="mwq3" value="7"> <span>About 7 m/s</span></label><label><input type="radio" name="mwq3" value="15"> <span>About 15 m/s</span></label><label><input type="radio" name="mwq3" value="30"> <span>About 30 m/s</span></label></fieldset>
+          <div class="mw-quiz-actions"><button class="lesson-primary-button" type="submit">CHECK ANSWERS <span aria-hidden="true">↗</span></button><p class="mw-quiz-feedback" id="mw-quiz-feedback" aria-live="polite">Select one answer for each question.</p></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="mw-refs lesson-section" id="references">
+      <div class="lesson-shell">
+        <div class="mw-section-heading"><p class="lesson-index">09 / SOURCES & FURTHER READING</p><h2>Verified weather science.<br><em>Original visual explanations.</em></h2><p>Our diagrams and animations are original StratoCrux work. The following references were used to check the meteorology and accident-history explanations.</p></div>
+        <ol class="mw-ref-list">
+          <li id="ref-1"><span>[1]</span><div><strong>FAA — Aviation Weather Handbook, FAA-H-8083-28B (2026), Chapter 16: Mountain Weather.</strong><p>Gravity waves, vertically propagating and trapped lee waves, mountain-wave breaking, lenticular clouds and rotor zones.</p><a href="https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf" target="_blank" rel="noopener noreferrer">OPEN FAA HANDBOOK ↗</a></div></li>
+          <li id="ref-2"><span>[2]</span><div><strong>FAA — Aeronautical Information Manual, Chapter 7, Section 6: Mountain Flying.</strong><p>Mountain-flying hazards and the importance of preparation, terrain awareness and route planning.</p><a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_6.html" target="_blank" rel="noopener noreferrer">OPEN FAA AIM ↗</a></div></li>
+          <li id="ref-3"><span>[3]</span><div><strong>ICAO — Aircraft Accident Digest No. 16, Circular 82-AN/69, BOAC Boeing 707 G-APFE, Mount Fuji, 5 March 1966.</strong><p>State-submitted accident summary including the probable-cause statement and the investigation's discussion of mountain-wave conditions.</p><a href="https://news.ncac.mn/uploads/bookSubject/2022-10/633be4922ca9b.pdf" target="_blank" rel="noopener noreferrer">OPEN ICAO DIGEST ↗</a></div></li>
+          <li id="ref-4"><span>[4]</span><div><strong>NAV CANADA — Aviation Meteorology Reference: Mountain Wave.</strong><p>Supplementary explanation of wave formation, atmospheric stability, rotors and associated hazards.</p><a href="https://avmet.navcanada.ca/en/mountain-wave.aspx" target="_blank" rel="noopener noreferrer">OPEN MOUNTAIN WAVE REFERENCE ↗</a></div></li>
+        </ol>
+        <p class="mw-ref-note">Educational content only. It is not flight instruction, a weather briefing, a performance calculation or a substitute for approved aircraft documentation and current operational procedures.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-footer">
+    <a class="brand" href="index.html" aria-label="StratoCrux Aviation home"><img class="brand-logo" src="assets/brand/stratocrux-aviation.svg" alt="StratoCrux Aviation"></a>
+    <span>A STRATOCRUX AVIATION WEATHER & TERRAIN LESSON</span>
+    <a href="community/">ASK A QUESTION IN THE HANGAR ↗</a>
+  </footer>
+  <script src="script.js" defer></script>
+  <script>
+    (() => {
+      const svg = document.getElementById('mw-wave-svg');
+      const viewLabel = document.getElementById('mw-view-label');
+      const modeCopy = document.getElementById('mw-mode-copy');
+      const modeButtons = document.querySelectorAll('[data-mw-mode]');
+      const angle = document.getElementById('mw-angle');
+      const angleValue = document.getElementById('mw-angle-value');
+      const componentValue = document.getElementById('mw-component-value');
+      const componentMeter = document.getElementById('mw-component-meter');
+      if (svg && modeButtons.length) {
+        modeButtons.forEach((button) => button.addEventListener('click', () => {
+          const clouds = button.dataset.mwMode === 'clouds';
+          svg.classList.toggle('show-clouds', clouds);
+          modeButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+          viewLabel.textContent = clouds ? 'CLOUD CLUES' : 'AIRFLOW VIEW';
+          modeCopy.textContent = clouds
+            ? 'Clouds can reveal parts of the wave: cap cloud near the ridge, lenticular cloud near a wave crest, and rotor cloud in rolling flow below. Their presence depends on moisture.'
+            : 'Air is being forced over the ridge. The wave pattern forms on the lee side while the airflow continues downstream.';
+        }));
+      }
+      if (angle && angleValue && componentValue && componentMeter) {
+        const updateAngle = () => {
+          const degrees = Number(angle.value);
+          const relative = Math.round(Math.cos(degrees * Math.PI / 180) * 100);
+          angleValue.textContent = `${degrees}°`;
+          componentValue.textContent = `${relative}%`;
+          componentMeter.style.width = `${relative}%`;
+        };
+        angle.addEventListener('input', updateAngle);
+        updateAngle();
+      }
+      const quiz = document.getElementById('mw-quiz');
+      const feedback = document.getElementById('mw-quiz-feedback');
+      if (quiz && feedback) {
+        quiz.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const groups = Array.from(quiz.querySelectorAll('fieldset'));
+          let answered = 0;
+          let correct = 0;
+          groups.forEach((group) => {
+            group.classList.remove('is-correct', 'is-incorrect');
+            const selected = group.querySelector('input:checked');
+            if (selected) {
+              answered += 1;
+              if (selected.value === group.dataset.answer) {
+                correct += 1;
+                group.classList.add('is-correct');
+              } else {
+                group.classList.add('is-incorrect');
+              }
+            }
+          });
+          if (answered < groups.length) {
+            feedback.textContent = `You've answered ${answered} of ${groups.length}. Complete all three to check your score.`;
+            feedback.className = 'mw-quiz-feedback';
+            return;
+          }
+          feedback.textContent = correct === groups.length
+            ? '3/3 — excellent. You can distinguish the wave pattern, cloud clues and the video’s illustrative wind-speed example.'
+            : `${correct}/3 correct. Review the highlighted questions, then try again. Remember: the video’s speed values are illustrative, not universal thresholds.`;
+          feedback.className = 'mw-quiz-feedback';
+        });
+      }
+    })();
+  </script>
+  <nav class="sc-legal-global" aria-label="Legal information"><a href="https://stratocrux.pages.dev/legal/">Legal centre</a><a href="https://stratocrux.pages.dev/legal/privacy.html">Privacy</a><a href="https://stratocrux.pages.dev/legal/terms.html">Terms</a><a href="https://stratocrux.pages.dev/legal/community-guidelines.html">Community rules</a><a href="https://stratocrux.pages.dev/legal/disclaimers.html">Disclaimers</a><a href="https://stratocrux.pages.dev/legal/grievance.html">Report / grievance</a></nav>
+</body>
+</html>
