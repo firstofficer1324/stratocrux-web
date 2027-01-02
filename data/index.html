@@ -67,6 +67,16 @@ footer{border-top:1px solid var(--line);padding:25px max(24px,calc((100vw - 1160
 .watch-note{font:9px var(--mono);letter-spacing:.04em;color:#81988d;margin-top:2px}
 @media(max-width:760px){.watch-build{padding:62px 0}.watch-build-grid{grid-template-columns:1fr}.watch-video-frame{width:min(100%,270px)}.watch-project-head{display:block}.project-preview iframe{height:250px}}
 
+.browser-flow{display:grid;gap:9px;margin:4px 0 2px}
+.browser-flow-step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:12px 13px;border:1px solid rgba(190,224,208,.13);background:rgba(4,17,17,.34)}
+.browser-flow-step .flow-no{width:27px;height:27px;display:grid;place-items:center;border:1px solid rgba(131,224,189,.42);color:var(--mint);font:10px var(--mono)}
+.browser-flow-step strong{display:block;color:#e8f3ed;font-size:12px;margin:0 0 2px}
+.browser-flow-step span{display:block;color:#aebfb7;font-size:11px;line-height:1.65}
+.browser-flow-note{border-left:2px solid var(--mint);padding:10px 12px;color:#9fb3a9;background:rgba(131,224,189,.045);font-size:10px;line-height:1.7}
+.browser-reference-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:6px}
+.browser-reference-links a{font:9px var(--mono);letter-spacing:.05em;color:var(--mint)}
+
+
 </style>
 <link rel="stylesheet" href="ui/stratocrux-theme.css">
 <link rel="stylesheet" href="ui/legal-footer.css">
@@ -135,6 +145,36 @@ footer{border-top:1px solid var(--line);padding:25px max(24px,calc((100vw - 1160
           <a class="quiet-link" href="projects/northstar-coffee/northstar_coffee_first_result.html" download="northstar_coffee_first_result.html">DOWNLOAD HTML ↓</a>
         </div>
         <p class="watch-note">DEMO NOTE: Northstar Coffee is fictional. Contact details, prices and location are sample content, not a real business listing.</p>
+      </article>
+
+      <article class="watch-video-card">
+        <small>STRATOCRUX DATA / SHORT 003</small>
+        <div class="watch-video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/98uoKhDP77s" title="What Happens When You Press Enter on a Website? | StratoCrux Data" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <h3>What Happens When You Press Enter on a Website?</h3>
+        <p>One address sets off a chain of events: name resolution, a secure connection, a request, a response and browser rendering.</p>
+        <a class="quiet-link" href="https://www.youtube.com/shorts/98uoKhDP77s" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a>
+      </article>
+      <article class="watch-project-card">
+        <div class="watch-project-head">
+          <div><small>UNDER THE HOOD / WEB FUNDAMENTALS</small><h3>From Enter to webpage</h3></div>
+          <span class="num">HOW THE WEB WORKS</span>
+        </div>
+        <p class="project-copy">Your browser does much more than open an address. Here's a simplified path from a domain name to the page you can use.</p>
+        <div class="browser-flow" aria-label="Simplified steps for loading a website">
+          <div class="browser-flow-step"><b class="flow-no">01</b><div><strong>Find the server — DNS</strong><span>The browser or its resolver looks up the domain name and finds an IP address. A cached answer may make this step quicker.</span></div></div>
+          <div class="browser-flow-step"><b class="flow-no">02</b><div><strong>Establish a secure connection</strong><span>For HTTPS, the browser establishes a connection and negotiates encryption with the server.</span></div></div>
+          <div class="browser-flow-step"><b class="flow-no">03</b><div><strong>Send an HTTP request</strong><span>The browser requests the page, commonly with an HTTP GET request for the document.</span></div></div>
+          <div class="browser-flow-step"><b class="flow-no">04</b><div><strong>Receive the response and assets</strong><span>The server returns HTML. The browser discovers and requests resources such as CSS, JavaScript, fonts and images.</span></div></div>
+          <div class="browser-flow-step"><b class="flow-no">05</b><div><strong>Build, lay out and paint</strong><span>The browser parses the HTML into the DOM, processes styles, runs scripts as needed, calculates layout and paints the page.</span></div></div>
+        </div>
+        <div class="browser-flow-note">This is a simplified mental model. Browsers use caches, may reuse existing connections, and can fetch or process several resources in parallel. The exact sequence varies by browser and website.</div>
+        <div class="browser-reference-links">
+          <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works" target="_blank" rel="noopener">HOW THE WEB WORKS ↗</a>
+          <a href="https://developer.mozilla.org/en-US/docs/Performance/Guides/How_browsers_work" target="_blank" rel="noopener">HOW BROWSERS WORK ↗</a>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" target="_blank" rel="noopener">HTTP OVERVIEW ↗</a>
+        </div>
       </article>
     </div>
   </div>
